@@ -3,6 +3,12 @@ import type { KeycapId } from '../core/catalog/keycaps.catalog';
 import type { NodeId, NodeStatus } from '../core/catalog/network.catalog';
 import type { UpgradeId } from '../core/catalog/upgrades.catalog';
 
+export interface BugEncounter {
+  hp: number;
+  maxHp: number;
+  expiresAt: number;
+}
+
 export interface PlayerStats {
   taps: number;
   crits: number;
@@ -24,6 +30,8 @@ export interface GameSnapshot {
   ownedKeys: KeycapId[];
   equippedKeys: [KeycapId, KeycapId];
   stats: PlayerStats;
+  bug: BugEncounter | null;
+  nextBugAt: number;
 }
 
 export interface ScreenPoint {

@@ -3,6 +3,7 @@ import { ensureGsap, reducedMotion } from '../../../components/motion/motion';
 import { useTerminalFeed } from '../hooks/useTerminalFeed';
 import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
 import { PixelCompanion } from '../../pixelart/components/PixelCompanion';
+import { BugEncounter } from './BugEncounter';
 import { CodeLine, CodeTokens } from './CodeLine';
 
 /** Terminal marina = área de juego. Muestra el código que se escribe con cada tap. */
@@ -42,6 +43,7 @@ export function Terminal({ heat }: { heat: number }) {
             <span className="cursor" aria-hidden="true">▌</span>
           </div>
         </div>
+        <BugEncounter />
         {!reduce && <PixelCompanion />}
       </div>
     </div>

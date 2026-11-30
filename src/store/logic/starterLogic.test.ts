@@ -24,6 +24,32 @@ describe('starterLogic', () => {
     expect(patch.coins).toBeUndefined();
   });
 
+
+  it('un bug aparece cuando vence su temporizador', () => {
+    const state = { ...createInitialSnapshot(), nextBugAt: ctx.now };
+    const { patch, events } = starterLogic.tick(state, 250, ctx);
+    expect(patch.bug?.hp).toBe(patch.bug?.maxHp);
+    expect(events.some((e) => e.type === 'bug' && e.phase === 'spawn')).toBe(true);
+  });
+
+  it('los taps bajan la vida del bug y al derrotarlo otorgan recompensa', () => {
+    const active = { hp: 1, maxHp: 10, expiresAt: ctx.now + 5000 };
+    const state = { ...createInitialSnapshot(), bug: active, nextBugAt: ctx.now + 9000 };
+    const { patch, events } = starterLogic.tap(state, 'code', ctx);
+    expect(patch.bug).toBeNull();
+    expect(patch.stats?.bugsFixed).toBe(1);
+    expect(patch.xp?.gt(state.xp)).toBe(true);
+    expect(events.some((e) => e.type === 'bug' && e.phase === 'fixed')).toBe(true);
+  });
+
+  it('un bug activo recibe daño sin desaparecer si conserva vida', () => {
+    const active = { hp: 5, maxHp: 10, expiresAt: ctx.now + 5000 };
+    const state = { ...createInitialSnapshot(), bug: active, nextBugAt: ctx.now + 9000 };
+    const { patch } = starterLogic.tap(state, 'code', ctx);
+    expect(patch.bug?.hp).toBeLessThan(5);
+    expect(patch.bug?.hp).toBeGreaterThan(0);
+  });
+
   it('es determinista con el mismo contexto', () => {
     const state = createInitialSnapshot();
     const a = starterLogic.tap(state, 'code', ctx).patch.coins?.toString();
