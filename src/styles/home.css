@@ -1,0 +1,93 @@
+/* Inicio: terminal marina, fila de acciones y teclas de juego. */
+.panel-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+.home { gap: 16px; }
+
+.term-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
+.term {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: #0A1A3A;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(10, 26, 58, .18);
+  color: #F5F8FF;
+}
+.term-bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 12px 16px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.dots .r { background: #FF8A80; }
+.dots .y { background: #FFC72C; }
+.dots .g { background: #6ED6AA; }
+.term-title { text-align: center; font: 800 11px/1 var(--dt-font-ui); letter-spacing: .16em; text-transform: uppercase; color: #A9B6D3; }
+.live {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; background: rgba(110, 214, 170, .14); color: #6ED6AA;
+  font: 700 11px/1.2 var(--dt-font-display);
+}
+.live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #6ED6AA; animation: live 1.6s ease-in-out infinite; }
+@keyframes live { 50% { opacity: .25; } }
+
+/* Área de código: el scroll lo controla el juego (siempre muestra la última línea). */
+.term-body {
+  flex: 1;
+  padding: 6px 20px 16px;
+  font: 400 14px/1.6 var(--dt-font-mono);
+  overflow: hidden;
+  scrollbar-width: none;
+}
+.term-body::-webkit-scrollbar { display: none; }
+.term-line { white-space: pre-wrap; min-height: 1.6em; overflow-wrap: anywhere; }
+.term-body .kw { color: #77B8E6; font-weight: 700; }
+.term-body .fn { color: #6ED6AA; }
+.term-body .st { color: #FFC72C; }
+.term-body .num { color: #FF8A80; }
+.term-body .cm { color: #A9B6D3; font-style: italic; }
+.term-body .cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Fila de acciones: botón redondo · combo · botón redondo (ref. sudoku) */
+.action-row { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 12px; flex: 0 0 auto; }
+.combo-pill {
+  justify-self: center;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--dt-chip);
+  font-family: var(--dt-font-display);
+}
+.combo-pill em { font-style: normal; font: 600 11px/1 var(--dt-font-display); letter-spacing: .14em; color: var(--dt-ink-soft); }
+.combo-pill b { font-size: 22px; line-height: 1; color: var(--dt-ink-soft); }
+.combo-pill.is-hot b { color: var(--dt-primary-text); }
+
+/* Teclas de juego: cara sólida y canto inferior, sin contorno. */
+.play-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 0 0 auto; padding-bottom: 6px; }
+.play-key {
+  --_face: #2A58A4;
+  --_edge: #1C3D75;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--_face);
+  box-shadow: 0 6px 0 0 var(--_edge);
+  font: 700 34px/1 var(--dt-font-display);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform var(--dt-dur-fast) var(--dt-ease-out), box-shadow var(--dt-dur-fast) var(--dt-ease-out);
+}
+.play-key:active, .play-key.is-pressed { transform: translateY(6px); box-shadow: 0 0 0 0 var(--_edge); }
+.play-key.face-blue { --_face: #2A58A4; --_edge: #1C3D75; color: #FFFFFF; }
+.play-key.face-yellow { --_face: #FFC72C; --_edge: #C98A06; color: #14171D; }
+.play-key.face-green { --_face: #157A3A; --_edge: #0E5A2A; color: #FFFFFF; }
+.play-key.face-white { --_face: #FFFFFF; --_edge: #C9D6E4; color: #2A58A4; }
+.play-key.face-coral { --_face: #FF8A80; --_edge: #C9524A; color: #14171D; }
+.play-key.face-pink { --_face: #F5B4C4; --_edge: #C47A90; color: #14171D; }
+.play-key.face-violet { --_face: #6B4BC4; --_edge: #4A3290; color: #FFFFFF; }
+.play-key-glyph { display: grid; place-items: center; pointer-events: none; }
+.play-key-glyph img { width: 56px; height: 56px; }

@@ -1,0 +1,58 @@
+/* Mejoras (filas estilo idle) y Tienda. */
+.upgrade-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; scrollbar-width: none; padding: 2px 2px 8px; }
+.upgrade-list::-webkit-scrollbar { display: none; }
+.upgrade-row {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 78px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-hair);
+  box-shadow: var(--dt-soft-shadow);
+}
+.upgrade-ico { width: 44px; height: 44px; }
+.upgrade-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.upgrade-copy strong { font: 600 16px/1.2 var(--dt-font-display); color: var(--dt-ink); }
+.upgrade-copy .lvl, .upgrade-copy .sub { font-size: 12px; font-weight: 600; color: var(--dt-ink-soft); }
+.upgrade-copy .delta { font-size: 13px; font-weight: 800; color: var(--dt-success); }
+.upgrade-buy { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.upgrade-buy .timer { font-size: 12px; font-weight: 700; color: var(--dt-ink-soft); }
+
+.hero-card {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  grid-template-areas: 'art copy' 'art cta';
+  gap: 8px 16px;
+  align-items: center;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-hair);
+  box-shadow: var(--dt-soft-shadow);
+  flex: 0 0 auto;
+}
+.hero-card .pack { grid-area: art; width: 84px; height: 84px; }
+.hero-card > div { grid-area: copy; }
+.hero-card .btn-chunky { grid-area: cta; justify-self: start; }
+.hero-card strong { display: block; font: 600 19px/1.2 var(--dt-font-display); }
+.hero-card p { margin: 4px 0 0; color: var(--dt-ink-soft); font-weight: 600; font-size: 14px; line-height: 1.35; }
+.offer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mini-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 18px 12px 16px;
+  border-radius: 22px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-hair);
+  box-shadow: var(--dt-soft-shadow);
+}
+.mini-card img { width: 44px; height: 44px; }
+.mini-card strong { font: 600 15px/1.2 var(--dt-font-display); }
+.mini-card span { font-size: 12px; font-weight: 700; color: var(--dt-ink-soft); }
+.mini-card .btn-chunky { width: 100%; margin-top: 6px; }

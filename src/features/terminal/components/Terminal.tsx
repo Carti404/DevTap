@@ -1,37 +1,44 @@
-import { useEffect, useRef } from 'react';
-import { useGameStore } from '../../../store/gameStore';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { ensureGsap, reducedMotion } from '../../../components/motion/motion';
+import { useTerminalFeed } from '../hooks/useTerminalFeed';
+import { CodeLine, CodeTokens } from './CodeLine';
 
+/** Terminal marina = área de juego. Muestra el código que se escribe con cada tap. */
 export function Terminal() {
-  const lines = useGameStore((state) => state.terminalLines);
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const { lines, typing, flash } = useTerminalFeed();
+  const body = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (body.current) body.current.scrollTop = body.current.scrollHeight;
+  }, [lines, typing]);
 
   useEffect(() => {
-    const element = scrollRef.current;
-    if (element) {
-      element.scrollTop = element.scrollHeight;
-    }
-  }, [lines]);
+    if (!flash || !body.current || reducedMotion()) return;
+    ensureGsap().fromTo(body.current, { backgroundColor: 'rgba(255,199,44,.16)' }, { backgroundColor: 'rgba(255,199,44,0)', duration: 0.6 });
+  }, [flash]);
 
   return (
-    <section className="terminal-card" aria-label="Terminal virtual">
-      <div className="terminal-toolbar">
-        <div className="window-dots" aria-hidden="true">
-          <span />
-          <span />
-          <span />
+    <div className="term-wrap" data-in>
+      <div className="term">
+        <div className="term-bar">
+          <span className="dots" aria-hidden="true">
+            <i className="r" />
+            <i className="y" />
+            <i className="g" />
+          </span>
+          <span className="term-title">devtap.js</span>
+          <span className="live">Live</span>
         </div>
-        <span className="terminal-title">devtap@cozy-terminal: ~/startup</span>
-        <span className="terminal-status">live</span>
+        <div ref={body} className="term-body" aria-label="Terminal de código" role="log">
+          {lines.map((line) => (
+            <CodeLine key={line.id} text={line.text} />
+          ))}
+          <div className="term-line">
+            <CodeTokens text={typing} />
+            <span className="cursor" aria-hidden="true">▌</span>
+          </div>
+        </div>
       </div>
-
-      <div className="terminal-screen" ref={scrollRef}>
-        {lines.map((line) => (
-          <p key={line.id} className={`terminal-line terminal-line-${line.tone}`}>
-            <span className="terminal-prefix">›</span>
-            {line.text}
-          </p>
-        ))}
-      </div>
-    </section>
+    </div>
   );
 }

@@ -1,0 +1,131 @@
+/* Barra superior (ref. sudoku), botones de icono, píldoras, control segmentado y dock. */
+.topbar {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 20px 10px;
+  flex: 0 0 auto;
+}
+.topbar-center { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.topbar-title {
+  font-family: var(--dt-font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--dt-ink);
+}
+.wallet { display: flex; gap: 6px; align-items: center; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px 3px 7px;
+  border: 1.5px solid var(--dt-ink);
+  border-radius: 999px;
+  background: var(--dt-surface);
+  font-family: var(--dt-font-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.pill img { width: 16px; height: 16px; }
+.pill.btc-badge { border-color: var(--dt-hair); font-size: 12px; color: var(--dt-ink-soft); }
+
+.icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--dt-hair);
+  border-radius: 12px;
+  background: var(--dt-surface);
+  box-shadow: var(--dt-soft-shadow);
+  color: var(--dt-ink);
+  transition: transform var(--dt-dur-fast) var(--dt-ease-out);
+}
+.icon-btn:active { transform: scale(.94); }
+.icon-btn img { width: 24px; height: 24px; }
+.icon-btn .line-icon { color: var(--dt-ink); }
+.icon-btn.tone-dark .line-icon { color: #FFFFFF; }
+.icon-btn.is-round { width: 56px; height: 56px; border-radius: 50%; }
+.icon-btn.is-round img { width: 28px; height: 28px; }
+.icon-btn.tone-soft { background: #FFF4D6; border-color: #F5DFA0; }
+.icon-btn.tone-dark { background: #14171D; border-color: #14171D; }
+.icon-btn.tone-dark img { filter: brightness(0) invert(1); }
+.icon-badge {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: #14171D; color: #fff; border: 2px solid var(--dt-surface);
+  font: 700 11px/16px var(--dt-font-display);
+}
+.level-btn { display: flex; flex-direction: column; gap: 0; line-height: 1; font-family: var(--dt-font-display); }
+.level-btn .lv-kicker { font-size: 8px; font-weight: 600; letter-spacing: .12em; color: var(--dt-ink-soft); }
+.level-btn strong { font-size: 18px; font-weight: 700; }
+[data-theme=dark] .tone-soft { background: #2A2410; border-color: #4A3D12; }
+[data-theme=dark] .icon-btn.tone-dark { background: #F5F8FF; }
+[data-theme=dark] .icon-btn.tone-dark img { filter: none; }
+
+/* Control segmentado en píldora */
+.segmented {
+  display: inline-flex;
+  align-self: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--dt-chip);
+}
+.seg {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 84px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dt-ink-soft);
+  font-family: var(--dt-font-display);
+  font-weight: 600;
+  font-size: 13px;
+}
+.seg img { width: 22px; height: 22px; opacity: .6; }
+.seg.is-on { color: var(--dt-primary-text); }
+.seg.is-on img { opacity: 1; }
+.seg-thumb { position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--dt-surface); box-shadow: var(--dt-soft-shadow); }
+
+/* Dock */
+.dock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px 12px 18px;
+  background: var(--dt-surface);
+  border-top: 1px solid var(--dt-hair);
+  flex: 0 0 auto;
+}
+.dock-item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 54px;
+  padding: 8px 4px 6px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--dt-ink-soft);
+  font: 700 11px/1.2 var(--dt-font-ui);
+}
+.dock-item img { width: 22px; height: 22px; opacity: .5; transition: opacity var(--dt-dur-fast) var(--dt-ease-out); }
+.dock-item.is-on { color: var(--dt-primary-text); }
+.dock-item.is-on img { opacity: 1; }
+.dock-pill { position: absolute; inset: 0; z-index: -1; border-radius: 16px; background: var(--dt-primary-soft); }

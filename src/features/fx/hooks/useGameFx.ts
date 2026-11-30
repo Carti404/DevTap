@@ -1,0 +1,67 @@
+import { useEffect } from 'react';
+import { floatAt, floatFrom } from '../../../components/motion/floatText';
+import { pop, shake } from '../../../components/motion/motion';
+import { formatDecimal } from '../../../core/shared/format';
+import { haptics } from '../../../services/haptics';
+import { sfx } from '../../../services/audio';
+import { gameEvents, type GameEvent } from '../../../store/gameEvents';
+import { useUiStore } from '../../../store/uiStore';
+import { fxBridge } from '../fxBridge';
+
+const $ = (selector: string) => document.querySelector(selector);
+/** El botón que disparó la acción conserva el foco; sirve de origen para los efectos. */
+const actor = () => (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+
+function onTap(event: Extract<GameEvent, { type: 'tap' }>): void {
+  const { origin, critical, amount } = event;
+  sfx.play(critical ? 'crit' : 'key');
+  haptics.cue(critical ? 'heavy' : 'tap');
+  pop($('.orb-wallet'), 1.06);
+  if (!origin) return;
+  fxBridge.burstAt(origin.x, origin.y, critical ? 'crit' : 'tap');
+  floatAt(origin.x, origin.y - 28, `+${formatDecimal(amount, 1)}`, critical ? 'crit' : 'coin');
+  if (critical) shake($('.term'), 6);
+}
+
+/** Traduce eventos de juego a sonido, háptica, partículas y texto flotante (patrón game-fx de Resoft). */
+function react(event: GameEvent): void {
+  const toast = useUiStore.getState().showToast;
+  switch (event.type) {
+    case 'tap': return onTap(event);
+    case 'comboUp': return sfx.play('combo', event.multiplier);
+    case 'levelUp':
+      sfx.play('levelUp');
+      haptics.cue('success');
+      fxBridge.burstFrom($('.orb-level'), 'reveal');
+      return toast(`¡Nivel ${event.level}! ${event.title}`);
+    case 'btcDrop':
+      sfx.play('coin');
+      floatFrom($('.btc-badge'), `+${event.amount.toString()}`, 'crit');
+      return toast('Drop raro: BTC');
+    case 'purchase':
+      sfx.play('buy');
+      haptics.cue('success');
+      fxBridge.burstFrom(actor(), 'purchase');
+      return floatFrom(actor(), `-${formatDecimal(event.cost, 1)}`, 'info');
+    case 'denied':
+      sfx.play('denied');
+      haptics.cue('error');
+      shake(actor());
+      return toast(event.reason === 'funds' ? 'Te faltan monedas' : event.reason === 'max' ? 'Nivel máximo' : 'Aún bloqueado');
+    case 'nodeOnline':
+      sfx.play('unlock');
+      return fxBridge.burstFrom($(`[data-node="${event.id}"]`), 'node');
+    case 'packOpened':
+      sfx.play('reveal');
+      return haptics.cue('success');
+    case 'equip':
+      return sfx.play('toggle');
+    case 'bug':
+      sfx.play(event.phase === 'spawn' ? 'bugAlarm' : event.phase === 'fixed' ? 'buy' : 'denied');
+      return haptics.cue(event.phase === 'spawn' ? 'warning' : event.phase === 'fixed' ? 'success' : 'error');
+  }
+}
+
+export function useGameFx(): void {
+  useEffect(() => gameEvents.subscribe(react), []);
+}
