@@ -77,6 +77,7 @@ html[data-motion=reduced] .pixel-companion { display: none; }
 .combo-pill b {
   position: relative;
   z-index: 1;
+  transform: translateY(2px);
 }
 .combo-pill.is-burning {
   padding: 12px 24px 8px;
@@ -100,7 +101,7 @@ html[data-motion=reduced] .pixel-companion { display: none; }
 .combo-fire {
   position: absolute;
   left: 50%;
-  top: -18px;
+  top: -26px;
   z-index: -1;
   transform: translate(-50%, -50%) scale(calc(.55 + var(--heat, 0) * .4)) scaleX(1.25);
   transform-origin: center bottom;
@@ -142,18 +143,6 @@ html[data-motion=reduced] .fx-shake {
   filter: none;
 }
 html[data-motion=reduced] .play-key-flame,
-html[data-motion=reduced] .combo-pill::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: -2;
-  width: 132px;
-  height: 64px;
-  transform: translate(-50%, -50%) scale(calc(.78 + var(--heat, 0) * .22));
-  opacity: calc(var(--heat, 0) * 1.15);
-  background: radial-gradient(circle at 50% 68%, #FFCF04 0 30%, #FE8613 58%, #EE0403 100%);
-  clip-path: polygon(50% 0%, 57% 7%, 55% 14%, 65% 15%, 72% 24%, 85% 36%, 92% 57%, 87% 80%, 73% 100%, 27% 100%, 13% 80%, 8% 57%, 15% 36%, 28% 24%, 35% 15%, 45% 14%, 43% 7%);
-  pointer-events: none;
-}
-.combo-fire { display: none; }
+html[data-motion=reduced] .play-key.is-burning::before,
+html[data-motion=reduced] .combo-fire,
+html[data-motion=reduced] .combo-pill::after { display: none; }
