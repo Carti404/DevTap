@@ -112,31 +112,34 @@ html[data-motion=reduced] .pixel-companion { display: none; }
 .combo-pill.is-burning b { color: #4A1600; }
 .term--alive .term-line { text-shadow: 0 0 7px rgba(255, 138, 46, .2); }
 .term-body .fx-fire,
-.term-body .fx-rainbow,
+.term-body .fx-word-rainbow,
 .term-body .fx-shake { display: inline-block; }
 .term-body .fx-fire {
   color: #FFCF04;
   text-shadow: 0 0 5px #EE0403, 0 -2px 7px #FE8613;
   animation: letter-flame .5s steps(2) infinite;
 }
-.term-body .fx-rainbow { animation: letter-rainbow 1.8s linear infinite; }
+.term-body .fx-word-rainbow {
+  background: linear-gradient(90deg, #FF4D8D, #FFCF04, #6ED6AA, #77B8E6, #B56DF5, #FF4D8D);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: word-rainbow 1.65s linear infinite;
+}
 .term-body .fx-shake { animation: letter-shake .28s steps(2) infinite; }
 @keyframes letter-flame {
   50% { color: #FE8613; transform: translateY(-1px); }
 }
-@keyframes letter-rainbow {
-  0% { color: #FF8A80; }
-  25% { color: #FFC72C; }
-  50% { color: #6ED6AA; }
-  75% { color: #77B8E6; }
-  100% { color: #F5B4C4; }
+@keyframes word-rainbow {
+  to { background-position: 240% 0; }
 }
 @keyframes letter-shake {
   25% { transform: translate(-.5px, .5px); }
   75% { transform: translate(.5px, -.5px); }
 }
 html[data-motion=reduced] .fx-fire,
-html[data-motion=reduced] .fx-rainbow,
+html[data-motion=reduced] .fx-word-rainbow,
 html[data-motion=reduced] .fx-shake {
   animation: none;
   transform: none;
@@ -146,3 +149,11 @@ html[data-motion=reduced] .play-key-flame,
 html[data-motion=reduced] .play-key.is-burning::before,
 html[data-motion=reduced] .combo-fire,
 html[data-motion=reduced] .combo-pill::after { display: none; }
+
+@media (forced-colors: active) {
+  .term-body .fx-word-rainbow {
+    background: none;
+    color: CanvasText;
+    animation: none;
+  }
+}
