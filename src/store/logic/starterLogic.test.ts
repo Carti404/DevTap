@@ -36,10 +36,12 @@ describe('starterLogic', () => {
     const active = { hp: 1, maxHp: 10, expiresAt: ctx.now + 5000 };
     const state = { ...createInitialSnapshot(), bug: active, nextBugAt: ctx.now + 9000 };
     const { patch, events } = starterLogic.tap(state, 'code', ctx);
+    const tapOnly = starterLogic.tap({ ...state, bug: null }, 'code', ctx).patch;
+    if (!tapOnly.xp || !tapOnly.coins) throw new Error('El tap base debe producir XP y monedas');
     expect(patch.bug).toBeNull();
     expect(patch.stats?.bugsFixed).toBe(1);
-    expect(patch.xp?.minus(40).toString()).toBe('1.09');
-    expect(patch.coins?.minus(80).toString()).toBe('1.09');
+    expect(patch.xp?.minus(tapOnly.xp).toString()).toBe('40');
+    expect(patch.coins?.minus(tapOnly.coins).toString()).toBe('80');
     expect(patch.xp?.toString()).toBe('41.09');
     expect(patch.coins?.toString()).toBe('81.09');
     const fixed = events.find((event) => event.type === 'bug' && event.phase === 'fixed');
