@@ -149,3 +149,11 @@ html[data-motion=reduced] .play-key-flame,
 html[data-motion=reduced] .play-key.is-burning::before,
 html[data-motion=reduced] .combo-fire,
 html[data-motion=reduced] .combo-pill::after { display: none; }
+
+@media (forced-colors: active) {
+  .term-body .fx-word-rainbow {
+    background: none;
+    color: CanvasText;
+    animation: none;
+  }
+}
