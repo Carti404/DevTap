@@ -41,6 +41,7 @@ test('tap suma monedas y combo', async ({ page }) => {
   await expect(page.locator('.combo-fire')).toHaveCount(1);
   await expect(page.locator('.term--alive')).toBeVisible();
   await expect(page.locator('.fx-fire').first()).toBeVisible();
+  await expect(page.locator('.fx-word-rainbow').first()).toBeVisible();
 });
 
 test('escritorio: marco de teléfono centrado', async ({ page }) => {

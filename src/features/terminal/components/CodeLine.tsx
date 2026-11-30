@@ -2,17 +2,31 @@ import { memo } from 'react';
 import { highlight } from '../lib/highlight';
 
 /** Tokens resaltados como <span>; nunca HTML crudo. */
+function wordSeed(word: string, tokenIndex: number): number {
+  return [...word].reduce((total, char) => total + char.charCodeAt(0), tokenIndex * 17);
+}
+
 function aliveChars(text: string, tokenIndex: number) {
-  return [...text].map((char, charIndex) => {
-    if (/\s/.test(char)) return char;
-    const seed = (char.charCodeAt(0) + tokenIndex * 17 + charIndex * 11) % 23;
-    const kind = seed < 3 ? 'fx-fire' : seed < 6 ? 'fx-rainbow' : seed < 9 ? 'fx-shake' : '';
-    if (!kind) return char;
-    return (
-      <span key={`${tokenIndex}-${charIndex}`} className={kind} style={{ animationDelay: `${-(seed * 73)}ms` }}>
-        {char}
-      </span>
-    );
+  return text.split(/([A-Za-z_$][\w$]*)/g).map((part, partIndex) => {
+    const seed = wordSeed(part, tokenIndex + partIndex);
+    if (/^[A-Za-z_$][\w$]*$/.test(part) && seed % 7 < 2) {
+      return (
+        <span key={`${tokenIndex}-${partIndex}`} className="fx-word-rainbow" style={{ animationDelay: `${-(seed * 41)}ms` }}>
+          {part}
+        </span>
+      );
+    }
+    return [...part].map((char, charIndex) => {
+      if (/\s/.test(char)) return char;
+      const charSeed = (char.charCodeAt(0) + tokenIndex * 17 + charIndex * 11) % 23;
+      const kind = charSeed < 3 ? 'fx-fire' : charSeed < 6 ? 'fx-shake' : '';
+      if (!kind) return char;
+      return (
+        <span key={`${tokenIndex}-${partIndex}-${charIndex}`} className={kind} style={{ animationDelay: `${-(charSeed * 73)}ms` }}>
+          {char}
+        </span>
+      );
+    });
   });
 }
 
