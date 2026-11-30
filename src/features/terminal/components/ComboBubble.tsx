@@ -8,7 +8,7 @@ import { PixelSprite } from '../../pixelart/components/PixelSprite';
 /** Píldora de combo centrada bajo la terminal (antes burbuja; más limpia según ref. sudoku). */
 export function ComboBubble({ heat }: { heat: number }) {
   const combo = useGameStore(gameSelectors.combo);
-  const burning = heat > 0.03;
+  const burning = heat > 0.28;
   const style = { '--heat': heat.toFixed(2) } as CSSProperties;
   const ref = useRef<HTMLDivElement>(null);
 
