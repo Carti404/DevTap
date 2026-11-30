@@ -1,8 +1,7 @@
 import { useEffect, useRef, type PointerEvent } from 'react';
 import { ensureGsap, reducedMotion } from '../../../components/motion/motion';
 import { findKeycap } from '../../../core/catalog/keycaps.catalog';
-import { gameSelectors, useGameStore } from '../../../store/gameStore';
-import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
+import { useGameStore } from '../../../store/gameStore';
 import { PlayKey } from './PlayKey';
 
 const LEFT_KEYS = new Set(['f', 'a', 'arrowleft']);
@@ -15,11 +14,9 @@ function squash(el: HTMLElement | null): void {
 }
 
 /** Las dos teclas equipadas. Pulsar = tap. En escritorio también F/J o ←/→. */
-export function PlayKeys() {
+export function PlayKeys({ heat }: { heat: number }) {
   const equipped = useGameStore((s) => s.equippedKeys);
   const tap = useGameStore((s) => s.tap);
-  const combo = useGameStore(gameSelectors.combo);
-  const reduce = useReducedMotion();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const press = (slot: 0 | 1, x?: number, y?: number) => {
@@ -55,7 +52,7 @@ export function PlayKeys() {
             refs.current[slot] = el;
           }}
           keycap={findKeycap(id)}
-          burning={!reduce && combo >= 5}
+          heat={heat}
           onPress={onPointer(slot as 0 | 1)}
         />
       ))}

@@ -30,31 +30,85 @@ html[data-motion=reduced] .pixel-fx-layer { display: none; }
 }
 html[data-motion=reduced] .pixel-companion { display: none; }
 
-/* Combo vivo: fuego real generado con PixelLab y letras con energía controlada. */
+/* Combo vivo: el fuego envuelve el badge y las teclas según el calor real del combo. */
 .play-key { position: relative; }
 .play-key-flame {
   position: absolute;
   left: 50%;
-  top: -10px;
-  transform: translateX(-50%);
+  top: 50%;
+  transform: translate(-50%, -56%) scale(calc(.55 + var(--heat, 0) * .55)) scaleX(1.45);
+  transform-origin: center bottom;
+  opacity: calc(var(--heat, 0) * .95);
   pointer-events: none;
   z-index: 1;
-  opacity: .95;
+}
+.play-key.is-burning::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  z-index: 1;
+  border: 3px solid rgba(255, 134, 19, .78);
+  border-radius: 18px;
+  box-shadow: inset 0 0 12px rgba(255, 207, 4, .42), 0 0 13px rgba(238, 4, 3, .34);
+  opacity: var(--heat, 0);
+  pointer-events: none;
 }
 .play-key-glyph { position: relative; z-index: 2; }
-.play-key.is-burning { animation: key-heat .72s steps(2) infinite; }
-@keyframes key-heat {
-  50% { filter: brightness(1.14) saturate(1.2); }
+.play-key.is-burning {
+  box-shadow: 0 6px 0 0 var(--_edge), 0 0 calc(8px + var(--heat, 0) * 18px) rgba(255, 111, 0, .38);
+  filter: brightness(calc(1 + var(--heat, 0) * .12)) saturate(calc(1 + var(--heat, 0) * .25));
 }
-.combo-pill { position: relative; }
+.combo-pill {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  transition: padding .24s ease;
+}
+.combo-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  border-radius: inherit;
+  background: var(--dt-chip);
+  opacity: calc(1 - var(--heat, 0) * 1.8);
+}
+.combo-pill em,
+.combo-pill b {
+  position: relative;
+  z-index: 1;
+}
+.combo-pill.is-burning {
+  padding: 12px 24px 8px;
+  color: #4A1600;
+  text-shadow: 0 1px 0 rgba(255, 244, 180, .55);
+}
+.combo-pill::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -2;
+  width: 132px;
+  height: 64px;
+  transform: translate(-50%, -50%) scale(calc(.78 + var(--heat, 0) * .22));
+  opacity: calc(var(--heat, 0) * 1.15);
+  background: radial-gradient(circle at 50% 68%, #FFCF04 0 30%, #FE8613 58%, #EE0403 100%);
+  clip-path: polygon(50% 0%, 57% 7%, 55% 14%, 65% 15%, 72% 24%, 85% 36%, 92% 57%, 87% 80%, 73% 100%, 27% 100%, 13% 80%, 8% 57%, 15% 36%, 28% 24%, 35% 15%, 45% 14%, 43% 7%);
+  pointer-events: none;
+}
 .combo-fire {
   position: absolute;
   left: 50%;
-  top: -28px;
-  transform: translateX(-50%);
+  top: -18px;
+  z-index: -1;
+  transform: translate(-50%, -50%) scale(calc(.55 + var(--heat, 0) * .4)) scaleX(1.25);
+  transform-origin: center bottom;
+  opacity: calc(var(--heat, 0) * .96);
   pointer-events: none;
 }
-.combo-pill.is-hot { color: var(--dt-primary-text); }
+.combo-pill.is-burning em,
+.combo-pill.is-burning b { color: #4A1600; }
 .term--alive .term-line { text-shadow: 0 0 7px rgba(255, 138, 46, .2); }
 .term-body .fx-fire,
 .term-body .fx-rainbow,
@@ -80,7 +134,6 @@ html[data-motion=reduced] .pixel-companion { display: none; }
   25% { transform: translate(-.5px, .5px); }
   75% { transform: translate(.5px, -.5px); }
 }
-html[data-motion=reduced] .play-key.is-burning,
 html[data-motion=reduced] .fx-fire,
 html[data-motion=reduced] .fx-rainbow,
 html[data-motion=reduced] .fx-shake {
@@ -89,4 +142,18 @@ html[data-motion=reduced] .fx-shake {
   filter: none;
 }
 html[data-motion=reduced] .play-key-flame,
-html[data-motion=reduced] .combo-fire { display: none; }
+html[data-motion=reduced] .combo-pill::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -2;
+  width: 132px;
+  height: 64px;
+  transform: translate(-50%, -50%) scale(calc(.78 + var(--heat, 0) * .22));
+  opacity: calc(var(--heat, 0) * 1.15);
+  background: radial-gradient(circle at 50% 68%, #FFCF04 0 30%, #FE8613 58%, #EE0403 100%);
+  clip-path: polygon(50% 0%, 57% 7%, 55% 14%, 65% 15%, 72% 24%, 85% 36%, 92% 57%, 87% 80%, 73% 100%, 27% 100%, 13% 80%, 8% 57%, 15% 36%, 28% 24%, 35% 15%, 45% 14%, 43% 7%);
+  pointer-events: none;
+}
+.combo-fire { display: none; }

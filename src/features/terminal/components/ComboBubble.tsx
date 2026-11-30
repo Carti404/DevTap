@@ -1,14 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { pop } from '../../../components/motion/motion';
 import { gameSelectors, useGameStore } from '../../../store/gameStore';
+import type { CSSProperties } from 'react';
 import { COMBO_FIRE_ANIMATION } from '../../pixelart/pixelAnimationCatalog';
 import { PixelSprite } from '../../pixelart/components/PixelSprite';
-import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
 
 /** Píldora de combo centrada bajo la terminal (antes burbuja; más limpia según ref. sudoku). */
-export function ComboBubble() {
+export function ComboBubble({ heat }: { heat: number }) {
   const combo = useGameStore(gameSelectors.combo);
-  const reduce = useReducedMotion();
+  const burning = heat > 0.03;
+  const style = { '--heat': heat.toFixed(2) } as CSSProperties;
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -16,8 +17,13 @@ export function ComboBubble() {
   }, [combo]);
 
   return (
-    <div ref={ref} className={`combo-pill ${combo > 1 ? 'is-hot' : ''}`.trim()} aria-live="polite">
-      {!reduce && combo >= 5 && (
+    <div
+      ref={ref}
+      className={`combo-pill${combo > 1 ? ' is-hot' : ''}${burning ? ' is-burning' : ''}`}
+      style={style}
+      aria-live="polite"
+    >
+      {burning && (
         <span className="combo-fire" aria-hidden="true">
           <PixelSprite animation={COMBO_FIRE_ANIMATION} />
         </span>

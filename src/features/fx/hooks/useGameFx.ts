@@ -11,6 +11,8 @@ import { fxBridge } from '../fxBridge';
 const $ = (selector: string) => document.querySelector(selector);
 /** El botón que disparó la acción conserva el foco; sirve de origen para los efectos. */
 const actor = () => (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+const TAP_VISUAL_MS = 140;
+let lastTapVisualAt = 0;
 
 function onTap(event: Extract<GameEvent, { type: 'tap' }>): void {
   const { origin, critical, amount } = event;
@@ -18,6 +20,9 @@ function onTap(event: Extract<GameEvent, { type: 'tap' }>): void {
   haptics.cue(critical ? 'heavy' : 'tap');
   pop($('.orb-wallet'), 1.06);
   if (!origin) return;
+  const now = window.performance.now();
+  if (!critical && now - lastTapVisualAt < TAP_VISUAL_MS) return;
+  lastTapVisualAt = now;
   fxBridge.burstAt(origin.x, origin.y, critical ? 'crit' : 'tap');
   floatAt(origin.x, origin.y - 28, `+${formatDecimal(amount, 1)}`, critical ? 'crit' : 'coin');
   if (critical) shake($('.term'), 6);

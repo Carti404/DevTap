@@ -55,7 +55,7 @@ export function PixelFxLayer() {
       switch (event.type) {
         case 'tap': {
           const now = window.performance.now();
-          if (!event.origin || (!event.critical && now - lastTapFxAt.current < TAP_FX_INTERVAL_MS)) return;
+          if (!event.origin || (!event.critical && (event.combo >= 5 || now - lastTapFxAt.current < TAP_FX_INTERVAL_MS))) return;
           lastTapFxAt.current = now;
           const point = toLocal(event.origin.x, event.origin.y);
           return spawn(event.critical ? 'critBurst' : 'tapSpark', point.x, point.y);

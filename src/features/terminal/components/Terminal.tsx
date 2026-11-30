@@ -2,15 +2,14 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { ensureGsap, reducedMotion } from '../../../components/motion/motion';
 import { useTerminalFeed } from '../hooks/useTerminalFeed';
 import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
-import { gameSelectors, useGameStore } from '../../../store/gameStore';
 import { PixelCompanion } from '../../pixelart/components/PixelCompanion';
 import { CodeLine, CodeTokens } from './CodeLine';
 
 /** Terminal marina = área de juego. Muestra el código que se escribe con cada tap. */
-export function Terminal() {
+export function Terminal({ heat }: { heat: number }) {
   const { lines, typing, flash } = useTerminalFeed();
   const reduce = useReducedMotion();
-  const combo = useGameStore(gameSelectors.combo);
+  const alive = heat > 0.03;
   const body = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -24,7 +23,7 @@ export function Terminal() {
 
   return (
     <div className="term-wrap" data-in>
-      <div className={`term${reduce ? '' : ' term--companion'}${combo >= 5 ? ' term--alive' : ''}`}>
+      <div className={`term${reduce ? '' : ' term--companion'}${alive ? ' term--alive' : ''}`}>
         <div className="term-bar">
           <span className="dots" aria-hidden="true">
             <i className="r" />
@@ -36,10 +35,10 @@ export function Terminal() {
         </div>
         <div ref={body} className="term-body" aria-label="Terminal de código" role="log">
           {lines.map((line) => (
-            <CodeLine key={line.id} text={line.text} alive={combo >= 5} />
+            <CodeLine key={line.id} text={line.text} alive={alive} />
           ))}
           <div className="term-line">
-            <CodeTokens text={typing} alive={combo >= 5} />
+            <CodeTokens text={typing} alive={alive} />
             <span className="cursor" aria-hidden="true">▌</span>
           </div>
         </div>

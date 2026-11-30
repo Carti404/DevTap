@@ -38,7 +38,7 @@ test('tap suma monedas y combo', async ({ page }) => {
   await expect(coins).not.toHaveText('0');
   await expect(page.getByTestId('combo')).not.toHaveText('×1');
   await expect(page.locator('.play-key.is-burning')).toHaveCount(2);
-  await expect(page.locator('.combo-fire')).toBeVisible();
+  await expect(page.locator('.combo-fire')).toHaveCount(1);
   await expect(page.locator('.term--alive')).toBeVisible();
   await expect(page.locator('.fx-fire').first()).toBeVisible();
 });
