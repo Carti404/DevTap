@@ -9,6 +9,7 @@ import { useHashRoute } from '../features/navigation/hooks/useHashRoute';
 import { useApplySettings } from '../features/settings/hooks/useApplySettings';
 import { SettingsScreen } from '../features/settings/components/SettingsScreen';
 import { PackModal } from '../features/shop/components/PackModal';
+import { PixelFxLayer } from '../features/pixelart/components/PixelFxLayer';
 import { useUiStore } from '../store/uiStore';
 import { useBootRoute } from './hooks/useBootRoute';
 import { useGameLoop } from './hooks/useGameLoop';
@@ -44,6 +45,7 @@ export default function App() {
           </>
         )}
         <FxCanvas />
+        <PixelFxLayer />
         <Toast />
       </div>
     </div>

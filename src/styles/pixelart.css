@@ -1,0 +1,31 @@
+/* Capa de sprites pixel art: efectos breves, nítidos y no interactivos. */
+.pixel-fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 58;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pixel-fx {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 0 rgba(10, 26, 58, .28));
+}
+.pixel-sprite {
+  display: block;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+html[data-motion=reduced] .pixel-fx-layer { display: none; }
+
+.pixel-companion {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .96;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .24));
+}
+html[data-motion=reduced] .pixel-companion { display: none; }

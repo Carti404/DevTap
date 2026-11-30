@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { ensureGsap, reducedMotion } from '../../../components/motion/motion';
 import { useTerminalFeed } from '../hooks/useTerminalFeed';
+import { PixelCompanion } from '../../pixelart/components/PixelCompanion';
 import { CodeLine, CodeTokens } from './CodeLine';
 
 /** Terminal marina = área de juego. Muestra el código que se escribe con cada tap. */
@@ -38,6 +39,7 @@ export function Terminal() {
             <span className="cursor" aria-hidden="true">▌</span>
           </div>
         </div>
+        <PixelCompanion />
       </div>
     </div>
   );

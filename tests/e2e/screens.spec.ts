@@ -31,7 +31,10 @@ test('tap suma monedas y combo', async ({ page }) => {
   await page.goto('/#/home');
   const coins = page.getByTestId('coins');
   await expect(coins).toHaveText('0');
-  for (let i = 0; i < 60; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
+  await expect(page.locator('.pixel-companion')).toBeVisible();
+  await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
+  await expect(page.locator('.pixel-fx').first()).toBeVisible();
+  for (let i = 0; i < 59; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
   await expect(coins).not.toHaveText('0');
   await expect(page.getByTestId('combo')).not.toHaveText('×1');
 });

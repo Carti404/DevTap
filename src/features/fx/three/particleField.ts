@@ -21,7 +21,7 @@ export interface BurstSpec {
 const MAX = 600;
 
 /**
- * Partículas planas (Flat 2.0: círculo sólido con contorno tinta) en un lienzo WebGL transparente.
+ * Partículas cuadradas con contorno tinta en un lienzo WebGL transparente.
  * Coordenadas en px CSS del contenedor. El bucle solo corre mientras hay partículas vivas.
  */
 export class ParticleField {
