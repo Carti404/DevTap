@@ -38,8 +38,16 @@ describe('starterLogic', () => {
     const { patch, events } = starterLogic.tap(state, 'code', ctx);
     expect(patch.bug).toBeNull();
     expect(patch.stats?.bugsFixed).toBe(1);
-    expect(patch.xp?.gt(state.xp)).toBe(true);
-    expect(events.some((e) => e.type === 'bug' && e.phase === 'fixed')).toBe(true);
+    expect(patch.xp?.minus(40).toString()).toBe('1.09');
+    expect(patch.coins?.minus(80).toString()).toBe('1.09');
+    expect(patch.xp?.toString()).toBe('41.09');
+    expect(patch.coins?.toString()).toBe('81.09');
+    const fixed = events.find((event) => event.type === 'bug' && event.phase === 'fixed');
+    expect(fixed?.type).toBe('bug');
+    if (fixed?.type === 'bug') {
+      expect(fixed.rewardXp?.toString()).toBe('40');
+      expect(fixed.rewardCoins?.toString()).toBe('80');
+    }
   });
 
   it('un bug activo recibe daño sin desaparecer si conserva vida', () => {
