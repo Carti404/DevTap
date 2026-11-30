@@ -9,10 +9,15 @@ export function useApplySettings(): void {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.theme = theme;
-    const system = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    root.dataset.motion = reduceMotion || system ? 'reduced' : 'full';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0A1A3A' : '#F7FAFD');
+    const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const apply = () => {
+      root.dataset.theme = theme;
+      root.dataset.motion = reduceMotion || media?.matches ? 'reduced' : 'full';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0A1A3A' : '#F7FAFD');
+    };
+    apply();
+    media?.addEventListener('change', apply);
+    return () => media?.removeEventListener('change', apply);
   }, [theme, reduceMotion]);
 
   useEffect(() => {

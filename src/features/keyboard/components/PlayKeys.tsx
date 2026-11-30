@@ -14,7 +14,7 @@ function squash(el: HTMLElement | null): void {
 }
 
 /** Las dos teclas equipadas. Pulsar = tap. En escritorio también F/J o ←/→. */
-export function PlayKeys() {
+export function PlayKeys({ heat }: { heat: number }) {
   const equipped = useGameStore((s) => s.equippedKeys);
   const tap = useGameStore((s) => s.tap);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -52,6 +52,7 @@ export function PlayKeys() {
             refs.current[slot] = el;
           }}
           keycap={findKeycap(id)}
+          heat={heat}
           onPress={onPointer(slot as 0 | 1)}
         />
       ))}
