@@ -33,7 +33,7 @@
 /* Área de código: el scroll lo controla el juego (siempre muestra la última línea). */
 .term-body {
   flex: 1;
-  padding: 6px 20px 16px;
+  padding: 6px 20px 96px;
   font: 400 14px/1.6 var(--dt-font-mono);
   overflow: hidden;
   scrollbar-width: none;
