@@ -11,7 +11,7 @@ La referencia detallada obligatoria es `docs/04_ESTRUCTURA_CARPETAS.md`. Este ar
 
 ## 1. Principio central
 
-La lógica del juego es independiente de React, PixiJS, Capacitor, red y servicios externos.
+La lógica del juego es independiente de React, three.js/GSAP, Capacitor, red y servicios externos.
 
 La UI debe poder reemplazarse sin reescribir fórmulas. Backend, anuncios, compras, almacenamiento o sincronización deben integrarse mediante adaptadores sin contaminar el dominio.
 
@@ -144,7 +144,7 @@ Las implementaciones web, Capacitor y mock deben ser intercambiables.
 
 React/DOM se usa para HUD, paneles, tiendas, navegación, formularios y accesibilidad.
 
-PixiJS se reserva para efectos intensivos: partículas, monedas flotantes, destellos y explosiones de código. No uses PixiJS para formularios o layout que DOM puede resolver mejor.
+three.js (carga diferida, en `features/fx`) se reserva para efectos intensivos: partículas, paquetes de red, destellos y fondos animados. GSAP cubre microinteracciones de DOM. No uses three.js para formularios o layout que DOM puede resolver mejor. Toda animación respeta `prefers-reduced-motion` y el ajuste «Movimiento reducido».
 
 Los componentes no deben contener fórmulas de economía ni acceder directamente a APIs nativas o almacenamiento.
 

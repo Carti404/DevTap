@@ -257,7 +257,7 @@ src/
 | Endpoint cliente | `src/services/api/endpoints/` | `career.endpoints.ts` |
 | Mapper DTO ↔ dominio | `src/services/api/mappers/` | `career.mapper.ts` |
 | Servicio de persistencia | `src/services/persistence/` | `local-save.service.ts` |
-| Servicio de audio | `src/services/audio/` | `howler-audio.service.ts` |
+| Servicio de audio | `src/services/audio/` | `webAudioSfx.ts` |
 | Servicio de hápticos | `src/services/haptics/` | `capacitor-haptics.service.ts` |
 | Configuración pública | `src/config/` | `env.ts` |
 | Tokens visuales | `src/styles/` | `tokens.css` |
@@ -309,7 +309,7 @@ Ejemplos:
 ```text
 local-save.service.ts
 capacitor-haptics.service.ts
-howler-audio.service.ts
+webAudioSfx.ts
 revenuecat-iap.service.ts
 ```
 

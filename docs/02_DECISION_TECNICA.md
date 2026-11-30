@@ -6,12 +6,13 @@ La stack recomendada para construir DevTap es:
 
 - **Vite** como herramienta de desarrollo y build.
 - **React 18 + TypeScript** como base de UI.
-- **CSS moderno personalizado** para el sistema visual cozy.
-- **PixiJS** como capa futura de partículas y efectos 2D.
+- **CSS moderno personalizado** con tokens del manual de identidad v1.2 (tema oscuro «Navy» estilo Mimo por defecto, claro «Cielo» opcional).
+- **GSAP 3** (+ Flip, @gsap/react) para microinteracciones y transiciones de UI.
+- **three.js** (carga diferida) para partículas, paquetes en la red y fondos de cuadros.
 - **Zustand** para estado global.
 - **decimal.js** para economía numérica precisa.
 - **Capacitor** cuando el prototipo web esté validado y se prepare la versión móvil.
-- **Howler.js** para audio de switches cuando se integren assets reales.
+- **WebAudio sintetizado** para los switches (mismo patrón que los juegos de Resoft); Howler.js o samples reales podrán entrar después detrás de `SfxPort`.
 
 Esta decisión prioriza velocidad de iteración, claridad visual y compatibilidad futura con Android/iOS.
 
@@ -35,7 +36,9 @@ Unity o Godot serían válidos para un juego más orientado a escenas, físicas 
 
 Una stack web permite prototipar más rápido, reutilizar lógica entre plataformas y mantener una interfaz muy controlada.
 
-## Por qué PixiJS y no Phaser
+## Por qué three.js y no Phaser/PixiJS
+
+> Actualización frontend v1 (nov 2026): se sustituyó PixiJS por three.js para reutilizar el patrón de efectos de los juegos de Resoft (partículas en shader con `Points`, DPR limitado a 1.5, import dinámico). El razonamiento original se conserva abajo como contexto.
 
 Phaser es un framework de juego completo. PixiJS es un motor de renderizado 2D más ligero.
 
@@ -145,7 +148,7 @@ El audio de switches es parte central de la identidad del juego, pero no se impl
 
 Cuando se implemente:
 
-- se usará Howler.js;
+- hoy se sintetiza con WebAudio (`src/services/audio/webAudioSfx.ts`, perfiles por switch); Howler.js sigue siendo opción para samples reales;
 - los samples deberán estar precargados;
 - se evitarán solapamientos excesivos;
 - se aplicará variación sutil de pitch;
