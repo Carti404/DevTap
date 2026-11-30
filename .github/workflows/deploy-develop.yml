@@ -54,6 +54,9 @@ jobs:
           DEPLOY_ROOT: ${{ vars.DEVTAP_DEPLOY_ROOT }}
         run: |
           SSH_COMMAND="ssh -i ${HOME}/.ssh/devtap_deploy_key -p ${DEPLOY_PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes"
-          rsync -az --delete -e "${SSH_COMMAND}" dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_ROOT}/html/"
+          RELEASE_DIR="${DEPLOY_ROOT}/releases/${GITHUB_SHA}"
           ssh -i "${HOME}/.ssh/devtap_deploy_key" -p "${DEPLOY_PORT}" -o BatchMode=yes -o StrictHostKeyChecking=yes \
-            "${DEPLOY_USER}@${DEPLOY_HOST}" "cd '${DEPLOY_ROOT}' && docker compose up -d"
+            "${DEPLOY_USER}@${DEPLOY_HOST}" "mkdir -p '${DEPLOY_ROOT}/releases'"
+          rsync -az --delete -e "${SSH_COMMAND}" dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${RELEASE_DIR}/"
+          ssh -i "${HOME}/.ssh/devtap_deploy_key" -p "${DEPLOY_PORT}" -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" "ln -sfn 'releases/${GITHUB_SHA}' '${DEPLOY_ROOT}/current.tmp' && mv -T '${DEPLOY_ROOT}/current.tmp' '${DEPLOY_ROOT}/current' && cd '${DEPLOY_ROOT}' && docker compose up -d && test -f '${DEPLOY_ROOT}/current/index.html'"
