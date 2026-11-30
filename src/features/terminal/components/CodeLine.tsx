@@ -7,9 +7,9 @@ function wordSeed(word: string, tokenIndex: number): number {
 }
 
 function aliveChars(text: string, tokenIndex: number) {
-  return text.split(/([A-Za-z_$][\w$]*)/g).map((part, partIndex) => {
+  return text.split(/([\p{L}_$][\p{L}\p{N}_$]*)/gu).map((part, partIndex) => {
     const seed = wordSeed(part, tokenIndex + partIndex);
-    if (/^[A-Za-z_$][\w$]*$/.test(part) && seed % 7 < 2) {
+    if (/^[\p{L}_$][\p{L}\p{N}_$]*$/u.test(part) && seed % 7 < 2) {
       return (
         <span key={`${tokenIndex}-${partIndex}`} className="fx-word-rainbow" style={{ animationDelay: `${-(seed * 41)}ms` }}>
           {part}
