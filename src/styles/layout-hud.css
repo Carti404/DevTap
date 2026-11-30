@@ -1,0 +1,220 @@
+﻿.app-shell {
+  position: relative;
+  width: min(1440px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.ambient {
+  position: fixed;
+  z-index: 0;
+  width: 340px;
+  height: 340px;
+  border: 3px solid rgba(61, 43, 31, 0.05);
+  border-radius: 38% 62% 58% 42%;
+  filter: blur(1px);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.ambient-one {
+  top: 12%;
+  left: -140px;
+  background: var(--pink);
+  animation: ambientDrift 12s ease-in-out infinite;
+}
+
+.ambient-two {
+  right: -120px;
+  bottom: 10%;
+  background: var(--mint);
+  animation: ambientDrift 14s ease-in-out infinite reverse;
+}
+
+.ambient-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.18;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(61, 43, 31, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 43, 31, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 72%, transparent);
+}
+
+.hud,
+.game-layout,
+.prototype-note {
+  position: relative;
+  z-index: 1;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  min-width: 210px;
+  gap: 12px;
+}
+
+.brand-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 3px solid var(--coffee);
+  border-radius: 19px;
+  color: var(--coffee);
+  background: linear-gradient(145deg, var(--butter), var(--peach));
+  box-shadow: 0 6px 0 var(--coffee), 0 14px 24px var(--shadow);
+  font-size: 1.75rem;
+  font-weight: 950;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: var(--coffee-soft);
+  font-size: 0.69rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.75rem, 4vw, 2.65rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  margin-bottom: 3px;
+  font-size: 0.86rem;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.resource-card {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px 14px;
+  gap: 11px;
+  border: 3px solid var(--coffee);
+  border-radius: 22px;
+  background: rgba(255, 253, 247, 0.78);
+  box-shadow: 0 5px 0 rgba(61, 43, 31, 0.9), 0 14px 26px var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.resource-card p {
+  margin-bottom: 1px;
+  color: var(--coffee-soft);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.resource-card strong {
+  display: block;
+  max-width: 145px;
+  overflow: hidden;
+  font-size: clamp(1rem, 2.2vw, 1.28rem);
+  font-weight: 950;
+  letter-spacing: -0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resource-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 2px solid var(--coffee);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.52);
+  font-size: 1.05rem;
+  font-weight: 950;
+}
+
+.coins-card .resource-icon {
+  background: var(--butter);
+}
+
+.bits-card .resource-icon {
+  background: var(--lavender);
+}
+
+.xp-card .resource-icon {
+  background: var(--mint);
+}
+
+.rank-card .resource-icon {
+  background: var(--pink);
+}
+
+.session-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 104px;
+  min-height: 52px;
+  padding: 8px 14px;
+  gap: 6px;
+  border: 3px solid var(--coffee);
+  border-radius: 999px;
+  background: var(--coffee);
+  color: var(--paper);
+  box-shadow: 0 5px 0 rgba(61, 43, 31, 0.45), 0 12px 26px var(--shadow);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.session-chip span {
+  font-size: 1.15rem;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.68fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.play-column,
+.side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+

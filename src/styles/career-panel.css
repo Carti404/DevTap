@@ -1,0 +1,154 @@
+﻿.side-card {
+  padding: 18px;
+  background: rgba(255, 253, 247, 0.84);
+  backdrop-filter: blur(14px);
+}
+
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 12px;
+}
+
+.card-heading.compact {
+  align-items: center;
+}
+
+.level-badge,
+.status-pill,
+.rarity-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border: 2px solid var(--coffee);
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 950;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.level-badge {
+  background: var(--butter);
+}
+
+.status-ready {
+  background: var(--mint);
+}
+
+.status-locked {
+  background: var(--pink);
+}
+
+.progress-copy {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--coffee-soft);
+  font-size: 0.72rem;
+  font-weight: 850;
+  gap: 12px;
+}
+
+.career-progress-bar {
+  height: 18px;
+  margin-bottom: 13px;
+  overflow: hidden;
+  border: 2px solid var(--coffee);
+  border-radius: 999px;
+  background: rgba(61, 43, 31, 0.1);
+}
+
+.career-progress-bar div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--mint), var(--butter), var(--peach));
+  transition: width 180ms ease-out;
+}
+
+.next-unlock {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 11px;
+  gap: 10px;
+  border: 2px dashed rgba(61, 43, 31, 0.48);
+  border-radius: 18px;
+  background: rgba(255, 234, 166, 0.28);
+}
+
+.unlock-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 2px solid var(--coffee);
+  border-radius: 12px;
+  background: var(--butter);
+  font-weight: 950;
+}
+
+.next-unlock p {
+  margin-bottom: 1px;
+  color: var(--coffee-soft);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.next-unlock strong {
+  font-size: 0.83rem;
+}
+
+.career-roadmap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.roadmap-step {
+  min-height: 74px;
+  padding: 9px;
+  border: 2px solid rgba(61, 43, 31, 0.42);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.roadmap-step span {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 6px;
+  place-items: center;
+  border: 2px solid var(--coffee);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 0.64rem;
+  font-weight: 950;
+}
+
+.roadmap-step p {
+  margin-bottom: 0;
+  font-size: 0.67rem;
+  font-weight: 850;
+  line-height: 1.18;
+}
+
+.roadmap-done {
+  background: rgba(189, 235, 216, 0.48);
+}
+
+.roadmap-active {
+  border-color: var(--coffee);
+  background: rgba(255, 234, 166, 0.52);
+  box-shadow: 0 3px 0 rgba(61, 43, 31, 0.8);
+}
+
+.roadmap-locked {
+  opacity: 0.52;
+}
+

@@ -1,0 +1,102 @@
+﻿.terminal-card {
+  overflow: hidden;
+  background: var(--terminal);
+}
+
+.terminal-toolbar {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  gap: 12px;
+  border-bottom: 3px solid rgba(255, 243, 223, 0.12);
+  color: #f8ead6;
+  background: rgba(30, 21, 18, 0.74);
+}
+
+.window-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.window-dots span {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(61, 43, 31, 0.75);
+  border-radius: 50%;
+}
+
+.window-dots span:nth-child(1) {
+  background: var(--pink-strong);
+}
+
+.window-dots span:nth-child(2) {
+  background: var(--butter);
+}
+
+.window-dots span:nth-child(3) {
+  background: var(--mint-strong);
+}
+
+.terminal-title {
+  flex: 1;
+  overflow: hidden;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminal-status {
+  padding: 4px 9px;
+  border: 1px solid rgba(189, 235, 216, 0.45);
+  border-radius: 999px;
+  color: var(--mint);
+  background: rgba(189, 235, 216, 0.1);
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.68rem;
+}
+
+.terminal-screen {
+  height: clamp(230px, 34vh, 360px);
+  padding: 18px;
+  overflow: hidden auto;
+  color: #f6e7d0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(205, 185, 247, 0.14), transparent 17rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+    var(--terminal-deep);
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  scrollbar-color: rgba(255, 243, 223, 0.28) transparent;
+}
+
+.terminal-line {
+  display: flex;
+  margin: 0 0 8px;
+  gap: 9px;
+  align-items: baseline;
+  animation: terminalIn 170ms ease-out;
+  font-size: clamp(0.74rem, 1.7vw, 0.91rem);
+  line-height: 1.42;
+}
+
+.terminal-prefix {
+  color: var(--mint);
+  font-weight: 900;
+}
+
+.terminal-line-critical {
+  color: var(--peach);
+  text-shadow: 0 0 16px rgba(242, 154, 98, 0.4);
+}
+
+.terminal-line-bits {
+  color: var(--lavender);
+  text-shadow: 0 0 16px rgba(205, 185, 247, 0.42);
+}
+
+.terminal-line-level,
+.terminal-line-success {
+  color: var(--mint);
+}
+

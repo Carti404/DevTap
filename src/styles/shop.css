@@ -1,0 +1,107 @@
+﻿.switch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.switch-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 10px;
+  gap: 10px;
+  border: 2px solid rgba(61, 43, 31, 0.34);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.46);
+}
+
+.switch-item.owned {
+  border-color: var(--coffee);
+  background: rgba(189, 235, 216, 0.36);
+}
+
+.switch-sample {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.switch-sample span {
+  display: block;
+  width: 15px;
+  border: 2px solid var(--coffee);
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--paper), var(--lavender));
+  box-shadow: 0 3px 0 rgba(61, 43, 31, 0.8);
+}
+
+.switch-sample span:first-child {
+  height: 26px;
+}
+
+.switch-sample span:last-child {
+  height: 21px;
+  background: linear-gradient(180deg, var(--paper), var(--mint));
+}
+
+.switch-item h3,
+.switch-item p {
+  margin: 0;
+}
+
+.switch-item p {
+  color: var(--coffee-soft);
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+.rarity-chip {
+  background: var(--lavender-soft);
+  font-size: 0.58rem;
+}
+
+.switch-item.owned .rarity-chip {
+  background: var(--mint);
+}
+
+.booster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.booster-item {
+  min-height: 92px;
+  padding: 10px 8px;
+  border: 2px solid rgba(61, 43, 31, 0.34);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 234, 166, 0.24));
+  text-align: center;
+}
+
+.booster-item span {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 6px;
+  place-items: center;
+  border: 2px solid var(--coffee);
+  border-radius: 9px;
+  background: var(--butter);
+  font-size: 0.72rem;
+}
+
+.booster-item h3 {
+  font-size: 0.68rem;
+  line-height: 1.15;
+}
+
+.booster-item p {
+  margin: 0;
+  color: var(--coffee-soft);
+  font-size: 0.62rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
