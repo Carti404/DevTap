@@ -14,6 +14,8 @@ export function createInitialSnapshot(): GameSnapshot {
     ownedKeys: ['code', 'braces', 'prompt'],
     equippedKeys: ['code', 'braces'],
     stats: { taps: 0, crits: 0, bugsFixed: 0, bestCombo: 0, round: 1, offlineMinutes: 0 },
+    bug: null,
+    nextBugAt: 0,
   };
 }
 
@@ -29,5 +31,6 @@ export function createDemoSnapshot(now: number): GameSnapshot {
     upgradeLevels: { 'tap-power': 9, 'passive-income': 9, critical: 9, 'offline-time': 9, 'auto-script': 4 },
     nodes: { core: 'ok', dev: 'ok', qa: 'ok', staging: 'ok', prod: 'locked' },
     stats: { taps: 1840, crits: 37, bugsFixed: 16, bestCombo: 2, round: 8, offlineMinutes: 30 },
+    nextBugAt: now + 2500,
   };
 }

@@ -61,9 +61,16 @@ function react(event: GameEvent): void {
       return haptics.cue('success');
     case 'equip':
       return sfx.play('toggle');
-    case 'bug':
+    case 'bug': {
       sfx.play(event.phase === 'spawn' ? 'bugAlarm' : event.phase === 'fixed' ? 'buy' : 'denied');
-      return haptics.cue(event.phase === 'spawn' ? 'warning' : event.phase === 'fixed' ? 'success' : 'error');
+      haptics.cue(event.phase === 'spawn' ? 'warning' : event.phase === 'fixed' ? 'success' : 'error');
+      if (event.phase === 'spawn') return toast('¡Bug en el código! Atácalo con las teclas');
+      if (event.phase === 'fixed') {
+        const reward = [event.rewardXp && `+${formatDecimal(event.rewardXp, 0)} XP`, event.rewardCoins && `+${formatDecimal(event.rewardCoins, 1)} monedas`].filter(Boolean).join(' y ');
+        return toast(`Bug corregido: ${reward}`);
+      }
+      return toast('El bug escapó');
+    }
   }
 }
 

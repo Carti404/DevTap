@@ -17,7 +17,7 @@ export type GameEvent =
   | { type: 'nodeOnline'; id: NodeId }
   | { type: 'packOpened'; keyId: KeycapId; rarity: Rarity; isNew: boolean }
   | { type: 'equip'; keyId: KeycapId; slot: 0 | 1 }
-  | { type: 'bug'; phase: 'spawn' | 'fixed' | 'failed' };
+  | { type: 'bug'; phase: 'spawn' | 'fixed' | 'failed'; rewardCoins?: Decimal; rewardXp?: Decimal };
 
 type Listener = (event: GameEvent) => void;
 

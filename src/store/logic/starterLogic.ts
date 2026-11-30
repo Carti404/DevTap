@@ -9,11 +9,12 @@ import {
   tapPowerBase,
   uptimeMultiplier,
 } from '../../core/economy/economy';
+import { bugCoinReward, bugDamage, bugMaxHp, bugTimeLimitMs, bugXpReward, nextBugDelayMs } from '../../core/bugs/bugs';
 import { getCareerLevel } from '../../core/progression/progression';
 import { formatDuration, formatShort } from '../../core/shared/format';
 import type { UpgradeId } from '../../core/catalog/upgrades.catalog';
 import type { GameEvent } from '../gameEvents';
-import type { GameSnapshot } from '../game.types';
+import type { BugEncounter, GameSnapshot } from '../game.types';
 import type { GameLogic, LogicResult, UpgradeView } from './gameLogic';
 import { STARTER_RULES, costOf, onlineNodes, tapMultiplier, upgradeDef, uptimeChain } from './starterRules';
 import { starterPurchases } from './starterPurchases';
@@ -35,6 +36,11 @@ function income(state: GameSnapshot): Decimal {
     .mul(uptimeMultiplier(uptimeChain(state)));
 }
 
+function spawnBug(state: GameSnapshot, now: number): BugEncounter {
+  const maxHp = bugMaxHp(getCareerLevel(state.xp).level);
+  return { hp: maxHp, maxHp, expiresAt: now + bugTimeLimitMs(maxHp) };
+}
+
 /** Implementación provisional de GameLogic. Usa las fórmulas existentes de core/. */
 export const starterLogic: GameLogic = {
   ...starterPurchases,
@@ -50,31 +56,58 @@ export const starterLogic: GameLogic = {
       critChance: BASE_CRIT_CHANCE + state.upgradeLevels.critical * STARTER_RULES.critChancePerLevel,
       randomRoll: ctx.random(),
     });
-    const xp = state.xp.plus(result.xp);
+
+    let coinsGain = result.coins;
+    let xpGain = result.xp;
+    let bug = state.bug;
+    let nextBugAt = state.nextBugAt;
+    let bugsFixed = state.stats.bugsFixed;
+    const events: GameEvent[] = [
+      { type: 'tap', keyId, amount: result.coins, critical: result.isCritical, combo: Math.floor(result.comboMultiplier.toNumber()) },
+    ];
+
+    if (bug) {
+      const hp = Math.max(0, bug.hp - bugDamage({ critical: result.isCritical, comboMultiplier: result.comboMultiplier.toNumber() }));
+      if (hp === 0) {
+        const tapBase = tapPowerBase(before.level).mul(tapMultiplier(state)).mul(uptimeMultiplier(uptimeChain(state)));
+        const rewardCoins = bugCoinReward({ incomePerSecond: income(state), tapBase });
+        const rewardXp = bugXpReward(before.level);
+        coinsGain = coinsGain.plus(rewardCoins);
+        xpGain = xpGain.plus(rewardXp);
+        bugsFixed += 1;
+        bug = null;
+        nextBugAt = ctx.now + nextBugDelayMs(ctx.random());
+        events.push({ type: 'bug', phase: 'fixed', rewardCoins, rewardXp });
+      } else {
+        bug = { ...bug, hp };
+      }
+    }
+
+    const xp = state.xp.plus(xpGain);
     const after = getCareerLevel(xp);
     const multiplier = Math.floor(result.comboMultiplier.toNumber());
     const prevMultiplier = Math.floor(comboMultiplier(state.comboCount).toNumber());
     const dropped = ctx.random() < BITS_DROP_CHANCE;
 
-    const events: GameEvent[] = [
-      { type: 'tap', keyId, amount: result.coins, critical: result.isCritical, combo: multiplier },
-    ];
     if (multiplier > prevMultiplier && state.comboExpiresAt > ctx.now) events.push({ type: 'comboUp', multiplier });
     if (after.level > before.level) events.push({ type: 'levelUp', level: after.level, title: after.title });
     if (dropped) events.push({ type: 'btcDrop', amount: BITS_DROP_AMOUNT });
 
     return {
       patch: {
-        coins: state.coins.plus(result.coins),
+        coins: state.coins.plus(coinsGain),
         btc: dropped ? state.btc.plus(BITS_DROP_AMOUNT) : state.btc,
         xp,
         comboCount,
         comboExpiresAt: ctx.now + COMBO_WINDOW_MS,
+        bug,
+        nextBugAt,
         stats: {
           ...state.stats,
           taps: state.stats.taps + 1,
           crits: state.stats.crits + (result.isCritical ? 1 : 0),
           bestCombo: Math.max(state.stats.bestCombo, multiplier),
+          bugsFixed,
         },
       },
       events,
@@ -83,10 +116,24 @@ export const starterLogic: GameLogic = {
 
   tick(state, deltaMs, ctx) {
     const patch: Partial<GameSnapshot> = {};
+    const events: GameEvent[] = [];
     if (state.comboCount > 0 && state.comboExpiresAt <= ctx.now) patch.comboCount = 0;
     const perSecond = income(state);
     if (perSecond.gt(0)) patch.coins = state.coins.plus(perSecond.mul(deltaMs / 1000));
-    return Object.keys(patch).length ? { patch, events: [] } : NO_CHANGE;
+
+    let nextBugAt = state.nextBugAt;
+    if (nextBugAt === 0) nextBugAt = ctx.now + nextBugDelayMs(ctx.random());
+    if (state.bug && state.bug.expiresAt <= ctx.now) {
+      patch.bug = null;
+      nextBugAt = ctx.now + nextBugDelayMs(ctx.random());
+      events.push({ type: 'bug', phase: 'failed' });
+    } else if (!state.bug && ctx.now >= nextBugAt) {
+      patch.bug = spawnBug(state, ctx.now);
+      events.push({ type: 'bug', phase: 'spawn' });
+    }
+    if (nextBugAt !== state.nextBugAt) patch.nextBugAt = nextBugAt;
+
+    return Object.keys(patch).length || events.length ? { patch, events } : NO_CHANGE;
   },
 
   incomePerSecond: income,

@@ -1,3 +1,4 @@
+import bugIdleUrl from '../../assets/pixelart/bug-idle.png';
 import comboFlameUrl from '../../assets/pixelart/combo-flame.png';
 import companionCelebrateUrl from '../../assets/pixelart/companion-celebrate.png';
 import companionIdleUrl from '../../assets/pixelart/companion-idle.png';
@@ -43,6 +44,16 @@ export const COMBO_FIRE_ANIMATION = {
   frames: 9,
   fps: 12,
   scale: 1.15,
+  loop: true,
+} as const satisfies PixelAnimationDefinition;
+
+export const BUG_IDLE_ANIMATION = {
+  src: bugIdleUrl,
+  frameWidth: 64,
+  frameHeight: 64,
+  frames: 8,
+  fps: 8,
+  scale: 1.35,
   loop: true,
 } as const satisfies PixelAnimationDefinition;
 

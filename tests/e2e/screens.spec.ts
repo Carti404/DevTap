@@ -44,6 +44,17 @@ test('tap suma monedas y combo', async ({ page }) => {
   await expect(page.locator('.fx-word-rainbow').first()).toBeVisible();
 });
 
+
+test('home muestra el bug activo y las teclas reducen su vida', async ({ page }) => {
+  await page.goto('/?demo#/home');
+  await expect(page.locator('.bug-encounter')).toBeVisible({ timeout: 6000 });
+  await expect(page.locator('.bug-health-fill')).toBeVisible();
+  const before = await page.locator('.bug-hp').textContent();
+  for (let i = 0; i < 4; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
+  await expect(page.locator('.bug-hp')).not.toHaveText(before ?? '');
+  await page.screenshot({ path: `${OUT}/bug-encounter.png` });
+});
+
 test('escritorio: marco de teléfono centrado', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
