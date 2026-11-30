@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Experiencia">
+<g id="icon-xp">
+<path d="M64,16L76.93,48.2L111.55,50.55L84.92,72.8L93.39,106.45L64,88L34.61,106.45L43.08,72.8L16.45,50.55L51.07,48.2Z" fill="#77B8E6" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64,38L71.64,55.48L90.63,57.35L76.36,70.02L80.46,88.65L64,79L47.54,88.65L51.64,70.02L37.37,57.35L56.36,55.48Z" fill="#ECF0F7" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42 54 L62 82 M62 54 L42 82" fill="none" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 54 V82 M70 54 H82 Q92 54 92 64 Q92 74 82 74 H70" fill="none" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M26,32L21.61,33.61L20,38L18.39,33.61L14,32L18.39,30.39L20,26L21.61,30.39Z" fill="#ECF0F7" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M113,28L109.34,29.34L108,33L106.66,29.34L103,28L106.66,26.66L108,23L109.34,26.66Z" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

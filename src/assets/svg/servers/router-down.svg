@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="Router caído">
+<g id="router">
+<g id="feet">
+<ellipse cx="70" cy="168" rx="10" ry="5" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="130" cy="168" rx="10" ry="5" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="antenna-l">
+<circle id="antenna-l-pivot" cx="74" cy="70" r="0" fill="none" data-pivot="base de antena izquierda; oscilar ±6°"/>
+<line x1="74" y1="70" x2="62" y2="18" stroke="#3D2B1F" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="62" cy="14" rx="6" ry="8" fill="#FFC72C" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="antenna-r">
+<circle id="antenna-r-pivot" cx="126" cy="70" r="0" fill="none" data-pivot="base de antena derecha; oscilar ±6° desfasado"/>
+<line x1="126" y1="70" x2="138" y2="18" stroke="#3D2B1F" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="138" cy="14" rx="6" ry="8" fill="#FFC72C" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="body">
+<rect x="44" y="70" width="112" height="96" rx="22" fill="#FFC72C" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="56" y="82" width="88" height="22" rx="11" fill="#FFF4D6" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="face">
+<line x1="84.25" y1="106.02" x2="93.91" y2="115.68" stroke="#3D2B1F" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="84.25" y1="115.68" x2="93.91" y2="106.02" stroke="#3D2B1F" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="106.1" y1="106.02" x2="115.76" y2="115.68" stroke="#3D2B1F" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="106.1" y1="115.68" x2="115.76" y2="106.02" stroke="#3D2B1F" stroke-width="3.2" stroke-linecap="round"/>
+<ellipse cx="87.93" cy="120.28" rx="5.06" ry="2.53" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="112.08" cy="120.28" rx="5.06" ry="2.53" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94.25,126.95 Q100,122.35 105.75,126.95" fill="none" stroke="#3D2B1F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="wifi">
+<circle id="wifi-pivot" cx="148" cy="150" r="0" fill="none" data-pivot="esquina inferior derecha; pulso de escala en uptime"/>
+<circle cx="136" cy="156" r="2.4" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 130 148 Q 136 144 142 148" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 126 142 Q 136 134 146 142" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>

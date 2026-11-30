@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="Nube">
+<g id="cloud-node">
+<g id="rack-128">
+<rect x="70" y="128" width="60" height="16" rx="5" fill="#22A2DD" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82" cy="136" r="2.2" fill="#6ED6AA" stroke="#3D2B1F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92" cy="136" r="2.2" fill="#6ED6AA" stroke="#3D2B1F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="rack-146">
+<rect x="70" y="146" width="60" height="16" rx="5" fill="#22A2DD" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82" cy="154" r="2.2" fill="#6ED6AA" stroke="#3D2B1F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92" cy="154" r="2.2" fill="#6ED6AA" stroke="#3D2B1F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="cloud">
+<circle id="cloud-pivot" cx="96" cy="80" r="0" fill="none" data-pivot="centro de la nube; flotar Y ±6"/>
+<path d="M 46 86
+    C 28 86 20 68 34 58
+    C 32 36 58 24 74 40
+    C 84 24 114 26 122 46
+    C 144 44 154 66 140 80
+    C 148 96 132 110 108 108
+    L 62 108
+    C 48 108 38 98 46 86 Z" fill="#77B8E6" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 58 70 C 70 62 90 62 102 70" fill="#E8F6FC" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="face">
+<circle cx="80.03" cy="74.95" r="5.46" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="99.98" cy="74.95" r="5.46" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80.66" cy="75.37" r="2.62" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="100.6" cy="75.37" r="2.62" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="81.92" cy="73.27" r="1.2" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="101.87" cy="73.27" r="1.2" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="78.98" cy="83.56" rx="4.62" ry="2.31" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="101.03" cy="83.56" rx="4.62" ry="2.31" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84.75,85.975 Q90,91.225 95.25,85.975" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>

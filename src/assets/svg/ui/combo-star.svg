@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Combo">
+<g id="icon">
+<path d="M119.43,41.04L96,64L119.43,86.96L86.63,86.63L86.96,119.43L64,96L41.04,119.43L41.37,86.63L8.57,86.96L32,64L8.57,41.04L41.37,41.37L41.04,8.57L64,32L86.96,8.57L86.63,41.37Z" fill="#FFC72C" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M104.65,47.16L88,64L104.65,80.84L80.97,80.97L80.84,104.65L64,88L47.16,104.65L47.03,80.97L23.35,80.84L40,64L23.35,47.16L47.03,47.03L47.16,23.35L64,40L80.84,23.35L80.97,47.03Z" fill="#FFF4D6" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

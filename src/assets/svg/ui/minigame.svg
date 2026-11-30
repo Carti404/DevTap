@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Minijuego">
+<g id="icon">
+<rect x="16" y="40" width="96" height="56" rx="20" fill="#77B8E6" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="44" cy="68" r="8" fill="#F8F1E3" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="44" y1="56" x2="44" y2="80" stroke="#3D2B1F" stroke-width="5" stroke-linecap="round"/>
+<line x1="32" y1="68" x2="56" y2="68" stroke="#3D2B1F" stroke-width="5" stroke-linecap="round"/>
+<circle cx="84" cy="60" r="6" fill="#D4DDED" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="96" cy="74" r="6" fill="#FFC72C" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

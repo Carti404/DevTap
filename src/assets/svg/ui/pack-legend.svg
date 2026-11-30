@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Sobre legendario">
+<g id="icon">
+<path d="M30 48 Q30 32 50 32 H78 Q98 32 98 48 L92 108 Q92 118 78 118 H50 Q36 118 36 108 Z" fill="#FFF4D6" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="40" width="76" height="20" rx="8" fill="#E0A608" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 20 Q64 10 76 20 L76 44 H52 Z" fill="#22A2DD" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64,66L68.11,76.34L79.22,77.06L70.66,84.16L73.4,94.94L64,89L54.6,94.94L57.34,84.16L48.78,77.06L59.89,76.34Z" fill="#FFC72C" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

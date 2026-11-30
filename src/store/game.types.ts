@@ -1,0 +1,32 @@
+import type Decimal from 'decimal.js';
+import type { KeycapId } from '../core/catalog/keycaps.catalog';
+import type { NodeId, NodeStatus } from '../core/catalog/network.catalog';
+import type { UpgradeId } from '../core/catalog/upgrades.catalog';
+
+export interface PlayerStats {
+  taps: number;
+  crits: number;
+  bugsFixed: number;
+  bestCombo: number;
+  round: number;
+  offlineMinutes: number;
+}
+
+/** Estado serializable del juego. La UI lo lee; solo la lógica (GameLogic) propone cambios. */
+export interface GameSnapshot {
+  coins: Decimal;
+  btc: Decimal;
+  xp: Decimal;
+  comboCount: number;
+  comboExpiresAt: number;
+  upgradeLevels: Record<UpgradeId, number>;
+  nodes: Record<NodeId, NodeStatus>;
+  ownedKeys: KeycapId[];
+  equippedKeys: [KeycapId, KeycapId];
+  stats: PlayerStats;
+}
+
+export interface ScreenPoint {
+  x: number;
+  y: number;
+}

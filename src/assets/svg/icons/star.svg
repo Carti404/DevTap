@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Estrella">
+<g id="icon-star">
+<path d="M64,20L75.76,49.82L107.75,51.79L83.02,72.18L91.04,103.21L64,86L36.96,103.21L44.98,72.18L20.25,51.79L52.24,49.82Z" fill="#FFC72C" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64,44L69.88,57.91L84.92,59.2L73.51,69.09L76.93,83.8L64,76L51.07,83.8L54.49,69.09L43.08,59.2L58.12,57.91Z" fill="#FFF4D6" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M29,28L23.88,29.88L22,35L20.12,29.88L15,28L20.12,26.12L22,21L23.88,26.12Z" fill="#FFF4D6" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M109,36L105.34,37.34L104,41L102.66,37.34L99,36L102.66,34.66L104,31L105.34,34.66Z" fill="#FFF4D6" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100,100L97.07,101.07L96,104L94.93,101.07L92,100L94.93,98.93L96,96L97.07,98.93Z" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

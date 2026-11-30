@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" width="400" height="180" fill="none" role="img" aria-label="Teclado de marca DevTap">
+<g id="brand-keyboard">
+<g id="edge">
+<rect x="16" y="36" width="300" height="128" rx="36" fill="#B05A3A" stroke="#3D2B1F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="board">
+<rect x="16" y="24" width="300" height="128" rx="36" fill="#D47850" stroke="#3D2B1F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="36" width="52" height="28" rx="4" fill="#E09068" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="86" y="36" width="40" height="28" rx="4" fill="#E09068" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="178" y="36" width="44" height="28" rx="4" fill="#E09068" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="228" y="36" width="72" height="28" rx="4" fill="#E09068" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="28" y="108" width="48" height="28" rx="4" fill="#E09068" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="84" y="108" width="64" height="28" rx="4" fill="#E09068" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="200" y="108" width="40" height="28" rx="4" fill="#E09068" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="248" y="108" width="52" height="28" rx="4" fill="#E09068" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="88" y="68" width="64" height="40" rx="10" fill="#8A3E2A" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="168" y="68" width="64" height="40" rx="10" fill="#8A3E2A" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="keychain">
+<path d="M316 44 Q330 36 328 52" fill="#D47850" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="334" cy="44" r="12" fill="none" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="334" cy="44" r="5" fill="#C8C0B8" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="348" y="30" width="22" height="14" rx="3" fill="#FFC72C" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="360" y="48" width="22" height="14" rx="3" fill="#D4DDED" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M348,61L350.35,66.76L356.56,67.22L351.8,71.24L353.29,77.28L348,74L342.71,77.28L344.2,71.24L339.44,67.22L345.65,66.76Z" fill="#FFC72C" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="348" y="84" width="36" height="24" rx="5" fill="#EDE4D6" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="352" y="88" width="28" height="14" rx="3" fill="#E8F6FC" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="346" y="106" width="40" height="6" rx="2" fill="#D8D0C4" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Perfil">
+<g id="icon">
+<circle cx="64" cy="52" r="18" fill="#77B8E6" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M32 104 Q32 76 64 76 Q96 76 96 104 Z" fill="#E8F6FC" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

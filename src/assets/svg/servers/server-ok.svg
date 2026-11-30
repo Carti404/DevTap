@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="Servidor en línea">
+<g id="server-ok">
+<g id="feet">
+<ellipse cx="65" cy="148" rx="8" ry="4" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="115" cy="148" rx="8" ry="4" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="side">
+<polygon points="131,52 157,37.7 157,127.7 131,142" fill="#2DB872" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="top">
+<polygon points="59,52 129,52 157,37.7 85,37.7" fill="#E3F7EF" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="front">
+<rect x="49" y="52" width="82" height="90" rx="14" fill="#6ED6AA" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="57" y="60" width="66" height="18" rx="10" fill="#E3F7EF" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="vents">
+<line x1="141" y1="70" x2="141" y2="120" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="147" y1="70" x2="147" y2="120" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="153" y1="70" x2="153" y2="120" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="leds">
+<circle cx="68" cy="114" r="3.4" fill="#2DB872" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="114" r="3.4" fill="#2DB872" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92" cy="114" r="3.4" fill="#2DB872" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="104" cy="114" r="3.4" fill="#2DB872" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68" cy="126" r="3.4" fill="#2DB872" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="126" r="3.4" fill="#2DB872" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92" cy="126" r="3.4" fill="#2DB872" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="104" cy="126" r="3.4" fill="#2DB872" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="face-wrap">
+<g id="face">
+<circle cx="75.08" cy="82.85" r="5.98" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.8800000000000003" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="96.93" cy="82.85" r="5.98" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.8800000000000003" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75.77" cy="83.31" r="2.87" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="97.62" cy="83.31" r="2.87" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77.15" cy="81.01" r="1.32" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="98.99" cy="81.01" r="1.32" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="73.93" cy="92.28" rx="5.06" ry="2.53" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="98.08" cy="92.28" rx="5.06" ry="2.53" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M80.25,94.925 Q86,100.675 91.75,94.925" fill="none" stroke="#3D2B1F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+
+
+</g>
+</svg>

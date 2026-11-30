@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Tecla Rayo">
+<g id="key-bolt-idle">
+<g id="edge">
+<rect x="10" y="16" width="108" height="100" rx="24" fill="#C49414" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="face">
+<circle id="face-pivot" cx="64" cy="60" r="0" fill="none" data-pivot="centro de la tecla; en pressed traduce Y +8 (se hunde en el canto)"/>
+<rect x="10" y="8" width="108" height="100" rx="24" fill="#F8EBB0" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="highlight">
+<rect x="24" y="18" width="80" height="26" rx="13" fill="#FFF6D0" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="glyph">
+<path d="M70 32
+    L50 58
+    L66 58
+    L56 88
+    L82 54
+    L66 54
+    Z" fill="#F0C830" stroke="#3D2B1F" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 40 L58 56 L66 56 Z" fill="#F8EBB0" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>

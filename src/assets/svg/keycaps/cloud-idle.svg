@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Tecla Nube">
+<g id="key-cloud-idle">
+<g id="edge">
+<rect x="10" y="16" width="108" height="100" rx="24" fill="#2A7A94" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="face">
+<circle id="face-pivot" cx="64" cy="60" r="0" fill="none" data-pivot="centro de la tecla; en pressed traduce Y +8 (se hunde en el canto)"/>
+<rect x="10" y="8" width="108" height="100" rx="24" fill="#7EC8DC" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="highlight">
+<rect x="24" y="18" width="80" height="26" rx="13" fill="#D0EBF4" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="glyph">
+<path d="M42 68
+    C30 68 26 54 38 48
+    C38 34 56 30 66 40
+    C74 30 92 34 94 50
+    C106 50 108 68 94 70
+    Z" fill="#F4FBFF" stroke="#3D2B1F" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M97,38L93.34,39.34L92,43L90.66,39.34L87,38L90.66,36.66L92,33L93.34,36.66Z" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="face">
+<circle cx="58.11" cy="57.38" r="3.22" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.07" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.89" cy="57.38" r="3.22" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.07" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="58.48" cy="57.63" r="1.55" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.26" cy="57.63" r="1.55" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="59.23" cy="56.39" r="0.71" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="71.01" cy="56.39" r="0.71" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="57.49" cy="62.46" rx="2.73" ry="1.36" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="70.51" cy="62.46" rx="2.73" ry="1.36" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61.21,64.2 Q64,66.37 66.79,64.2" fill="none" stroke="#3D2B1F" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

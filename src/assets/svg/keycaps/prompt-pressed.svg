@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Tecla &gt;_ presionada">
+<g id="key-prompt-pressed">
+<g id="edge">
+<rect x="10" y="24" width="108" height="100" rx="24" fill="#2E8A60" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="face">
+<circle id="face-pivot" cx="64" cy="68" r="0" fill="none" data-pivot="centro de la tecla; en pressed traduce Y +8 (se hunde en el canto)"/>
+<rect x="10" y="16" width="108" height="100" rx="24" fill="#7FCFAB" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="highlight">
+<rect x="24" y="26" width="80" height="26" rx="13" fill="#C8EEDC" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="glyph">
+<polyline points="42,52 60,68 42,84" fill="none" stroke="#3D2B1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 82 H92" fill="none" stroke="#3D2B1F" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>
