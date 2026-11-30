@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { gameEvents, type GameEvent } from '../../../store/gameEvents';
-import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
 import { COMPANION_ANIMATIONS, type CompanionAnimationId } from '../pixelAnimationCatalog';
 import { PixelSprite } from './PixelSprite';
 
@@ -9,7 +8,6 @@ const CELEBRATE_MS = 950;
 
 /** Bit, el compilador pixelado: vive en la terminal y reacciona al ritmo del jugador. */
 export function PixelCompanion() {
-  const reduce = useReducedMotion();
   const [animation, setAnimation] = useState<CompanionAnimationId>('idle');
   const resetTimer = useRef<number | null>(null);
 
@@ -36,7 +34,6 @@ export function PixelCompanion() {
     };
   }, []);
 
-  if (reduce) return null;
   return (
     <span className="pixel-companion" aria-hidden="true">
       <PixelSprite animation={COMPANION_ANIMATIONS[animation]} />

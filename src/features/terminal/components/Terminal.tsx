@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { ensureGsap, reducedMotion } from '../../../components/motion/motion';
 import { useTerminalFeed } from '../hooks/useTerminalFeed';
+import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
 import { PixelCompanion } from '../../pixelart/components/PixelCompanion';
 import { CodeLine, CodeTokens } from './CodeLine';
 
 /** Terminal marina = área de juego. Muestra el código que se escribe con cada tap. */
 export function Terminal() {
   const { lines, typing, flash } = useTerminalFeed();
+  const reduce = useReducedMotion();
   const body = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -20,7 +22,7 @@ export function Terminal() {
 
   return (
     <div className="term-wrap" data-in>
-      <div className="term">
+      <div className={reduce ? 'term' : 'term term--companion'}>
         <div className="term-bar">
           <span className="dots" aria-hidden="true">
             <i className="r" />
@@ -39,7 +41,7 @@ export function Terminal() {
             <span className="cursor" aria-hidden="true">▌</span>
           </div>
         </div>
-        <PixelCompanion />
+        {!reduce && <PixelCompanion />}
       </div>
     </div>
   );
