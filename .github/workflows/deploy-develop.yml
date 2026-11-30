@@ -1,0 +1,59 @@
+name: Deploy develop
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devtap-develop-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate
+        run: |
+          npm run lint
+          npm run check:lines
+          npm run test
+          npm run build
+
+      - name: Configure SSH
+        env:
+          DEVTAP_DEPLOY_SSH_KEY: ${{ secrets.DEVTAP_DEPLOY_SSH_KEY }}
+          DEVTAP_DEPLOY_KNOWN_HOSTS: ${{ secrets.DEVTAP_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d "${HOME}/.ssh"
+          printf '%s\n' "${DEVTAP_DEPLOY_SSH_KEY}" > "${HOME}/.ssh/devtap_deploy_key"
+          chmod 600 "${HOME}/.ssh/devtap_deploy_key"
+          printf '%s\n' "${DEVTAP_DEPLOY_KNOWN_HOSTS}" > "${HOME}/.ssh/known_hosts"
+          chmod 644 "${HOME}/.ssh/known_hosts"
+
+      - name: Deploy static build
+        env:
+          DEPLOY_HOST: ${{ vars.DEVTAP_DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ vars.DEVTAP_DEPLOY_PORT }}
+          DEPLOY_USER: ${{ vars.DEVTAP_DEPLOY_USER }}
+          DEPLOY_ROOT: ${{ vars.DEVTAP_DEPLOY_ROOT }}
+        run: |
+          SSH_COMMAND="ssh -i ${HOME}/.ssh/devtap_deploy_key -p ${DEPLOY_PORT} -o BatchMode=yes -o StrictHostKeyChecking=yes"
+          rsync -az --delete -e "${SSH_COMMAND}" dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_ROOT}/html/"
+          ssh -i "${HOME}/.ssh/devtap_deploy_key" -p "${DEPLOY_PORT}" -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" "cd '${DEPLOY_ROOT}' && docker compose up -d"
