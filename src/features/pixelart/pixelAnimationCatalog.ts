@@ -24,7 +24,7 @@ export interface PixelAnimationDefinition {
 export const PIXEL_ANIMATIONS = {
   tapSpark: { src: tapSparkUrl, frameWidth: 32, frameHeight: 32, frames: 8, fps: 14, scale: 2 },
   critBurst: { src: critBurstUrl, frameWidth: 48, frameHeight: 48, frames: 8, fps: 12, scale: 2 },
-  comboFlame: { src: comboFlameUrl, frameWidth: 32, frameHeight: 48, frames: 8, fps: 12, scale: 1.75 },
+  comboFlame: { src: comboFlameUrl, frameWidth: 72, frameHeight: 72, frames: 9, fps: 12, scale: 0.75 },
   purchaseBurst: { src: purchaseBurstUrl, frameWidth: 40, frameHeight: 40, frames: 8, fps: 13, scale: 1.75 },
   levelUp: { src: levelUpUrl, frameWidth: 48, frameHeight: 48, frames: 8, fps: 12, scale: 2 },
 } as const satisfies Record<string, PixelAnimationDefinition>;
@@ -34,6 +34,17 @@ export const COMPANION_ANIMATIONS = {
   typing: { src: companionTypingUrl, frameWidth: 32, frameHeight: 32, frames: 6, fps: 10, scale: 2.5, loop: true },
   celebrate: { src: companionCelebrateUrl, frameWidth: 32, frameHeight: 32, frames: 8, fps: 10, scale: 2.5 },
 } as const satisfies Record<string, PixelAnimationDefinition>;
+
+/** Fuego continuo compartido por teclas y píldora cuando el combo llega a ×5. */
+export const COMBO_FIRE_ANIMATION = {
+  src: comboFlameUrl,
+  frameWidth: 72,
+  frameHeight: 72,
+  frames: 9,
+  fps: 12,
+  scale: 0.68,
+  loop: true,
+} as const satisfies PixelAnimationDefinition;
 
 export type CompanionAnimationId = keyof typeof COMPANION_ANIMATIONS;
 export type PixelAnimationId = keyof typeof PIXEL_ANIMATIONS;

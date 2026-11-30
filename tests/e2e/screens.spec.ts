@@ -37,6 +37,10 @@ test('tap suma monedas y combo', async ({ page }) => {
   for (let i = 0; i < 59; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
   await expect(coins).not.toHaveText('0');
   await expect(page.getByTestId('combo')).not.toHaveText('×1');
+  await expect(page.locator('.play-key.is-burning')).toHaveCount(2);
+  await expect(page.locator('.combo-fire')).toBeVisible();
+  await expect(page.locator('.term--alive')).toBeVisible();
+  await expect(page.locator('.fx-fire').first()).toBeVisible();
 });
 
 test('escritorio: marco de teléfono centrado', async ({ page }) => {

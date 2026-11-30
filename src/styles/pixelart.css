@@ -29,3 +29,64 @@ html[data-motion=reduced] .pixel-fx-layer { display: none; }
   filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .24));
 }
 html[data-motion=reduced] .pixel-companion { display: none; }
+
+/* Combo vivo: fuego real generado con PixelLab y letras con energía controlada. */
+.play-key { position: relative; }
+.play-key-flame {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: .95;
+}
+.play-key-glyph { position: relative; z-index: 2; }
+.play-key.is-burning { animation: key-heat .72s steps(2) infinite; }
+@keyframes key-heat {
+  50% { filter: brightness(1.14) saturate(1.2); }
+}
+.combo-pill { position: relative; }
+.combo-fire {
+  position: absolute;
+  left: 50%;
+  top: -28px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.combo-pill.is-hot { color: var(--dt-primary-text); }
+.term--alive .term-line { text-shadow: 0 0 7px rgba(255, 138, 46, .2); }
+.term-body .fx-fire,
+.term-body .fx-rainbow,
+.term-body .fx-shake { display: inline-block; }
+.term-body .fx-fire {
+  color: #FFCF04;
+  text-shadow: 0 0 5px #EE0403, 0 -2px 7px #FE8613;
+  animation: letter-flame .5s steps(2) infinite;
+}
+.term-body .fx-rainbow { animation: letter-rainbow 1.8s linear infinite; }
+.term-body .fx-shake { animation: letter-shake .28s steps(2) infinite; }
+@keyframes letter-flame {
+  50% { color: #FE8613; transform: translateY(-1px); }
+}
+@keyframes letter-rainbow {
+  0% { color: #FF8A80; }
+  25% { color: #FFC72C; }
+  50% { color: #6ED6AA; }
+  75% { color: #77B8E6; }
+  100% { color: #F5B4C4; }
+}
+@keyframes letter-shake {
+  25% { transform: translate(-.5px, .5px); }
+  75% { transform: translate(.5px, -.5px); }
+}
+html[data-motion=reduced] .play-key.is-burning,
+html[data-motion=reduced] .fx-fire,
+html[data-motion=reduced] .fx-rainbow,
+html[data-motion=reduced] .fx-shake {
+  animation: none;
+  transform: none;
+  filter: none;
+}
+html[data-motion=reduced] .play-key-flame,
+html[data-motion=reduced] .combo-fire { display: none; }

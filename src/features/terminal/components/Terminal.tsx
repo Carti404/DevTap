@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { ensureGsap, reducedMotion } from '../../../components/motion/motion';
 import { useTerminalFeed } from '../hooks/useTerminalFeed';
 import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
+import { gameSelectors, useGameStore } from '../../../store/gameStore';
 import { PixelCompanion } from '../../pixelart/components/PixelCompanion';
 import { CodeLine, CodeTokens } from './CodeLine';
 
@@ -9,6 +10,7 @@ import { CodeLine, CodeTokens } from './CodeLine';
 export function Terminal() {
   const { lines, typing, flash } = useTerminalFeed();
   const reduce = useReducedMotion();
+  const combo = useGameStore(gameSelectors.combo);
   const body = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -22,7 +24,7 @@ export function Terminal() {
 
   return (
     <div className="term-wrap" data-in>
-      <div className={reduce ? 'term' : 'term term--companion'}>
+      <div className={`term${reduce ? '' : ' term--companion'}${combo >= 5 ? ' term--alive' : ''}`}>
         <div className="term-bar">
           <span className="dots" aria-hidden="true">
             <i className="r" />
@@ -34,10 +36,10 @@ export function Terminal() {
         </div>
         <div ref={body} className="term-body" aria-label="Terminal de código" role="log">
           {lines.map((line) => (
-            <CodeLine key={line.id} text={line.text} />
+            <CodeLine key={line.id} text={line.text} alive={combo >= 5} />
           ))}
           <div className="term-line">
-            <CodeTokens text={typing} />
+            <CodeTokens text={typing} alive={combo >= 5} />
             <span className="cursor" aria-hidden="true">▌</span>
           </div>
         </div>
