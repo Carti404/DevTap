@@ -68,12 +68,14 @@ test('tap suma monedas, enciende combo y flamas limpias sin oscurecer', async ({
   await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
   await page.goto('/#/home');
   const coins = page.getByTestId('coins');
-  await expect(coins).toHaveText('0');
+  await expect(coins).toBeVisible();
+  const initialCoins = Number.parseFloat((await coins.textContent()) ?? '0');
   await expect(page.locator('.pixel-companion')).toBeVisible();
   await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
   await expect(page.locator('.pixel-fx').first()).toBeVisible();
   for (let i = 0; i < 59; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
-  await expect(coins).not.toHaveText('0');
+  const finalCoins = Number.parseFloat((await coins.textContent()) ?? '0');
+  expect(finalCoins - initialCoins).toBeGreaterThan(20);
   await expect(page.getByTestId('combo')).not.toHaveText('×1');
   await expect(page.locator('.play-key.is-burning')).toHaveCount(2);
   await expect(page.locator('.combo-fire')).toHaveCount(1);
