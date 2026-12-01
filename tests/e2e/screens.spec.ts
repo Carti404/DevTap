@@ -1,0 +1,106 @@
+import { expect, test, type ConsoleMessage } from '@playwright/test';
+
+/** Captura cada pantalla en ambos temas y valida flujos clave sin errores de consola. */
+const OUT = process.env.SHOTS_DIR ?? 'test-results/shots';
+const ROUTES = ['login', 'registro', 'ajustes', 'home', 'red', 'mejoras', 'tienda', 'personalizar', 'logros', 'acerca', 'modal'] as const;
+const THEMES = ['dark', 'light'] as const;
+
+for (const theme of THEMES) {
+  test.describe(`tema ${theme}`, () => {
+    for (const route of ROUTES) {
+      test(`${route}`, async ({ page }) => {
+        const errors: string[] = [];
+        page.on('console', (m: ConsoleMessage) => m.type() === 'error' && errors.push(m.text()));
+        page.on('pageerror', (e) => errors.push(e.message));
+        await page.addInitScript((t) => {
+          const envelope = { version: 1, savedAt: new Date().toISOString(), data: { theme: t, soundOn: false, hapticsOn: false, reduceMotion: false, switchId: 'blue' } };
+          localStorage.setItem('devtap.settings', JSON.stringify(envelope));
+          localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' }));
+        }, theme);
+        await page.goto(`/?demo#/${route}`);
+        await page.waitForTimeout(1200);
+        await page.screenshot({ path: `${OUT}/${route}-${theme}.png` });
+        expect(errors).toEqual([]);
+      });
+    }
+  });
+}
+
+test('interfaz limpia: sin bottom bar, sin badge Live, con menú lateral y toast superior', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
+  await page.goto('/#/home');
+
+  await expect(page.locator('nav.dock')).toHaveCount(0);
+  await expect(page.locator('.term .live')).toHaveCount(0);
+  await expect(page.locator('svg.kenney-icon').first()).toBeVisible();
+
+  await page.getByRole('button', { name: 'Menú' }).click();
+  const menu = page.locator('#game-menu');
+  await expect(menu).toBeVisible();
+  for (const label of ['Inicio', 'Red', 'Mejoras', 'Tienda', 'Acerca de', 'Cerrar sesión']) {
+    await expect(menu.getByRole('button', { name: label })).toBeVisible();
+  }
+  await page.waitForTimeout(360);
+  await page.screenshot({ path: `${OUT}/menu-open-dark.png` });
+
+  await menu.getByRole('button', { name: 'Acerca de' }).click();
+  await expect(page.getByRole('heading', { name: 'Acerca de' })).toBeVisible();
+  await page.getByRole('button', { name: 'Volver' }).click();
+
+  await page.getByRole('button', { name: 'Boost' }).click();
+  await page.getByRole('button', { name: 'Boost' }).click();
+  const toast = page.locator('[role="status"]').last();
+  await expect(toast).toBeVisible();
+  await page.waitForTimeout(450);
+  const box = await toast.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.y).toBeGreaterThanOrEqual(8);
+  expect(box!.y).toBeLessThan(100);
+  await page.screenshot({ path: `${OUT}/toast-top-dark.png` });
+
+  while ((await page.getByRole('button', { name: 'Cerrar notificación' }).count()) > 0) {
+    await page.getByRole('button', { name: 'Cerrar notificación' }).last().click();
+  }
+  await expect(page.locator('[role="status"]')).toHaveCount(0);
+});
+
+test('tap suma monedas, enciende combo y flamas limpias sin oscurecer', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
+  await page.goto('/#/home');
+  const coins = page.getByTestId('coins');
+  await expect(coins).toHaveText('0');
+  await expect(page.locator('.pixel-companion')).toBeVisible();
+  await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
+  await expect(page.locator('.pixel-fx').first()).toBeVisible();
+  for (let i = 0; i < 59; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
+  await expect(coins).not.toHaveText('0');
+  await expect(page.getByTestId('combo')).not.toHaveText('×1');
+  await expect(page.locator('.play-key.is-burning')).toHaveCount(2);
+  await expect(page.locator('.combo-fire')).toHaveCount(1);
+  await expect(page.locator('.term--alive')).toBeVisible();
+  await expect(page.locator('.fx-fire').first()).toBeVisible();
+  await expect(page.locator('.fx-word-rainbow').first()).toBeVisible();
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: `${OUT}/combo-burning-dark.png` });
+});
+
+test('home muestra el bug activo y las teclas reducen su vida', async ({ page }) => {
+  await page.goto('/?demo#/home');
+  await expect(page.locator('.bug-encounter')).toBeVisible({ timeout: 6000 });
+  await expect(page.locator('.bug-health-fill')).toBeVisible();
+  const before = await page.locator('.bug-hp').textContent();
+  for (let i = 0; i < 4; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
+  await expect(page.locator('.bug-hp')).not.toHaveText(before ?? '');
+  await page.screenshot({ path: `${OUT}/bug-encounter.png` });
+});
+
+test('escritorio: marco de teléfono centrado', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
+  await page.goto('/?demo#/home');
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${OUT}/desktop-home-dark.png` });
+  await page.goto('/?demo#/login');
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${OUT}/desktop-login-dark.png` });
+});

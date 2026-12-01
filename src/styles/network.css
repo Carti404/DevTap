@@ -1,101 +1,60 @@
-﻿.network-map {
-  position: relative;
-  height: 178px;
-  overflow: hidden;
-  border: 2px solid rgba(61, 43, 31, 0.7);
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(205, 185, 247, 0.35), transparent 8rem),
-    linear-gradient(145deg, #f9f1ff, #eafff5);
-}
-
-.network-lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.network-lines path {
-  fill: none;
-  stroke: rgba(61, 43, 31, 0.45);
-  stroke-dasharray: 4 3;
-  stroke-linecap: round;
-  stroke-width: 1.7;
-}
-
-.network-node {
-  position: absolute;
-  display: flex;
+/* Red: chips de estado y mapa por zonas, con mucho aire. */
+.stat-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 0 0 auto; }
+.stat-row.is-center { justify-content: center; }
+.status-chip, .income-box, .pill-stat {
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 8px;
-  border: 2px solid var(--coffee);
+  gap: 8px;
+  padding: 8px 14px;
   border-radius: 999px;
-  background: var(--paper);
-  box-shadow: 0 3px 0 rgba(61, 43, 31, 0.75);
-  transform: translate(-4px, -50%);
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-hair);
+  box-shadow: var(--dt-soft-shadow);
+  font-family: var(--dt-font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--dt-ink);
 }
+.status-chip { background: var(--dt-success-soft); border-color: transparent; color: var(--dt-success); box-shadow: none; }
+.status-chip.is-off { background: var(--dt-chip); color: var(--dt-ink-soft); }
+.status-chip img, .income-box img, .pill-stat img { width: 18px; height: 18px; }
+.income-box span { font: 700 11px/1 var(--dt-font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--dt-ink-soft); }
+.income-box strong { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 700; }
 
-.network-node span {
-  width: 9px;
-  height: 9px;
-  border: 1px solid rgba(61, 43, 31, 0.7);
-  border-radius: 50%;
-  background: var(--pink);
-}
-
-.network-node-online span {
-  background: var(--mint-strong);
-}
-
-.network-node-idle span {
-  background: var(--butter);
-}
-
-.network-node p {
-  margin: 0;
-  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-  font-size: 0.66rem;
-  font-weight: 900;
-}
-
-.network-lock {
-  position: absolute;
-  inset: 0;
+.map {
+  position: relative;
+  flex: 1;
+  min-height: 0;
   display: grid;
-  place-content: center;
-  padding: 18px;
-  text-align: center;
-  background: rgba(255, 253, 247, 0.6);
-  backdrop-filter: blur(4px);
+  place-items: center;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-hair);
+  box-shadow: var(--dt-soft-shadow);
 }
-
-.network-lock span {
-  margin-bottom: 4px;
-  font-size: 2rem;
-}
-
-.network-lock strong {
-  font-size: 0.88rem;
-}
-
-.network-lock p {
-  margin: 4px 0 0;
-  color: var(--coffee-soft);
-  font-size: 0.72rem;
-  font-weight: 800;
-}
-
-.uptime-preview {
+[data-theme=dark] .map { background: #0E2448; }
+.map-inner { position: relative; width: 350px; height: 340px; flex: 0 0 auto; transform-origin: center center; }
+.map-paths, .map-glow { position: absolute; inset: 0; width: 350px; height: 340px; pointer-events: none; }
+.map-paths .is-live { fill: #2DB872; }
+.map-paths .is-dead { fill: #D4DDED; }
+.room {
+  position: absolute;
+  z-index: 1;
+  height: 80px;
   display: flex;
-  justify-content: space-between;
-  margin-top: 11px;
-  padding: 10px 12px;
-  border: 2px solid rgba(61, 43, 31, 0.32);
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.45);
-  font-size: 0.76rem;
-  font-weight: 850;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--dt-surface);
+  border: 1px solid var(--dt-hair);
+  box-shadow: 0 4px 14px rgba(20, 35, 70, .08);
 }
-
+.room img { width: 40px; height: 40px; }
+.room em { font: 700 12px/1.2 var(--dt-font-ui); font-style: normal; color: var(--dt-ink-soft); }
+.room.is-locked { background: var(--dt-surface2); border: 1.5px dashed #B7C6D8; box-shadow: none; }
+.room.is-locked .lock { width: 24px; height: 24px; opacity: .7; }
+[data-theme=dark] .room.is-locked { background: #13284F; border-color: #2A4376; }

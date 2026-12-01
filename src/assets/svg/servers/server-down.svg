@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="Servidor caído">
+<g id="server-down">
+<g id="feet">
+<ellipse cx="65" cy="148" rx="8" ry="4" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="115" cy="148" rx="8" ry="4" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="side">
+<polygon points="131,52 157,37.7 157,127.7 131,142" fill="#DC2626" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="top">
+<polygon points="59,52 129,52 157,37.7 85,37.7" fill="#FDECEC" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="front">
+<rect x="49" y="52" width="82" height="90" rx="14" fill="#FF8A80" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="57" y="60" width="66" height="18" rx="10" fill="#FDECEC" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="vents">
+<line x1="141" y1="70" x2="141" y2="120" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="147" y1="70" x2="147" y2="120" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="153" y1="70" x2="153" y2="120" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="leds">
+<circle cx="68" cy="114" r="3.4" fill="#FFC72C" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="114" r="3.4" fill="#FFC72C" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92" cy="114" r="3.4" fill="#FFC72C" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="104" cy="114" r="3.4" fill="#FFC72C" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68" cy="126" r="3.4" fill="#FFC72C" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="126" r="3.4" fill="#FFC72C" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92" cy="126" r="3.4" fill="#FFC72C" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="104" cy="126" r="3.4" fill="#FFC72C" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="face-wrap">
+<g id="face">
+<line x1="70.25" y1="78.02" x2="79.91" y2="87.68" stroke="#3D2B1F" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="70.25" y1="87.68" x2="79.91" y2="78.02" stroke="#3D2B1F" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="92.1" y1="78.02" x2="101.76" y2="87.68" stroke="#3D2B1F" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="92.1" y1="87.68" x2="101.76" y2="78.02" stroke="#3D2B1F" stroke-width="3.2" stroke-linecap="round"/>
+<ellipse cx="73.93" cy="92.28" rx="5.06" ry="2.53" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="98.08" cy="92.28" rx="5.06" ry="2.53" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M80.25,98.95 Q86,94.35 91.75,98.95" fill="none" stroke="#3D2B1F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<g id="siren">
+<circle id="siren-pivot" cx="90" cy="29.7" r="0" fill="none" data-pivot="base de la sirena; rotar ±8° en alerta"/>
+<path d="M78 48 Q90 60 102 48 L100 30 Q90 24 80 30 Z" fill="#DC2626" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="30" r="6" fill="#F0A020" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="siren-beams">
+<path d="M68 22 L56 12 L72 24 Z" fill="#F0D056" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112 22 L124 12 L108 24 Z" fill="#F0D056" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="smoke">
+<path d="M106 24 Q112 14 104 6" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M114 20 Q120 10 114 2" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+
+</g>
+</svg>

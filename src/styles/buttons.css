@@ -1,0 +1,68 @@
+/* Botones de juego: cara sólida + canto inferior (tactile), sin contorno grueso. */
+.btn-chunky {
+  --_face: #2A58A4;
+  --_side: #1C3D75;
+  --_ink: #FFFFFF;
+  --_edge: 4px;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--dt-touch);
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--_face);
+  color: var(--_ink);
+  font: 700 16px/1.2 var(--dt-font-display);
+  box-shadow: 0 var(--_edge) 0 0 var(--_side);
+  transition: transform var(--dt-dur-fast) var(--dt-ease-out), box-shadow var(--dt-dur-fast) var(--dt-ease-out);
+}
+.btn-chunky:active { transform: translateY(var(--_edge)); box-shadow: 0 0 0 0 var(--_side); }
+.btn-chunky:disabled { opacity: .6; }
+.btn-chunky.play { --_face: var(--dt-play); --_side: var(--dt-play-edge); }
+.btn-chunky.back { --_face: var(--dt-back); --_side: var(--dt-back-edge); }
+.btn-chunky.orange { --_face: var(--dt-accent-orange); --_side: var(--dt-accent-orange-edge); }
+.btn-chunky.pink { --_face: var(--dt-accent-pink); --_side: var(--dt-accent-pink-edge); --_ink: var(--dt-accent-pink-on); }
+.btn-chunky.peri { --_face: var(--dt-accent-peri); --_side: var(--dt-accent-peri-edge); }
+.btn-chunky.violet { --_face: var(--dt-accent-violet); --_side: var(--dt-accent-violet-edge); }
+.btn-chunky.ghost { --_face: var(--dt-chip); --_side: var(--dt-hair); --_ink: var(--dt-ink); }
+.btn-chunky.compact { min-height: 40px; padding: 4px 16px; font-size: 14px; }
+.btn-chunky.wide { width: 100%; }
+
+.price-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  min-width: 76px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #2A58A4;
+  color: #FFFFFF;
+  font: 700 14px/1 var(--dt-font-display);
+  box-shadow: 0 3px 0 0 #1C3D75;
+  transition: transform var(--dt-dur-fast) var(--dt-ease-out), box-shadow var(--dt-dur-fast) var(--dt-ease-out);
+}
+.price-btn img { width: 15px; height: 15px; }
+.price-btn:active { transform: translateY(3px); box-shadow: none; }
+.price-btn.is-short { background: var(--dt-chip); color: var(--dt-ink-soft); box-shadow: 0 3px 0 0 var(--dt-hair); }
+.price-btn:disabled { cursor: default; }
+
+.btn-x {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--dt-chip);
+  color: var(--dt-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+.btn-x:active { transform: scale(.94); }

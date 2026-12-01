@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="PC">
+<g id="pc">
+<g id="base">
+<rect x="64" y="168" width="72" height="12" rx="6" fill="#F0A888" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="90" y="148" width="20" height="24" rx="4" fill="#F0A888" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="monitor">
+<circle id="monitor-pivot" cx="100" cy="88" r="0" fill="none" data-pivot="centro de la pantalla; pop-in al comprar"/>
+<rect x="36" y="28" width="128" height="120" rx="18" fill="#F0A888" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48" y="40" width="104" height="88" rx="12" fill="#F8DDD0" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="100" cy="34" r="3" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="face">
+<line x1="85.62" y1="76.54" x2="94.44" y2="85.36" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="85.62" y1="85.36" x2="94.44" y2="76.54" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="105.57" y1="76.54" x2="114.39" y2="85.36" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="105.57" y1="85.36" x2="114.39" y2="76.54" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="88.98" cy="89.56" rx="4.62" ry="2.31" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="111.03" cy="89.56" rx="4.62" ry="2.31" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94.75,95.65 Q100,91.45 105.25,95.65" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="148" cy="138" r="3.2" fill="#E07050" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

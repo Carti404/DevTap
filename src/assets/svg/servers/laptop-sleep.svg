@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="Portátil">
+<g id="laptop">
+<g id="base">
+<path d="M36 138 L164 138 L172 176 Q100 186 28 176 Z" fill="#E8D8C0" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="80" y="152" width="40" height="8" rx="3" fill="#C9B89A" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="screen">
+<circle id="screen-pivot" cx="100" cy="86" r="0" fill="none" data-pivot="centro de la tapa; pop-in al comprar"/>
+<rect x="40" y="28" width="120" height="112" rx="16" fill="#C8C4D0" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="52" y="40" width="96" height="86" rx="12" fill="#E4E0E8" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="face">
+<polyline points="85.3,79 90.5,80.2 95.7,79" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="104.3,79 109.5,80.2 114.7,79" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="89.5" cy="87.2" rx="4.4" ry="2.2" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="110.5" cy="87.2" rx="4.4" ry="2.2" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96.8,91.5 Q100,93.2 103.2,91.5" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>

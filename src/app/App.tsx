@@ -1,36 +1,55 @@
-import { ProgressPanel } from '../features/career/components/ProgressPanel';
-import { Keyboard } from '../features/keyboard/components/Keyboard';
-import { NetworkPreview } from '../features/network/components/NetworkPreview';
-import { Hud } from '../features/player/components/Hud';
-import { ShopPreview } from '../features/shop/components/ShopPreview';
-import { Terminal } from '../features/terminal/components/Terminal';
+import { LoginScreen } from '../features/auth/components/LoginScreen';
+import { RegisterScreen } from '../features/auth/components/RegisterScreen';
+import { FxCanvas } from '../features/fx/components/FxCanvas';
+import { Toast } from '../features/fx/components/Toast';
+import { useGameFx } from '../features/fx/hooks/useGameFx';
+import { TopBar } from '../features/hud/components/TopBar';
+import { GameMenu } from '../features/navigation/components/GameMenu';
+import { useHashRoute } from '../features/navigation/hooks/useHashRoute';
+import { useApplySettings } from '../features/settings/hooks/useApplySettings';
+import { SettingsScreen } from '../features/settings/components/SettingsScreen';
+import { PackModal } from '../features/shop/components/PackModal';
+import { PixelFxLayer } from '../features/pixelart/components/PixelFxLayer';
+import { useGameStore } from '../store/gameStore';
+import { useUiStore } from '../store/uiStore';
+import { useBootRoute } from './hooks/useBootRoute';
+import { useGameLoop } from './hooks/useGameLoop';
+import { ScreenOutlet } from './ScreenOutlet';
 
+const FULL_SCREENS = { login: LoginScreen, registro: RegisterScreen, ajustes: SettingsScreen } as const;
+
+/** Composition root: elige entre pantalla oscura completa, modal o juego (barra + vista + menú). */
 export default function App() {
+  useBootRoute();
+  useHashRoute();
+  useApplySettings();
+  useGameLoop();
+  useGameFx();
+  const screen = useUiStore((s) => s.screen);
+  const modal = useUiStore((s) => s.modal);
+  const bugActive = useGameStore((s) => Boolean(s.bug));
+  const FullScreen = screen ? FULL_SCREENS[screen] : null;
+
   return (
-    <div className="app-shell">
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
-      <div className="ambient-grid" />
-
-      <Hud />
-
-      <main className="game-layout">
-        <section className="play-column" aria-label="Zona principal de juego">
-          <Terminal />
-          <Keyboard />
-        </section>
-
-        <aside className="side-column" aria-label="Progresión y próximos sistemas">
-          <ProgressPanel />
-          <NetworkPreview />
-          <ShopPreview />
-        </aside>
-      </main>
-
-      <footer className="prototype-note">
-        <span>Prototipo visual v0.1</span>
-        <p>Prioridad actual: validar claridad visual, satisfacción del tap y lectura de progresión.</p>
-      </footer>
+    <div className="app-stage">
+      <div className={`app ${FullScreen ? 'is-dark' : ''} ${modal ? 'has-modal' : ''}`.trim()}>
+        {FullScreen ? (
+          <FullScreen />
+        ) : (
+          <>
+            <TopBar />
+            <main className="shell">
+              <ScreenOutlet />
+            </main>
+            <GameMenu />
+            {modal && <PackModal />}
+          </>
+        )}
+        {bugActive && <div className="bug-alert-overlay" aria-hidden="true" />}
+        <FxCanvas />
+        <PixelFxLayer />
+        <Toast />
+      </div>
     </div>
   );
 }

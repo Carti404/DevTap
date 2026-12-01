@@ -1,0 +1,272 @@
+/* Capa de sprites pixel art y efectos luminosos de combo/flamas. */
+.pixel-fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 58;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pixel-fx {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 0 rgba(10, 26, 58, .28));
+}
+.pixel-sprite {
+  display: block;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+html[data-motion=reduced] .pixel-fx-layer { display: none; }
+
+.pixel-companion {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .96;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .24));
+}
+html[data-motion=reduced] .pixel-companion { display: none; }
+
+/* Flamas y energía de teclas: halo luminoso limpio sin oscurecer el botón ni el glifo. */
+.play-key { position: relative; overflow: visible; }
+.play-key-flame {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: -34px;
+  height: 54px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: calc(.25 + var(--heat, 0) * .75);
+}
+.flame-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.play-key.is-burning::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2.5px solid rgba(255, 206, 84, .92);
+  border-radius: inherit;
+  background: radial-gradient(90% 60% at 50% 0%, rgba(255, 224, 112, .28), transparent 72%);
+  box-shadow: inset 0 0 16px rgba(255, 207, 64, .34), 0 0 calc(10px + var(--heat, 0) * 18px) rgba(255, 134, 24, .58);
+  opacity: calc(.35 + var(--heat, 0) * .65);
+  pointer-events: none;
+  animation: key-pulse 1.1s ease-in-out infinite;
+}
+.play-key.is-blazing::before {
+  border-color: rgba(255, 132, 208, .95);
+  box-shadow: inset 0 0 18px rgba(255, 170, 230, .4), 0 0 26px rgba(255, 92, 168, .68);
+}
+.play-key-glyph { position: relative; z-index: 2; }
+.play-key.is-burning {
+  box-shadow: 0 6px 0 0 var(--_edge), 0 0 calc(12px + var(--heat, 0) * 20px) rgba(255, 140, 28, .45);
+  filter: brightness(calc(1 + var(--heat, 0) * .08)) saturate(calc(1 + var(--heat, 0) * .18));
+}
+.play-key.is-burning:active,
+.play-key.is-burning.is-pressed {
+  box-shadow: 0 0 0 0 var(--_edge), 0 0 22px rgba(255, 196, 56, .65);
+}
+@keyframes key-pulse {
+  50% { opacity: 1; }
+}
+
+/* Píldora de combo: clara y brillante en todos los niveles (nunca se oscurece). */
+.combo-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: var(--dt-chip);
+  border: 1.5px solid var(--dt-hair);
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.combo-content {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.combo-flame-glyph {
+  align-self: center;
+  flex: none;
+  filter: drop-shadow(0 0 6px rgba(255, 196, 48, .75));
+  animation: glyph-flicker .65s ease-in-out infinite alternate;
+}
+@keyframes glyph-flicker {
+  from { transform: scale(1) rotate(-3deg); }
+  to { transform: scale(1.12) rotate(3deg); }
+}
+.combo-pill.is-hot {
+  background: linear-gradient(135deg, #FF7A18 0%, #FFB703 100%);
+  border-color: rgba(255, 240, 175, .75);
+  box-shadow: 0 4px 16px rgba(255, 138, 24, .34);
+}
+.combo-pill.is-hot em,
+.combo-pill.is-hot b {
+  color: #FFFFFF;
+  text-shadow: 0 1.5px 0 rgba(74, 22, 0, .55);
+}
+.combo-pill.is-burning {
+  background: linear-gradient(135deg, #FF512F 0%, #FF8E1C 52%, #FFC837 100%);
+  border-color: rgba(255, 246, 196, .9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .45),
+    0 0 calc(14px + var(--heat, 0) * 18px) rgba(255, 132, 24, .62),
+    0 6px 18px rgba(255, 81, 47, .35);
+}
+.combo-pill.is-blazing {
+  background: linear-gradient(135deg, #FF3E8A 0%, #FF7A18 52%, #FFD43B 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    0 0 26px rgba(255, 92, 168, .66),
+    0 6px 20px rgba(255, 122, 24, .42);
+}
+.combo-fire {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  top: -28px;
+  height: 46px;
+  z-index: 1;
+  pointer-events: none;
+}
+.combo-meter {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 3px;
+  z-index: 3;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .28);
+  overflow: hidden;
+  pointer-events: none;
+}
+.combo-meter > i {
+  display: block;
+  height: 100%;
+  width: calc(var(--heat, 0) * 100%);
+  border-radius: inherit;
+  background: #FFF9D6;
+  box-shadow: 0 0 6px #FFFFFF;
+  transition: width 80ms linear;
+}
+
+.term--alive .term-line { text-shadow: 0 0 7px rgba(255, 138, 46, .2); }
+.term-body .fx-fire,
+.term-body .fx-word-rainbow,
+.term-body .fx-shake { display: inline-block; }
+.term-body .fx-fire {
+  color: #FFCF04;
+  text-shadow: 0 0 5px #EE0403, 0 -2px 7px #FE8613;
+  animation: letter-flame .5s steps(2) infinite;
+}
+.term-body .fx-word-rainbow {
+  background: linear-gradient(90deg, #FF4D8D, #FFCF04, #6ED6AA, #77B8E6, #B56DF5, #FF4D8D);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: word-rainbow 1.65s linear infinite;
+}
+.term-body .fx-shake { animation: letter-shake .28s steps(2) infinite; }
+@keyframes letter-flame {
+  50% { color: #FE8613; transform: translateY(-1px); }
+}
+@keyframes word-rainbow {
+  to { background-position: 240% 0; }
+}
+@keyframes letter-shake {
+  25% { transform: translate(-.5px, .5px); }
+  75% { transform: translate(.5px, -.5px); }
+}
+html[data-motion=reduced] .fx-fire,
+html[data-motion=reduced] .fx-word-rainbow,
+html[data-motion=reduced] .fx-shake {
+  animation: none;
+  transform: none;
+  filter: none;
+}
+html[data-motion=reduced] .play-key-flame,
+html[data-motion=reduced] .play-key.is-burning::before,
+html[data-motion=reduced] .combo-fire { display: none; }
+
+@media (forced-colors: active) {
+  .term-body .fx-word-rainbow {
+    background: none;
+    color: CanvasText;
+    animation: none;
+  }
+}
+
+
+/* Alerta de pánico mientras un bug sigue activo: pulso rojo tenue en toda la pantalla. */
+.bug-alert-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255, 58, 68, 0) 42%, rgba(255, 58, 68, .14) 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 90, 90, .2), inset 0 0 42px rgba(255, 40, 54, .18);
+  opacity: .22;
+  animation: bug-panic 1.35s steps(3) infinite;
+}
+@keyframes bug-panic {
+  50% { opacity: .48; }
+}
+html[data-motion=reduced] .bug-alert-overlay { animation: none; opacity: .18; }
+
+/* Evento de bug en producción: invade la terminal y recibe daño de las teclas. */
+.bug-encounter {
+  position: absolute;
+  right: 10px;
+  top: 48px;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 108px;
+  pointer-events: none;
+  transform-origin: center;
+  animation: bug-enter .42s cubic-bezier(.2, 1.6, .35, 1), bug-crawl 2.2s steps(4) .5s infinite;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .28));
+}
+.bug-encounter.is-hit { animation: bug-hit .18s steps(2), bug-crawl 2.2s steps(4) infinite; }
+.bug-sprite-wrap { height: 86px; display: grid; place-items: center; }
+.bug-panel {
+  width: 94px;
+  padding: 5px 7px 6px;
+  border: 2px solid rgba(255, 138, 128, .8);
+  border-radius: 10px;
+  background: rgba(10, 26, 58, .9);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .25);
+}
+.bug-meta { display: flex; justify-content: space-between; align-items: center; color: #FF8A80; font: 800 9px/1 var(--dt-font-display); letter-spacing: .08em; }
+.bug-meta span { color: #F5F8FF; font-size: 10px; }
+.bug-health { height: 8px; margin-top: 5px; overflow: hidden; border-radius: 999px; background: #331A2A; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5); }
+.bug-health-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6ED6AA, #FFC72C 58%, #FF8A80);
+  transition: width .16s steps(3);
+}
+.bug-hp { margin-top: 2px; text-align: center; color: #F5F8FF; font: 700 9px/1.2 var(--dt-font-mono); }
+@keyframes bug-enter {
+  from { opacity: 0; transform: translateY(-24px) scale(.55); }
+}
+@keyframes bug-crawl {
+  50% { transform: translateX(-7px) translateY(2px) rotate(-2deg); }
+}
+@keyframes bug-hit {
+  25% { transform: translateX(-5px) scale(.93); filter: brightness(1.8) drop-shadow(0 4px 0 rgba(0,0,0,.28)); }
+  75% { transform: translateX(4px) scale(1.04); }
+}
+html[data-motion=reduced] .bug-encounter { animation: none; }

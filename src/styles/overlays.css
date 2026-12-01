@@ -1,0 +1,62 @@
+/* Modal: velo con desenfoque y tarjeta blanca centrada. */
+.overlay-stage.is-alone {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px 20px;
+  background: rgba(10, 18, 36, .55);
+  backdrop-filter: blur(6px);
+}
+.modal-frame { width: 100%; max-width: 360px; }
+.modal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 28px;
+  background: var(--dt-surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; }
+.modal-head h2 { font: 600 22px/1.2 var(--dt-font-display); }
+
+/* Logros */
+.achieve-list { display: flex; flex-direction: column; gap: 16px; }
+.achieve-row { display: grid; grid-template-columns: 1fr 44px; gap: 12px; align-items: center; }
+.achieve-row strong { display: block; margin-bottom: 6px; font: 600 14px/1.2 var(--dt-font-display); }
+.achieve-row img { width: 40px; height: 40px; }
+.bar-flat { position: relative; height: 20px; border-radius: 999px; background: var(--dt-chip); overflow: hidden; }
+.bar-flat > i { display: block; height: 100%; border-radius: 999px; background: var(--dt-bar); transform-origin: left center; }
+.bar-flat span { position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px/1 var(--dt-font-display); color: var(--dt-ink); }
+
+/* Tarjetas del modal: fondo claro fijo, tinta fija para mantener AA en ambos temas. */
+.pack-card {
+  color: #14171D;
+  border: 0;
+  border-radius: 20px;
+  padding: 14px;
+  text-align: center;
+  background: #FFF4D6;
+}
+.pack-card.is-on { background: #FFF4D6; }
+.pack-card.is-off { background: #D6E8F8; }
+.pack-card img { width: 72px; height: 72px; margin-inline: auto; }
+.pack-card strong { font-family: var(--dt-font-display); font-size: 18px; display: block; margin-top: 4px; }
+.pack-card p { margin: 4px 0 0; color: #4B5563; font-size: 13px; font-weight: 600; }
+
+
+button.pack-card { width: 100%; font: inherit; cursor: pointer; transition: transform var(--dt-dur-fast) var(--dt-ease-out); }
+button.pack-card:active { transform: translateY(2px); }
+.pack-card.is-selected { box-shadow: inset 0 0 0 2px #2A58A4; }
+.pack-cost {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
+  font-family: var(--dt-font-display); font-weight: 700; font-size: 13px; color: #14171D;
+}
+.pack-cost img { width: 16px; height: 16px; margin: 0; }
+.pack-reveal { display: flex; flex-direction: column; gap: 10px; perspective: 800px; }
+.reveal-card { background: #FFF4D6; }
+.reveal-card img { width: 112px; height: 112px; }
+.reveal-card.rarity-rare { background: #D6E8F8; }
+.reveal-card.rarity-legendary { background: #FFC72C; }

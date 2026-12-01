@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Tecla Bug presionada">
+<g id="key-bug-pressed">
+<g id="edge">
+<rect x="10" y="24" width="108" height="100" rx="24" fill="#C85838" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="face">
+<circle id="face-pivot" cx="64" cy="68" r="0" fill="none" data-pivot="centro de la tecla; en pressed traduce Y +8 (se hunde en el canto)"/>
+<rect x="10" y="16" width="108" height="100" rx="24" fill="#F0A888" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="highlight">
+<rect x="24" y="26" width="80" height="26" rx="13" fill="#F8DDD0" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="glyph">
+<g id="legs">
+<line x1="44" y1="70" x2="36" y2="64" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="44" y1="76" x2="34" y2="76" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="46" y1="82" x2="36" y2="88" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="84" y1="70" x2="92" y2="64" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="84" y1="76" x2="94" y2="76" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+<line x1="82" y1="82" x2="92" y2="88" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>
+</g>
+<ellipse cx="64" cy="76" rx="16" ry="13" fill="#7BC45A" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64" cy="60" r="11" fill="#8ED46A" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="spots">
+<circle cx="58" cy="76" r="3.2" fill="#4A9A38" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69" cy="80" r="2.6" fill="#4A9A38" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="antennae">
+<path d="M58 52 Q50 40 46 42" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 52 Q78 40 82 42" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46" cy="42" r="2.4" fill="#4A9A38" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82" cy="42" r="2.4" fill="#4A9A38" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="face">
+<circle cx="58.78" cy="59.45" r="2.86" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="1.9800000000000002" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.22" cy="59.45" r="2.86" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="1.9800000000000002" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="59.11" cy="59.67" r="1.37" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="69.55" cy="59.67" r="1.37" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="59.77" cy="58.57" r="0.63" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.21" cy="58.57" r="0.63" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="58.23" cy="63.96" rx="2.42" ry="1.21" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="69.77" cy="63.96" rx="2.42" ry="1.21" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61.25,65.225 Q64,67.975 66.75,65.225" fill="none" stroke="#3D2B1F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

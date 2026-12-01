@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Auto-Script Bot">
+<g id="icon-bot">
+<g id="antenna">
+<circle id="antenna-pivot" cx="64" cy="28" r="0" fill="none" data-pivot="base de antena; oscilar ±8°"/>
+<line x1="64" y1="36" x2="64" y2="16" stroke="#3D2B1F" stroke-width="4" stroke-linecap="round"/>
+<circle cx="64" cy="12" r="6" fill="#D4DDED" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="ears">
+<ellipse cx="28" cy="68" rx="10" ry="14" fill="#D4DDED" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="100" cy="68" rx="10" ry="14" fill="#D4DDED" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="head">
+<rect x="30" y="36" width="68" height="58" rx="20" fill="#E8F6FC" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="48" width="48" height="28" rx="12" fill="#F4FBFF" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="face">
+<circle cx="55.93" cy="59.15" r="4.42" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.3400000000000003" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.08" cy="59.15" r="4.42" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.3400000000000003" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.43" cy="59.49" r="2.12" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="72.59" cy="59.49" r="2.12" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="57.46" cy="57.79" r="0.97" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.61" cy="57.79" r="0.97" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="55.08" cy="66.12" rx="3.74" ry="1.87" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="72.93" cy="66.12" rx="3.74" ry="1.87" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M59.75,68.075 Q64,72.325 68.25,68.075" fill="none" stroke="#3D2B1F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<g id="body-base">
+<rect x="46" y="96" width="36" height="16" rx="8" fill="#77B8E6" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

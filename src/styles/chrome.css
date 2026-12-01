@@ -1,0 +1,116 @@
+/* Barra superior, botones de icono Kenney, píldoras y control segmentado. */
+
+/* Iconos Kenney (blanco sólido con contorno negro nítido). */
+.kenney-icon {
+  flex: none;
+  filter: drop-shadow(0 1.5px 0 rgba(0, 0, 0, .28));
+}
+
+.sticker-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 20px 10px;
+  flex: 0 0 auto;
+}
+.topbar-center { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.topbar-title {
+  font-family: var(--dt-font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--dt-ink);
+}
+.wallet { display: flex; gap: 6px; align-items: center; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px 3px 7px;
+  border: 1.5px solid var(--dt-ink);
+  border-radius: 999px;
+  background: var(--dt-surface);
+  font-family: var(--dt-font-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.pill img { width: 16px; height: 16px; }
+.pill.btc-badge { border-color: var(--dt-hair); font-size: 12px; color: var(--dt-ink-soft); }
+
+.icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--dt-hair);
+  border-radius: 13px;
+  background: var(--dt-surface);
+  box-shadow: var(--dt-soft-shadow);
+  color: var(--dt-ink);
+  transition: transform var(--dt-dur-fast) var(--dt-ease-out), background var(--dt-dur-fast) var(--dt-ease-out);
+}
+.icon-btn:active { transform: scale(.93); }
+.icon-btn img { width: 24px; height: 24px; }
+.icon-btn.is-round { width: 56px; height: 56px; border-radius: 50%; }
+.icon-btn.is-round img { width: 28px; height: 28px; }
+.icon-btn.tone-soft { background: #FFC72C; border-color: #D99B00; box-shadow: 0 4px 0 #C48A00; }
+.icon-btn.tone-dark { background: #2A58A4; border-color: #1C3D75; box-shadow: 0 4px 0 #1C3D75; }
+.icon-badge {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 999px; background: #14171D; color: #fff; border: 2px solid var(--dt-surface);
+  font: 700 11px/16px var(--dt-font-display);
+}
+[data-theme=dark] .icon-btn.tone-soft { background: #D9981E; border-color: #FFC72C; box-shadow: 0 4px 0 #8F5E06; }
+[data-theme=dark] .icon-btn.tone-dark { background: #3D5CCC; border-color: #77B8E6; box-shadow: 0 4px 0 #233784; }
+
+/* Control segmentado en píldora */
+.segmented {
+  display: inline-flex;
+  align-self: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--dt-chip);
+}
+.seg {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 84px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dt-ink-soft);
+  font-family: var(--dt-font-display);
+  font-weight: 600;
+  font-size: 13px;
+}
+.seg img { width: 22px; height: 22px; opacity: .6; }
+.seg .sticker-icon { opacity: .78; transition: opacity var(--dt-dur-fast) var(--dt-ease-out); }
+.seg.is-on .sticker-icon { opacity: 1; }
+.seg.is-on { color: var(--dt-primary-text); }
+.seg.is-on img { opacity: 1; }
+.seg-thumb { position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--dt-surface); box-shadow: var(--dt-soft-shadow); }
+
+@media (max-width: 360px) {
+  .segmented { max-width: calc(100vw - 40px); }
+  .seg { min-width: 0; padding: 7px 6px; gap: 4px; font-size: 10.5px; }
+  .seg .sticker-icon .line-icon { width: 15px; height: 15px; }
+}

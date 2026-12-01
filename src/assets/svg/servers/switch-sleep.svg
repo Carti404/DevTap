@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="Switch">
+<g id="switch">
+<g id="feet">
+<ellipse cx="64" cy="168" rx="10" ry="5" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="136" cy="168" rx="10" ry="5" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="body">
+<circle id="body-pivot" cx="100" cy="110" r="0" fill="none" data-pivot="centro del switch; pop-in escala 0→1 al comprar"/>
+<rect x="24" y="56" width="152" height="108" rx="22" fill="#C8C4D0" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="68" width="128" height="22" rx="11" fill="#E4E0E8" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="face">
+<polyline points="84.57,98.95 90.03,100.21 95.49,98.95" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="104.51,98.95 109.98,100.21 115.44,98.95" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="88.98" cy="107.56" rx="4.62" ry="2.31" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="111.03" cy="107.56" rx="4.62" ry="2.31" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96.64,112.075 Q100,113.86 103.36,112.075" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="ports">
+<rect x="36" y="132" width="12" height="16" rx="3" fill="#8A8496" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="52" y="132" width="12" height="16" rx="3" fill="#8A8496" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="68" y="132" width="12" height="16" rx="3" fill="#8A8496" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="84" y="132" width="12" height="16" rx="3" fill="#8A8496" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="100" y="132" width="12" height="16" rx="3" fill="#8A8496" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="116" y="132" width="12" height="16" rx="3" fill="#8A8496" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="132" y="132" width="12" height="16" rx="3" fill="#8A8496" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="148" y="132" width="12" height="16" rx="3" fill="#8A8496" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="leds">
+<circle cx="40" cy="88" r="3.2" fill="#8A8496" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="52" cy="88" r="3.2" fill="#8A8496" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<g id="zzz">
+<path d="M150 44 H162 L150 58 H162" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 30 H174 L164 42 H174" fill="none" stroke="#3D2B1F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

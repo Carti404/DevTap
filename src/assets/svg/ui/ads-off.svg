@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Sin anuncios">
+<g id="icon">
+<rect x="22" y="30" width="84" height="68" rx="16" fill="#FDECEC" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 52 L64 64 L48 76 Z" fill="#DC2626" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="70" y="50" width="22" height="8" rx="3" fill="#DC2626" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="70" y="64" width="16" height="8" rx="3" fill="#FF8A80" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="30" y1="28" x2="98" y2="100" stroke="#3D2B1F" stroke-width="8" stroke-linecap="round"/>
+</g>
+</svg>

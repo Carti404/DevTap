@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Crítico / rayo">
+<g id="icon-bolt">
+<path d="M76 18 L42 66 H62 L48 110 L92 56 H70 Z" fill="#FFC72C" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 28 L52 62 H64 Z" fill="#FFF4D6" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106,28L101.61,29.61L100,34L98.39,29.61L94,28L98.39,26.39L100,22L101.61,26.39Z" fill="#FFF4D6" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M32,96L29.07,97.07L28,100L26.93,97.07L24,96L26.93,94.93L28,92L29.07,94.93Z" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

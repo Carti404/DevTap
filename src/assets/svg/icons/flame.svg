@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Combo">
+<g id="icon-flame">
+<path d="M64 14
+    C 72 36 96 44 88 70
+    C 104 62 108 90 86 104
+    C 78 114 70 118 64 118
+    C 56 118 48 112 42 100
+    C 26 104 28 70 50 66
+    C 34 50 52 30 64 14 Z" fill="#FF8A80" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 48 C68 58 78 64 76 80 C76 92 70 98 64 98 C58 98 52 92 52 80 C52 68 58 62 64 48 Z" fill="#FFC72C" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="face">
+<circle cx="57.35" cy="77.3" r="3.64" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.16" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.65" cy="77.3" r="3.64" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="2.16" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="57.77" cy="77.58" r="1.75" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="71.07" cy="77.58" r="1.75" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="58.61" cy="76.18" r="0.8" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="71.91" cy="76.18" r="0.8" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="56.65" cy="83.04" rx="3.08" ry="1.54" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="71.35" cy="83.04" rx="3.08" ry="1.54" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60.85,85 Q64,87.45 67.15,85" fill="none" stroke="#3D2B1F" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

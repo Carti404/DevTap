@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="PC">
+<g id="pc">
+<g id="base">
+<rect x="64" y="168" width="72" height="12" rx="6" fill="#C8C4D0" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="90" y="148" width="20" height="24" rx="4" fill="#C8C4D0" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="monitor">
+<circle id="monitor-pivot" cx="100" cy="88" r="0" fill="none" data-pivot="centro de la pantalla; pop-in al comprar"/>
+<rect x="36" y="28" width="128" height="120" rx="18" fill="#C8C4D0" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48" y="40" width="104" height="88" rx="12" fill="#E4E0E8" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="100" cy="34" r="3" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="face">
+<polyline points="84.57,80.95 90.03,82.21 95.49,80.95" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="104.51,80.95 109.98,82.21 115.44,80.95" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="88.98" cy="89.56" rx="4.62" ry="2.31" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="111.03" cy="89.56" rx="4.62" ry="2.31" fill="#F0A888" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96.64,94.075 Q100,95.86 103.36,94.075" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="148" cy="138" r="3.2" fill="#8A8496" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

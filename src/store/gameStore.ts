@@ -1,171 +1,59 @@
 import { create } from 'zustand';
-import Decimal from 'decimal.js';
-import {
-  BITS_DROP_AMOUNT,
-  BITS_DROP_CHANCE,
-  COMBO_WINDOW_MS,
-  calculateTap,
-} from '../core/economy/economy';
-import { getCareerLevel } from '../core/progression/progression';
+import type { KeycapId } from '../core/catalog/keycaps.catalog';
+import type { NodeId } from '../core/catalog/network.catalog';
+import type { PackId } from '../core/catalog/shop.catalog';
+import type { UpgradeId } from '../core/catalog/upgrades.catalog';
+import { gameEvents } from './gameEvents';
+import type { GameSnapshot, ScreenPoint } from './game.types';
+import { createInitialSnapshot } from './initialState';
+import { activeLogic, type LogicContext, type LogicResult } from './logic';
 
-export interface TerminalLine {
-  id: number;
-  text: string;
-  tone: 'code' | 'success' | 'critical' | 'bits' | 'level';
+interface GameActions {
+  tap: (keyId: KeycapId, origin?: ScreenPoint) => void;
+  tick: (deltaMs: number) => void;
+  buyUpgrade: (id: UpgradeId) => void;
+  buyNode: (id: NodeId) => void;
+  openPack: (id: PackId) => void;
+  equipKey: (keyId: KeycapId) => void;
+  /** Reemplaza el estado completo (cargar guardado, semilla de demo, reinicio). */
+  loadSnapshot: (snapshot: GameSnapshot) => void;
 }
 
-export interface TapBurst {
-  id: number;
-  keyId: string;
-  text: string;
-  critical: boolean;
-  createdAt: number;
-}
+export type GameState = GameSnapshot & GameActions;
 
-interface GameState {
-  coins: Decimal;
-  bits: Decimal;
-  xp: Decimal;
-  totalTaps: number;
-  criticalTaps: number;
-  comboCount: number;
-  comboExpiresAt: number;
-  uptimeChain: number;
-  exits: number;
-  terminalLines: TerminalLine[];
-  tapBursts: TapBurst[];
-  processTap: (keyId: string) => void;
-  tick: () => void;
-}
+/** Tiempo y azar reales solo aquí; la lógica los recibe inyectados. */
+const context = (): LogicContext => ({ now: Date.now(), random: Math.random });
 
-const codeSnippets = [
-  'const coffee = brew("strong");',
-  'npm run deploy:production',
-  'interface Dev { passion: boolean }',
-  'git commit -m "fix: tiny bug"',
-  '<Button variant="cozy" />',
-  'await server.warmup()',
-  'type Coffee = "latte" | "mocha"',
-  'if (bug) patch(bug)',
-  'kubectl scale app --replicas=3',
-  'console.log("hello devtap")',
-  'SELECT * FROM ideas;',
-  'docker compose up -d',
-  'useEffect(() => sparkle(), [])',
-  'ssh root@production --carefully',
-  'catch (err) { hydrate(err) }',
-  'const uptime = "100%"',
-];
+export const useGameStore = create<GameState>((set, get) => {
+  /** Aplica el resultado de la lógica y después avisa a la capa de efectos. */
+  const commit = (result: LogicResult): void => {
+    if (Object.keys(result.patch).length) set(result.patch);
+    if (result.events.length) gameEvents.emit(result.events);
+  };
 
-let lineId = 0;
-let burstId = 0;
+  return {
+    ...createInitialSnapshot(),
 
-function pickSnippet(): string {
-  return codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
-}
-
-function pushLine(lines: TerminalLine[], line: Omit<TerminalLine, 'id'>): TerminalLine[] {
-  return [...lines, { ...line, id: lineId++ }].slice(-18);
-}
-
-export const useGameStore = create<GameState>((set, get) => ({
-  coins: new Decimal(0),
-  bits: new Decimal(0),
-  xp: new Decimal(0),
-  totalTaps: 0,
-  criticalTaps: 0,
-  comboCount: 0,
-  comboExpiresAt: 0,
-  uptimeChain: 0,
-  exits: 0,
-  terminalLines: [
-    {
-      id: lineId++,
-      text: 'DevTap terminal lista. Empieza a programar.',
-      tone: 'success',
+    tap: (keyId, origin) => {
+      const result = activeLogic.tap(get(), keyId, context());
+      result.events = result.events.map((e) => (e.type === 'tap' ? { ...e, origin } : e));
+      commit(result);
     },
-  ],
-  tapBursts: [],
+    tick: (deltaMs) => commit(activeLogic.tick(get(), deltaMs, context())),
+    buyUpgrade: (id) => commit(activeLogic.buyUpgrade(get(), id, context())),
+    buyNode: (id) => commit(activeLogic.buyNode(get(), id, context())),
+    openPack: (id) => commit(activeLogic.openPack(get(), id, context())),
+    equipKey: (keyId) => commit(activeLogic.equipKey(get(), keyId)),
+    loadSnapshot: (snapshot) => set(snapshot),
+  };
+});
 
-  processTap: (keyId) => {
-    const now = Date.now();
-
-    set((state) => {
-      const previousCareer = getCareerLevel(state.xp);
-      const comboIsActive = state.comboExpiresAt > now;
-      const nextComboCount = Math.min(comboIsActive ? state.comboCount + 1 : 1, 100);
-      const result = calculateTap({
-        careerLevel: previousCareer.level,
-        comboCount: nextComboCount,
-        uptimeChain: state.uptimeChain,
-      });
-
-      const nextCoins = state.coins.add(result.coins);
-      const nextXp = state.xp.add(result.xp);
-      const nextCareer = getCareerLevel(nextXp);
-      const droppedBits = Math.random() < BITS_DROP_CHANCE;
-      const bitsGain = droppedBits ? BITS_DROP_AMOUNT : new Decimal(0);
-
-      let lines = pushLine(state.terminalLines, {
-        text: pickSnippet(),
-        tone: 'code',
-      });
-
-      if (result.isCritical) {
-        lines = pushLine(lines, {
-          text: `CRÍTICO x2.5 — commit perfecto +${result.coins.toFixed(1)} monedas`,
-          tone: 'critical',
-        });
-      }
-
-      if (droppedBits) {
-        lines = pushLine(lines, {
-          text: `Drop raro encontrado: +${BITS_DROP_AMOUNT.toFixed(2)} Bits`,
-          tone: 'bits',
-        });
-      }
-
-      if (nextCareer.level !== previousCareer.level) {
-        lines = pushLine(lines, {
-          text: `Nuevo cargo desbloqueado: ${nextCareer.title}`,
-          tone: 'level',
-        });
-      }
-
-      const burst: TapBurst = {
-        id: burstId++,
-        keyId,
-        text: `+${result.coins.toFixed(result.coins.lt(10) ? 1 : 0)}`,
-        critical: result.isCritical,
-        createdAt: now,
-      };
-
-      return {
-        coins: nextCoins,
-        bits: state.bits.add(bitsGain),
-        xp: nextXp,
-        totalTaps: state.totalTaps + 1,
-        criticalTaps: state.criticalTaps + (result.isCritical ? 1 : 0),
-        comboCount: nextComboCount,
-        comboExpiresAt: now + COMBO_WINDOW_MS,
-        terminalLines: lines,
-        tapBursts: [...state.tapBursts.filter((item) => now - item.createdAt < 850), burst],
-      };
-    });
-  },
-
-  tick: () => {
-    const now = Date.now();
-    const state = get();
-
-    const nextComboCount = state.comboExpiresAt <= now ? 0 : state.comboCount;
-    const nextBursts = state.tapBursts.filter((burst) => now - burst.createdAt < 850);
-
-    if (nextComboCount !== state.comboCount || nextBursts.length !== state.tapBursts.length) {
-      set({
-        comboCount: nextComboCount,
-        tapBursts: nextBursts,
-      });
-    }
-  },
-}));
+/** Lecturas derivadas para la UI: la fórmula vive en la lógica, no en los componentes. */
+export const gameSelectors = {
+  income: (s: GameSnapshot) => activeLogic.incomePerSecond(s),
+  uptime: (s: GameSnapshot) => activeLogic.uptimeMultiplier(s),
+  combo: (s: GameSnapshot) => activeLogic.comboMultiplier(s),
+  career: (s: GameSnapshot) => activeLogic.careerLevel(s),
+  upgrade: (s: GameSnapshot, id: UpgradeId) => activeLogic.upgradeView(s, id),
+  nodeCost: (s: GameSnapshot, id: NodeId) => activeLogic.nodeCost(s, id),
+};

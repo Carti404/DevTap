@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Red">
+<g id="icon">
+<circle cx="64" cy="36" r="12" fill="#77B8E6" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="32" cy="92" r="12" fill="#6ED6AA" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="96" cy="92" r="12" fill="#77B8E6" stroke="#3D2B1F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="64" y1="48" x2="32" y2="80" stroke="#3D2B1F" stroke-width="5" stroke-linecap="round"/>
+<line x1="64" y1="48" x2="96" y2="80" stroke="#3D2B1F" stroke-width="5" stroke-linecap="round"/>
+<line x1="32" y1="92" x2="96" y2="92" stroke="#3D2B1F" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>

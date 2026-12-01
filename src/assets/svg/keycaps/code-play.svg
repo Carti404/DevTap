@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" role="img" aria-label="Tecla &lt;/&gt;">
+<g id="play-code">
+<g id="edge">
+<rect x="18" y="28" width="220" height="208" rx="44" fill="#173A70" stroke="#3D2B1F" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="face">
+<circle id="face-pivot" cx="128" cy="116" r="0" fill="none" data-pivot="tecla de juego; en pressed traduce Y +16"/>
+<rect x="18" y="12" width="220" height="208" rx="44" fill="#2A58A4" stroke="#3D2B1F" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="highlight">
+<ellipse cx="128" cy="48" rx="84" ry="22" fill="#77B8E6" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="glyph">
+<polyline points="100,64 56,116 100,168" fill="none" stroke="#F5F8FF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="134" y1="68" x2="122" y2="164" fill="none" stroke="#F5F8FF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="156,64 200,116 156,168" fill="none" stroke="#F5F8FF" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>

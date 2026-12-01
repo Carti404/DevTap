@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Tecla Pato presionada">
+<g id="key-duck-pressed">
+<g id="edge">
+<rect x="10" y="24" width="108" height="100" rx="24" fill="#C44A78" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="face">
+<circle id="face-pivot" cx="64" cy="68" r="0" fill="none" data-pivot="centro de la tecla; en pressed traduce Y +8 (se hunde en el canto)"/>
+<rect x="10" y="16" width="108" height="100" rx="24" fill="#E898B8" stroke="#3D2B1F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="highlight">
+<rect x="24" y="26" width="80" height="26" rx="13" fill="#F6D8E4" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="glyph">
+<ellipse cx="62" cy="76" rx="22" ry="16" fill="#F0C830" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74" cy="60" r="14" fill="#F0C830" stroke="#3D2B1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 58 Q100 62 96 70 Q86 70 82 64 Z" fill="#F0A020" stroke="#3D2B1F" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="56" cy="78" rx="10" ry="7" fill="#E8B820" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="76" cy="58" r="3.2" fill="#3D2B1F" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="77" cy="57" r="1.1" fill="#FFF8EE" stroke="#3D2B1F" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 72 Q60 70 62 80" fill="none" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>
