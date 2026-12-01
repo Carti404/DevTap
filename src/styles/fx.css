@@ -24,20 +24,3 @@
   pointer-events: none;
   z-index: 50;
 }
-.toast {
-  position: absolute;
-  left: 50%;
-  bottom: 112px;
-  transform: translateX(-50%);
-  z-index: 70;
-  background: var(--dt-surface);
-  color: var(--dt-ink);
-  border: 1px solid var(--dt-hair);
-  border-radius: 999px;
-  box-shadow: var(--dt-soft-shadow);
-  padding: 8px 16px;
-  font-family: var(--dt-font-display);
-  font-weight: 700;
-  font-size: 14px;
-  white-space: nowrap;
-}

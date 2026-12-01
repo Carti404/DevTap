@@ -6,7 +6,7 @@ interface StickerIconProps {
   className?: string;
 }
 
-/** Icono de interfaz en círculo blanco con contorno grueso, siguiendo la dirección sticker de Ajustes. */
+/** Contenedor ligero para iconos Kenney en controles de juego y pestañas. */
 export function StickerIcon({ name, size = 22, className = '' }: StickerIconProps) {
   return (
     <span className={`sticker-icon ${className}`.trim()} aria-hidden="true">

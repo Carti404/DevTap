@@ -33,16 +33,18 @@ function react(event: GameEvent): void {
   const toast = useUiStore.getState().showToast;
   switch (event.type) {
     case 'tap': return onTap(event);
-    case 'comboUp': return sfx.play('combo', event.multiplier);
+    case 'comboUp':
+      sfx.play('combo', event.multiplier);
+      return fxBridge.burstFrom($('.combo-pill'), 'combo');
     case 'levelUp':
       sfx.play('levelUp');
       haptics.cue('success');
-      fxBridge.burstFrom($('.orb-level'), 'reveal');
-      return toast(`¡Nivel ${event.level}! ${event.title}`);
+      fxBridge.burstFrom($('.topbar-title'), 'reveal');
+      return toast(`¡Nivel ${event.level}! ${event.title}`, 'success');
     case 'btcDrop':
       sfx.play('coin');
       floatFrom($('.btc-badge'), `+${event.amount.toString()}`, 'crit');
-      return toast('Drop raro: BTC');
+      return toast('Drop raro: BTC', 'success');
     case 'purchase':
       sfx.play('buy');
       haptics.cue('success');
@@ -52,7 +54,7 @@ function react(event: GameEvent): void {
       sfx.play('denied');
       haptics.cue('error');
       shake(actor());
-      return toast(event.reason === 'funds' ? 'Te faltan monedas' : event.reason === 'max' ? 'Nivel máximo' : 'Aún bloqueado');
+      return toast(event.reason === 'funds' ? 'Te faltan monedas' : event.reason === 'max' ? 'Nivel máximo' : 'Aún bloqueado', 'error');
     case 'nodeOnline':
       sfx.play('unlock');
       return fxBridge.burstFrom($(`[data-node="${event.id}"]`), 'node');
@@ -64,12 +66,12 @@ function react(event: GameEvent): void {
     case 'bug': {
       sfx.play(event.phase === 'spawn' ? 'bugAlarm' : event.phase === 'fixed' ? 'buy' : 'denied');
       haptics.cue(event.phase === 'spawn' ? 'warning' : event.phase === 'fixed' ? 'success' : 'error');
-      if (event.phase === 'spawn') return toast('¡Bug en el código! Atácalo con las teclas');
+      if (event.phase === 'spawn') return toast('¡Bug en el código! Atácalo con las teclas', 'warning');
       if (event.phase === 'fixed') {
         const reward = [event.rewardXp && `+${formatDecimal(event.rewardXp, 0)} XP`, event.rewardCoins && `+${formatDecimal(event.rewardCoins, 1)} monedas`].filter(Boolean).join(' y ');
-        return toast(`Bug corregido: ${reward}`);
+        return toast(`Bug corregido: ${reward}`, 'success');
       }
-      return toast('El bug escapó');
+      return toast('El bug escapó', 'error');
     }
   }
 }

@@ -1,8 +1,9 @@
 import { create } from 'zustand';
+import { toastStore, type ToastOptions, type ToastType } from '../components/ui/toastStore';
 
 export type TabId = 'home' | 'red' | 'mejoras' | 'tienda';
-export type OverlayId = 'personalizar' | 'logros';
-/** Pantallas de estilo «Colorma» (fondo oscuro): no muestran barra superior ni dock. */
+export type OverlayId = 'personalizar' | 'logros' | 'acerca';
+/** Pantallas de estilo «Colorma» (fondo oscuro): no muestran barra superior. */
 export type FullScreenId = 'login' | 'registro' | 'ajustes';
 export type ModalId = 'abrir-sobre';
 export type RouteId = TabId | OverlayId | FullScreenId | 'modal';
@@ -14,7 +15,7 @@ interface UiState {
   /** Pantalla completa a la que vuelve «Continuar» (p. ej. Ajustes abierto desde Login). */
   returnTo: FullScreenId | null;
   modal: ModalId | null;
-  toast: { id: number; text: string } | null;
+  menuOpen: boolean;
   goTab: (tab: TabId) => void;
   openOverlay: (overlay: OverlayId) => void;
   closeOverlay: () => void;
@@ -22,15 +23,17 @@ interface UiState {
   closeScreen: () => void;
   openModal: (modal: ModalId) => void;
   closeModal: () => void;
-  showToast: (text: string) => void;
+  openMenu: () => void;
+  closeMenu: () => void;
+  toggleMenu: () => void;
+  showToast: (text: string | ToastOptions, type?: ToastType) => void;
   route: () => RouteId;
   applyRoute: (route: RouteId) => void;
 }
 
 const TABS: TabId[] = ['home', 'red', 'mejoras', 'tienda'];
-const OVERLAYS: OverlayId[] = ['personalizar', 'logros'];
+const OVERLAYS: OverlayId[] = ['personalizar', 'logros', 'acerca'];
 const SCREENS: FullScreenId[] = ['login', 'registro', 'ajustes'];
-let toastId = 0;
 
 export const useUiStore = create<UiState>((set, get) => ({
   tab: 'home',
@@ -38,15 +41,22 @@ export const useUiStore = create<UiState>((set, get) => ({
   screen: null,
   returnTo: null,
   modal: null,
-  toast: null,
-  goTab: (tab) => set({ tab, overlay: null, modal: null, screen: null }),
-  openOverlay: (overlay) => set({ overlay, modal: null, screen: null }),
+  menuOpen: false,
+  goTab: (tab) => set({ tab, overlay: null, modal: null, screen: null, menuOpen: false }),
+  openOverlay: (overlay) => set({ overlay, modal: null, screen: null, menuOpen: false }),
   closeOverlay: () => set({ overlay: null }),
-  openScreen: (screen) => set((s) => ({ screen, modal: null, returnTo: s.screen && s.screen !== screen ? s.screen : null })),
+  openScreen: (screen) =>
+    set((s) => ({ screen, modal: null, menuOpen: false, returnTo: s.screen && s.screen !== screen ? s.screen : null })),
   closeScreen: () => set((s) => ({ screen: s.returnTo, returnTo: null })),
-  openModal: (modal) => set({ modal }),
+  openModal: (modal) => set({ modal, menuOpen: false }),
   closeModal: () => set({ modal: null }),
-  showToast: (text) => set({ toast: { id: ++toastId, text } }),
+  openMenu: () => set({ menuOpen: true }),
+  closeMenu: () => set({ menuOpen: false }),
+  toggleMenu: () => set((s) => ({ menuOpen: !s.menuOpen })),
+  showToast: (input, type) => {
+    if (typeof input === 'string') toastStore.add({ text: input, type: type ?? 'message' });
+    else toastStore.add(input);
+  },
   route: () => {
     const { tab, overlay, modal, screen } = get();
     if (screen) return screen;
@@ -54,10 +64,10 @@ export const useUiStore = create<UiState>((set, get) => ({
     return overlay ?? tab;
   },
   applyRoute: (route) => {
-    if (TABS.includes(route as TabId)) set({ tab: route as TabId, overlay: null, modal: null, screen: null });
-    else if (OVERLAYS.includes(route as OverlayId)) set({ overlay: route as OverlayId, modal: null, screen: null });
-    else if (SCREENS.includes(route as FullScreenId)) set({ screen: route as FullScreenId, modal: null });
-    else if (route === 'modal') set({ tab: 'tienda', overlay: null, modal: 'abrir-sobre', screen: null });
+    if (TABS.includes(route as TabId)) set({ tab: route as TabId, overlay: null, modal: null, screen: null, menuOpen: false });
+    else if (OVERLAYS.includes(route as OverlayId)) set({ overlay: route as OverlayId, modal: null, screen: null, menuOpen: false });
+    else if (SCREENS.includes(route as FullScreenId)) set({ screen: route as FullScreenId, modal: null, menuOpen: false });
+    else if (route === 'modal') set({ tab: 'tienda', overlay: null, modal: 'abrir-sobre', screen: null, menuOpen: false });
   },
 }));
 

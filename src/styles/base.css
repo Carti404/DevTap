@@ -50,9 +50,8 @@ h1, h2, h3 { margin: 0; }
   padding-top: max(env(safe-area-inset-top), 12px);
 }
 .app.is-dark { background: #070F22; padding-top: 0; }
-.shell { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4px 20px 12px; }
+.shell { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4px 20px max(env(safe-area-inset-bottom), 16px); }
 .screen-host { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.dock { padding-bottom: max(env(safe-area-inset-bottom), 18px); }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
