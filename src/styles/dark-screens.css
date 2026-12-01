@@ -106,7 +106,7 @@ html[data-motion=reduced] .matrix-rain { display: none; }
   border: 1px solid rgba(255,255,255,.08);
   border-radius: var(--dt-radius-md);
   background: rgba(255,255,255,.1);
-  color: var(--dt-ink);
+  color: var(--dt-violet-100);
   font: 800 14px/1.05 var(--dt-font-ui);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -136,7 +136,7 @@ html[data-motion=reduced] .matrix-rain { display: none; }
   overflow: hidden;
   border-radius: var(--dt-radius-full);
   background: var(--dt-violet-900);
-  color: var(--dt-ink);
+  color: var(--dt-violet-100);
   font-size: 12px;
   letter-spacing: .04em;
   text-overflow: ellipsis;
