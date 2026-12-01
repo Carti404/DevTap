@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { bugVariant } from '../../core/bugs/bugs';
 import { createInitialSnapshot } from '../initialState';
 import { starterLogic } from './starterLogic';
 
@@ -25,10 +26,17 @@ describe('starterLogic', () => {
   });
 
 
+  it('cada tirada de aparición elige una variante visual estable', () => {
+    expect(bugVariant(0)).toBe('mite');
+    expect(bugVariant(0.5)).toBe('beetle');
+    expect(bugVariant(0.99)).toBe('worm');
+  });
+
   it('un bug aparece cuando vence su temporizador', () => {
     const state = { ...createInitialSnapshot(), nextBugAt: ctx.now };
     const { patch, events } = starterLogic.tick(state, 250, ctx);
     expect(patch.bug?.hp).toBe(patch.bug?.maxHp);
+    expect(patch.bug?.variant).toBe('worm');
     expect(events.some((e) => e.type === 'bug' && e.phase === 'spawn')).toBe(true);
   });
 

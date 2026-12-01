@@ -9,7 +9,7 @@ import {
   tapPowerBase,
   uptimeMultiplier,
 } from '../../core/economy/economy';
-import { bugCoinReward, bugDamage, bugMaxHp, bugTimeLimitMs, bugXpReward, nextBugDelayMs } from '../../core/bugs/bugs';
+import { bugCoinReward, bugDamage, bugMaxHp, bugTimeLimitMs, bugVariant, bugXpReward, nextBugDelayMs } from '../../core/bugs/bugs';
 import { getCareerLevel } from '../../core/progression/progression';
 import { formatDuration, formatShort } from '../../core/shared/format';
 import type { UpgradeId } from '../../core/catalog/upgrades.catalog';
@@ -36,9 +36,9 @@ function income(state: GameSnapshot): Decimal {
     .mul(uptimeMultiplier(uptimeChain(state)));
 }
 
-function spawnBug(state: GameSnapshot, now: number): BugEncounter {
+function spawnBug(state: GameSnapshot, now: number, randomRoll: number): BugEncounter {
   const maxHp = bugMaxHp(getCareerLevel(state.xp).level);
-  return { hp: maxHp, maxHp, expiresAt: now + bugTimeLimitMs(maxHp) };
+  return { hp: maxHp, maxHp, expiresAt: now + bugTimeLimitMs(maxHp), variant: bugVariant(randomRoll) };
 }
 
 /** Implementación provisional de GameLogic. Usa las fórmulas existentes de core/. */
@@ -128,7 +128,7 @@ export const starterLogic: GameLogic = {
       nextBugAt = ctx.now + nextBugDelayMs(ctx.random());
       events.push({ type: 'bug', phase: 'failed' });
     } else if (!state.bug && ctx.now >= nextBugAt) {
-      patch.bug = spawnBug(state, ctx.now);
+      patch.bug = spawnBug(state, ctx.now, ctx.random());
       events.push({ type: 'bug', phase: 'spawn' });
     }
     if (nextBugAt !== state.nextBugAt) patch.nextBugAt = nextBugAt;
