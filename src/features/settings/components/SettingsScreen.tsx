@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AngledButton } from '../../../components/ui/AngledButton';
+import { LineIcon, type LineIconName } from '../../../components/ui/LineIcon';
 import { SegmentedControl } from '../../../components/ui/SegmentedControl';
 import { SpacedWordmark } from '../../../components/ui/SpacedWordmark';
 import { useAuthStore } from '../../../store/authStore';
@@ -17,7 +18,17 @@ const TABS = [
 ] as const;
 const yes = (v: boolean) => (v ? 'Sí' : 'No');
 
-/** Ajustes en estilo Colorma: segmentos y filas en flecha con su valor a la derecha. */
+function SettingRow({ icon, value, onClick, children }: { icon: LineIconName; value?: string; onClick: () => void; children: string }) {
+  return (
+    <button type="button" className="setting-row" onClick={onClick}>
+      <span className="setting-icon" aria-hidden="true"><LineIcon name={icon} size={25} /></span>
+      <span className="setting-label">{children}</span>
+      {value && <span className="setting-value">{value}</span>}
+    </button>
+  );
+}
+
+/** Ajustes con filas grandes, iconos sticker y controles en píldora usando la paleta DevTap. */
 export function SettingsScreen() {
   const [tab, setTab] = useState<SettingsTab>('general');
   const s = useSettingsStore();
@@ -29,23 +40,23 @@ export function SettingsScreen() {
 
   const rows: Record<SettingsTab, JSX.Element[]> = {
     general: [
-      <AngledButton key="t" icon="palette" value={s.theme === 'dark' ? 'Navy' : 'Cielo'} onClick={() => s.update({ theme: s.theme === 'dark' ? 'light' : 'dark' })}>Tema</AngledButton>,
-      <AngledButton key="i" icon="globe" value="Español" onClick={() => showToast('Más idiomas pronto')}>Idioma</AngledButton>,
-      <AngledButton key="e" icon="bug" onClick={() => showToast('Gracias, abriremos el reporte')}>Informe de errores</AngledButton>,
+      <SettingRow key="t" icon="palette" value={s.theme === 'dark' ? 'Navy' : 'Cielo'} onClick={() => s.update({ theme: s.theme === 'dark' ? 'light' : 'dark' })}>Tema</SettingRow>,
+      <SettingRow key="i" icon="globe" value="Español" onClick={() => showToast('Más idiomas pronto')}>Idioma</SettingRow>,
+      <SettingRow key="e" icon="bug" onClick={() => showToast('Gracias, abriremos el reporte')}>Informe de errores</SettingRow>,
     ],
     audio: [
-      <AngledButton key="s" icon="volume" value={yes(s.soundOn)} onClick={() => s.update({ soundOn: !s.soundOn })}>Sonido</AngledButton>,
-      <AngledButton key="h" icon="vibrate" value={yes(s.hapticsOn)} onClick={() => s.update({ hapticsOn: !s.hapticsOn })}>Vibración</AngledButton>,
-      <AngledButton key="m" icon="motion" value={s.reduceMotion ? 'Reducido' : 'Normal'} onClick={() => s.update({ reduceMotion: !s.reduceMotion })}>Movimiento</AngledButton>,
-      <AngledButton key="w" icon="keyboard" value={currentSwitch} onClick={() => s.update({ switchId: nextSwitch.id })}>Switch</AngledButton>,
+      <SettingRow key="s" icon="volume" value={yes(s.soundOn)} onClick={() => s.update({ soundOn: !s.soundOn })}>Sonido</SettingRow>,
+      <SettingRow key="h" icon="vibrate" value={yes(s.hapticsOn)} onClick={() => s.update({ hapticsOn: !s.hapticsOn })}>Vibración</SettingRow>,
+      <SettingRow key="m" icon="motion" value={s.reduceMotion ? 'Reducido' : 'Normal'} onClick={() => s.update({ reduceMotion: !s.reduceMotion })}>Movimiento</SettingRow>,
+      <SettingRow key="w" icon="keyboard" value={currentSwitch} onClick={() => s.update({ switchId: nextSwitch.id })}>Switch</SettingRow>,
     ],
     cuenta: [
-      <AngledButton key="l" icon="trophy" onClick={() => openOverlay('logros')}>Logros</AngledButton>,
-      <AngledButton key="r" icon="bag" onClick={() => void restorePurchases()}>Restaurar compras</AngledButton>,
+      <SettingRow key="l" icon="trophy" onClick={() => openOverlay('logros')}>Logros</SettingRow>,
+      <SettingRow key="r" icon="bag" onClick={() => void restorePurchases()}>Restaurar compras</SettingRow>,
       session ? (
-        <AngledButton key="o" icon="logout" value={session.displayName} onClick={() => void signOut().then(() => openScreen('login'))}>Cerrar sesión</AngledButton>
+        <SettingRow key="o" icon="logout" value={session.displayName} onClick={() => void signOut().then(() => openScreen('login'))}>Cerrar sesión</SettingRow>
       ) : (
-        <AngledButton key="o" icon="user" onClick={() => openScreen('login')}>Iniciar sesión</AngledButton>
+        <SettingRow key="o" icon="user" onClick={() => openScreen('login')}>Iniciar sesión</SettingRow>
       ),
     ],
   };
@@ -56,7 +67,7 @@ export function SettingsScreen() {
       <div className="dark-segments" data-in>
         <SegmentedControl segments={TABS} active={tab} onChange={setTab} label="Secciones de ajustes" />
       </div>
-      <div className="angled-stack" key={tab}>
+      <div className="settings-stack" key={tab}>
         <AngledButton variant="primary" onClick={closeScreen} data-in>
           Continuar
         </AngledButton>
