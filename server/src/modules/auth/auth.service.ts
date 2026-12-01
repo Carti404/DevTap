@@ -1,5 +1,5 @@
 import type { PasswordResetMailer } from '../../infrastructure/mailer';
-import { conflict, unauthorized, badRequest } from '../../shared/http-error';
+import { conflict, unauthorized, badRequest, rateLimited } from '../../shared/http-error';
 import { hashPassword, randomToken, sha256, verifyPassword } from '../../shared/passwords';
 import type { LoginBody, PublicUser, RegisterBody } from './auth.schemas';
 import type { AuthRepository, SessionRow, UserRow } from './auth.repository';
@@ -7,6 +7,10 @@ import type { AuthRepository, SessionRow, UserRow } from './auth.repository';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const SESSION_ROTATE_AFTER_MS = 24 * 60 * 60 * 1000;
 const RESET_TTL_MS = 30 * 60 * 1000;
+const LOGIN_ATTEMPT_LIMIT = 12;
+const LOGIN_ATTEMPT_WINDOW_MS = 60 * 1000;
+const RESET_ATTEMPT_LIMIT = 5;
+const RESET_ATTEMPT_WINDOW_MS = 5 * 60 * 1000;
 
 export interface IssuedSession {
   token: string;
@@ -22,6 +26,8 @@ export interface ValidatedSession {
 }
 
 export class AuthService {
+  private readonly attempts = new Map<string, number[]>();
+
   constructor(
     private readonly repository: AuthRepository,
     private readonly mailer: PasswordResetMailer,
@@ -39,9 +45,12 @@ export class AuthService {
   }
 
   async login(input: LoginBody): Promise<IssuedSession> {
+    this.consumeAttempt(`login:${input.email.toLowerCase()}`, LOGIN_ATTEMPT_LIMIT, LOGIN_ATTEMPT_WINDOW_MS);
     const user = this.repository.findUserByEmail(input.email);
     if (!user || !(await verifyPassword(input.password, user.password_hash))) throw unauthorized('Correo o contraseña incorrectos');
-    return this.issueSession(user);
+    const current = this.repository.findUserById(user.id);
+    if (!current || current.password_hash !== user.password_hash) throw unauthorized('Correo o contraseña incorrectos');
+    return this.issueSession(current);
   }
 
   validateSession(token: string | undefined): ValidatedSession {
@@ -73,6 +82,7 @@ export class AuthService {
   }
 
   async requestPasswordReset(email: string): Promise<void> {
+    this.consumeAttempt(`reset:${email.toLowerCase()}`, RESET_ATTEMPT_LIMIT, RESET_ATTEMPT_WINDOW_MS);
     const user = this.repository.findUserByEmail(email);
     if (!user) return;
     const token = randomToken();
@@ -90,9 +100,17 @@ export class AuthService {
     const reset = this.repository.findActivePasswordReset(sha256(token), this.iso());
     if (!reset) throw badRequest('El enlace venció o ya fue usado');
     const passwordHash = await hashPassword(password);
+    if (!this.repository.consumePasswordReset(reset.id, this.iso())) throw badRequest('El enlace venció o ya fue usado');
     this.repository.updatePassword(reset.user_id, passwordHash, this.iso());
-    this.repository.markPasswordResetUsed(reset.id, this.iso());
     this.repository.revokeUserSessions(reset.user_id, this.iso());
+  }
+
+  private consumeAttempt(key: string, limit: number, windowMs: number): void {
+    const now = this.now().getTime();
+    const recent = (this.attempts.get(key) ?? []).filter((at) => now - at < windowMs);
+    if (recent.length >= limit) throw rateLimited();
+    recent.push(now);
+    this.attempts.set(key, recent);
   }
 
   private async issueSession(user: UserRow): Promise<IssuedSession> {

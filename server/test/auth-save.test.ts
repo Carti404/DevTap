@@ -48,7 +48,8 @@ describe('backend auth y guardado', () => {
     expect(me.statusCode).toBe(200);
     expect(me.json().data.user.email).toBe('dev@example.com');
 
-    const envelope = { version: 1, savedAt: new Date().toISOString(), data: SNAPSHOT };
+    const ownerId = created.json().data.user.id;
+    const envelope = { version: 1, savedAt: new Date().toISOString(), ownerId, data: SNAPSHOT };
     const saved = await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie!.value }, payload: envelope });
     expect(saved.statusCode).toBe(200);
     const loaded = await app.inject({ method: 'GET', url: '/api/save', cookies: { devtap_session: cookie!.value } });
@@ -67,13 +68,30 @@ describe('backend auth y guardado', () => {
     await app.close();
   });
 
+  it('rechaza un guardado cuyo propietario no coincide con la sesión', async () => {
+    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
+    const app = await makeApp(mailer);
+    const created = await register(app);
+    const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
+    const envelope = {
+      version: 1,
+      savedAt: new Date().toISOString(),
+      ownerId: '00000000-0000-4000-8000-000000000000',
+      data: SNAPSHOT,
+    };
+    const result = await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: envelope });
+    expect(result.statusCode).toBe(400);
+    await app.close();
+  });
+
   it('resuelve conflicto de guardado conservando el savedAt más reciente', async () => {
     const mailer = { async sendPasswordReset() { /* correo simulado */ } };
     const app = await makeApp(mailer);
     const created = await register(app);
     const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
-    const newer = { version: 1, savedAt: '2026-01-02T00:00:00.000Z', data: { ...SNAPSHOT, coins: '200' } };
-    const older = { version: 1, savedAt: '2026-01-01T00:00:00.000Z', data: { ...SNAPSHOT, coins: '50' } };
+    const ownerId = created.json().data.user.id;
+    const newer = { version: 1, savedAt: '2026-01-02T00:00:00.000Z', ownerId, data: { ...SNAPSHOT, coins: '200' } };
+    const older = { version: 1, savedAt: '2026-01-01T00:00:00.000Z', ownerId, data: { ...SNAPSHOT, coins: '50' } };
     await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: newer });
     const result = await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: older });
     expect(result.json().data.status).toBe('conflict');
@@ -91,9 +109,24 @@ describe('backend auth y guardado', () => {
       method: 'PUT',
       url: '/api/save',
       cookies: { devtap_session: cookie },
-      payload: { version: 1, savedAt: future, data: SNAPSHOT },
+      payload: { version: 1, savedAt: future, ownerId: created.json().data.user.id, data: SNAPSHOT },
     });
     expect(result.statusCode).toBe(400);
+    await app.close();
+  });
+
+  it('consume un enlace de recuperación una sola vez bajo solicitudes concurrentes', async () => {
+    const links: string[] = [];
+    const mailer: PasswordResetMailer = { async sendPasswordReset(_email, url) { links.push(url); } };
+    const app = await makeApp(mailer);
+    await register(app);
+    await app.inject({ method: 'POST', url: '/api/auth/forgot-password', payload: { email: 'dev@example.com' } });
+    const token = new URL(links[0]).hash.split('token=')[1];
+    const [first, second] = await Promise.all([
+      app.inject({ method: 'POST', url: '/api/auth/reset-password', payload: { token, password: 'newpassword123' } }),
+      app.inject({ method: 'POST', url: '/api/auth/reset-password', payload: { token, password: 'otherpassword123' } }),
+    ]);
+    expect([first.statusCode, second.statusCode].sort()).toEqual([200, 400]);
     await app.close();
   });
 

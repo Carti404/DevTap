@@ -49,6 +49,7 @@ export const gameSnapshotSchema = z.object({
 export const saveEnvelopeSchema = z.object({
   version: z.literal(1),
   savedAt: isoDate,
+  ownerId: z.string().uuid(),
   data: gameSnapshotSchema,
 }).strict();
 

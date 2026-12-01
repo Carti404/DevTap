@@ -15,7 +15,7 @@ export class SaveRepository {
   findByUser(userId: string): SaveEnvelopePayload | null {
     const row = this.db.prepare('SELECT * FROM game_saves WHERE user_id = ?').get(userId) as SaveRow | undefined;
     if (!row) return null;
-    return { version: row.version as 1, savedAt: row.saved_at, data: JSON.parse(row.payload) as SaveEnvelopePayload['data'] };
+    return { version: row.version as 1, savedAt: row.saved_at, ownerId: userId, data: JSON.parse(row.payload) as SaveEnvelopePayload['data'] };
   }
 
   upsert(userId: string, envelope: SaveEnvelopePayload, now: string): void {

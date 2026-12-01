@@ -21,3 +21,7 @@ export function unauthorized(message = 'Sesión no válida'): HttpError {
 export function conflict(message: string): HttpError {
   return new HttpError(409, 'conflict', message);
 }
+
+export function rateLimited(message = 'Demasiados intentos'): HttpError {
+  return new HttpError(429, 'rate_limited', message);
+}

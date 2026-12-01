@@ -91,7 +91,7 @@ export class AuthRepository {
       .get(tokenHash, nowIso) as PasswordResetRow | undefined) ?? null;
   }
 
-  markPasswordResetUsed(id: string, now: string): void {
-    this.db.prepare('UPDATE password_resets SET used_at = ? WHERE id = ?').run(now, id);
+  consumePasswordReset(id: string, now: string): boolean {
+    return this.db.prepare('UPDATE password_resets SET used_at = ? WHERE id = ? AND used_at IS NULL').run(now, id).changes === 1;
   }
 }
