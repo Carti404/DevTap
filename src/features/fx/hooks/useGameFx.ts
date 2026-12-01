@@ -12,7 +12,7 @@ const $ = (selector: string) => document.querySelector(selector);
 /** El botón que disparó la acción conserva el foco; sirve de origen para los efectos. */
 const actor = () => (document.activeElement instanceof HTMLElement ? document.activeElement : null);
 const TAP_VISUAL_MS = 140;
-let lastTapVisualAt = 0;
+let lastTapVisualAt = -Infinity;
 
 function onTap(event: Extract<GameEvent, { type: 'tap' }>): void {
   const { origin, critical, amount } = event;
