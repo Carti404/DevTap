@@ -15,14 +15,14 @@
 .sq-backdrop { position: absolute; inset: 0; pointer-events: none; }
 .matrix-rain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .78; }
 html[data-motion=reduced] .matrix-rain { display: none; }
-.sq-cluster { position: absolute; z-index: 2; display: grid; grid-auto-rows: 44px; grid-auto-columns: 44px; gap: 6px; }
+.sq-cluster { position: absolute; z-index: 1; display: grid; grid-auto-rows: 44px; grid-auto-columns: 44px; gap: 6px; }
 .sq-cluster.is-top { top: 4px; left: 4px; }
 .sq-cluster.is-bottom { right: 4px; bottom: 4px; direction: rtl; align-content: end; }
 .sq-cluster.is-bottom .sq { grid-row: auto; }
 .sq { display: block; width: 44px; height: 44px; border-radius: 6px; opacity: .92; }
 
 .locked-tiles {
-  position: absolute; z-index: 2; top: max(env(safe-area-inset-top), 40px); right: 18px;
+  position: absolute; z-index: 3; top: max(env(safe-area-inset-top), 40px); right: 18px;
   display: grid; grid-template-columns: repeat(2, 40px); gap: 8px;
 }
 .locked-tile {
@@ -36,7 +36,7 @@ html[data-motion=reduced] .matrix-rain { display: none; }
 
 .dark-body {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   flex: 1;
   min-height: 0;
   overflow-y: auto;

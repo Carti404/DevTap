@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ensureGsap, reducedMotion } from '../../../components/motion/motion';
 import { BOTTOM_CLUSTER, TOP_CLUSTER, type ClusterCell } from '../lib/squareClusters';
 import { startMatrixRain } from '../lib/matrixRain';
+import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
 
 function Cluster({ cells, corner }: { cells: ClusterCell[]; corner: 'top' | 'bottom' }) {
   return (
@@ -17,6 +18,7 @@ function Cluster({ cells, corner }: { cells: ClusterCell[]; corner: 'top' | 'bot
 export function SquaresBackdrop() {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const el = root.current;
@@ -36,9 +38,9 @@ export function SquaresBackdrop() {
   useEffect(() => {
     const el = canvas.current;
     const host = root.current;
-    if (!el || !host || reducedMotion()) return undefined;
+    if (!el || !host || reduce) return undefined;
     return startMatrixRain(el, host);
-  }, []);
+  }, [reduce]);
 
   return (
     <div className="sq-backdrop" ref={root} aria-hidden="true">
