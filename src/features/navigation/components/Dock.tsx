@@ -1,14 +1,15 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { Flip } from 'gsap/Flip';
-import { GameIcon } from '../../../components/ui/GameIcon';
+import { StickerIcon } from '../../../components/ui/StickerIcon';
+import type { LineIconName } from '../../../components/ui/LineIcon';
 import { captureFlip, playFlip } from '../../../components/motion/motion';
 import { useUiStore, type TabId } from '../../../store/uiStore';
 
-const ITEMS: readonly { id: TabId; label: string; icon: string }[] = [
-  { id: 'home', label: 'Inicio', icon: 'ui/house' },
-  { id: 'red', label: 'Red', icon: 'ui/network' },
-  { id: 'mejoras', label: 'Mejoras', icon: 'ui/upgrades' },
-  { id: 'tienda', label: 'Tienda', icon: 'icons/basket' },
+const ITEMS: readonly { id: TabId; label: string; icon: LineIconName }[] = [
+  { id: 'home', label: 'Inicio', icon: 'home' },
+  { id: 'red', label: 'Red', icon: 'network' },
+  { id: 'mejoras', label: 'Mejoras', icon: 'upgrades' },
+  { id: 'tienda', label: 'Tienda', icon: 'bag' },
 ];
 
 /** Barra inferior de cuatro pestañas; la pastilla activa viaja con GSAP Flip. */
@@ -40,7 +41,7 @@ export function Dock() {
             onClick={() => select(item.id)}
           >
             {isOn && <span className="dock-pill" data-flip-id="dock-pill" aria-hidden="true" />}
-            <GameIcon name={item.icon} />
+            <StickerIcon name={item.icon} />
             <span>{item.label}</span>
           </button>
         );

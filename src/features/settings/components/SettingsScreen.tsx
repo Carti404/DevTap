@@ -12,9 +12,9 @@ import { DarkScreen } from '../../auth/components/DarkScreen';
 
 type SettingsTab = 'general' | 'audio' | 'cuenta';
 const TABS = [
-  { id: 'general', label: 'General' },
-  { id: 'audio', label: 'Audiovisual' },
-  { id: 'cuenta', label: 'Cuenta' },
+  { id: 'general', label: 'General', icon: 'gear' },
+  { id: 'audio', label: 'Audiovisual', icon: 'volume' },
+  { id: 'cuenta', label: 'Cuenta', icon: 'user' },
 ] as const;
 const yes = (v: boolean) => (v ? 'Sí' : 'No');
 

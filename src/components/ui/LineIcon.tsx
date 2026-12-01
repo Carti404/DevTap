@@ -14,6 +14,13 @@ const PATHS = {
   trophy: 'M8 4h8v5a4 4 0 0 1-8 0V4Z M8 6H5a3 3 0 0 0 3 4 M16 6h3a3 3 0 0 1-3 4 M12 13v4 M8.5 20h7 M10 17h4',
   bag: 'M5 8h14l-1 12H6L5 8Z M9 8V6a3 3 0 0 1 6 0v2',
   logout: 'M14 4h5v16h-5 M10 8l-4 4 4 4 M6 12h10',
+  home: 'M4 11 12 4l8 7 M6 10v10h12V10 M10 20v-6h4v6',
+  network: 'M12 5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z M4 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z M20 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z M10.8 4.6 5.4 15.2 M13.2 4.6l5.4 10.6 M6.5 17.5h11',
+  upgrades: 'M12 20V8 M6 14l6-6 6 6 M4 4h16',
+  bolt: 'M13 2 5 13h5l-1 9 8-11h-5l1-9Z',
+  star: 'm12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z',
+  check: 'm5 12 4.5 4.5L19 7',
+  lock: 'M7 11V8a5 5 0 0 1 10 0v3 M5 11h14v10H5V11Z M12 15v3',
 } as const;
 
 export type LineIconName = keyof typeof PATHS;

@@ -10,9 +10,9 @@ import { PreviewBoard } from './PreviewBoard';
 
 type CustomizeTab = 'teclas' | 'switches' | 'temas';
 const TABS = [
-  { id: 'teclas', label: 'Teclas', icon: 'ui/customize' },
-  { id: 'switches', label: 'Switches', icon: 'icons/bolt' },
-  { id: 'temas', label: 'Temas', icon: 'icons/star' },
+  { id: 'teclas', label: 'Teclas', icon: 'keyboard' },
+  { id: 'switches', label: 'Switches', icon: 'vibrate' },
+  { id: 'temas', label: 'Temas', icon: 'palette' },
 ] as const;
 
 /** Personalizar: preview del set, pestañas de carpeta y retícula con candados y checks. */

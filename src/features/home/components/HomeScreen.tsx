@@ -1,4 +1,4 @@
-import { GameIcon } from '../../../components/ui/GameIcon';
+import { StickerIcon } from '../../../components/ui/StickerIcon';
 import { IconButton } from '../../../components/ui/IconButton';
 import { useUiStore } from '../../../store/uiStore';
 import { useComboHeat } from '../../fx/hooks/useComboHeat';
@@ -17,12 +17,12 @@ export function HomeScreen() {
       <Terminal heat={comboHeat} />
       <div className="action-row" data-in>
         <IconButton label="Logros" shape="round" tone="soft" onClick={() => openOverlay('logros')}>
-          <GameIcon name="ui/trophy" />
+          <StickerIcon name="trophy" size={23} />
         </IconButton>
         <ComboBubble heat={comboHeat} />
         {/* PUNTO DE ENGANCHE: boost temporal (GDD §5.9). Hoy solo avisa. */}
         <IconButton label="Boost" shape="round" tone="dark" badge={1} onClick={() => showToast('Boosts: disponible pronto')}>
-          <GameIcon name="ui/boost" />
+          <StickerIcon name="bolt" size={23} />
         </IconButton>
       </div>
       <PlayKeys heat={comboHeat} />

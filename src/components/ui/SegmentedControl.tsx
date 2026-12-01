@@ -1,12 +1,13 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { Flip } from 'gsap/Flip';
 import { captureFlip, playFlip } from '../motion/motion';
-import { GameIcon } from './GameIcon';
+import { StickerIcon } from './StickerIcon';
+import type { LineIconName } from './LineIcon';
 
 interface Segment<T extends string> {
   id: T;
   label: string;
-  icon?: string;
+  icon?: LineIconName;
 }
 
 interface SegmentedControlProps<T extends string> {
@@ -39,7 +40,7 @@ export function SegmentedControl<T extends string>({ segments, active, onChange,
         return (
           <button key={s.id} type="button" role="tab" aria-selected={isOn} className={`seg ${isOn ? 'is-on' : ''}`.trim()} onClick={() => select(s.id)}>
             {isOn && <span className="seg-thumb" data-flip-id="seg-thumb" aria-hidden="true" />}
-            {s.icon && <GameIcon name={s.icon} />}
+            {s.icon && <StickerIcon name={s.icon} size={18} />}
             <span>{s.label}</span>
           </button>
         );
