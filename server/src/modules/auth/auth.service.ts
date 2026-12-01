@@ -117,8 +117,10 @@ export class AuthService {
     }
     recent.push(now);
     if (!this.attempts.has(key) && this.attempts.size >= MAX_ATTEMPT_KEYS) {
-      const oldest = this.attempts.keys().next().value;
-      if (oldest) this.attempts.delete(oldest);
+      for (const [storedKey, timestamps] of this.attempts) {
+        if (timestamps.every((at) => now - at >= Math.max(LOGIN_ATTEMPT_WINDOW_MS, RESET_ATTEMPT_WINDOW_MS))) this.attempts.delete(storedKey);
+      }
+      if (this.attempts.size >= MAX_ATTEMPT_KEYS) throw rateLimited();
     }
     this.attempts.set(key, recent);
   }
