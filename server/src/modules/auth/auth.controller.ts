@@ -40,7 +40,7 @@ export class AuthController {
 
   forgotPassword = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
     const body = parseBody(forgotPasswordBodySchema, request.body);
-    await this.service.requestPasswordReset(body.email);
+    await this.service.requestPasswordReset(body.email, request.ip);
     return reply.code(202).send({ ok: true, data: { accepted: true } });
   };
 

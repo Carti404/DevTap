@@ -11,6 +11,7 @@ const LOGIN_ATTEMPT_LIMIT = 12;
 const LOGIN_ATTEMPT_WINDOW_MS = 60 * 1000;
 const RESET_ATTEMPT_LIMIT = 5;
 const RESET_ATTEMPT_WINDOW_MS = 5 * 60 * 1000;
+const MAX_ATTEMPT_KEYS = 10_000;
 
 export interface IssuedSession {
   token: string;
@@ -45,9 +46,11 @@ export class AuthService {
   }
 
   async login(input: LoginBody): Promise<IssuedSession> {
-    this.consumeAttempt(`login:${input.email.toLowerCase()}`, LOGIN_ATTEMPT_LIMIT, LOGIN_ATTEMPT_WINDOW_MS);
     const user = this.repository.findUserByEmail(input.email);
-    if (!user || !(await verifyPassword(input.password, user.password_hash))) throw unauthorized('Correo o contraseña incorrectos');
+    if (!user || !(await verifyPassword(input.password, user.password_hash))) {
+      this.consumeAttempt(`login:${input.email.toLowerCase()}`, LOGIN_ATTEMPT_LIMIT, LOGIN_ATTEMPT_WINDOW_MS);
+      throw unauthorized('Correo o contraseña incorrectos');
+    }
     const current = this.repository.findUserById(user.id);
     if (!current || current.password_hash !== user.password_hash) throw unauthorized('Correo o contraseña incorrectos');
     return this.issueSession(current);
@@ -81,8 +84,8 @@ export class AuthService {
     if (session) this.repository.revokeSession(session.id, this.iso());
   }
 
-  async requestPasswordReset(email: string): Promise<void> {
-    this.consumeAttempt(`reset:${email.toLowerCase()}`, RESET_ATTEMPT_LIMIT, RESET_ATTEMPT_WINDOW_MS);
+  async requestPasswordReset(email: string, ip: string): Promise<void> {
+    this.consumeAttempt(`reset:${email.toLowerCase()}:${ip}`, RESET_ATTEMPT_LIMIT, RESET_ATTEMPT_WINDOW_MS);
     const user = this.repository.findUserByEmail(email);
     if (!user) return;
     const token = randomToken();
@@ -108,8 +111,15 @@ export class AuthService {
   private consumeAttempt(key: string, limit: number, windowMs: number): void {
     const now = this.now().getTime();
     const recent = (this.attempts.get(key) ?? []).filter((at) => now - at < windowMs);
-    if (recent.length >= limit) throw rateLimited();
+    if (recent.length >= limit) {
+      this.attempts.set(key, recent);
+      throw rateLimited();
+    }
     recent.push(now);
+    if (!this.attempts.has(key) && this.attempts.size >= MAX_ATTEMPT_KEYS) {
+      const oldest = this.attempts.keys().next().value;
+      if (oldest) this.attempts.delete(oldest);
+    }
     this.attempts.set(key, recent);
   }
 
