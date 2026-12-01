@@ -65,6 +65,9 @@ html[data-motion=reduced] .matrix-rain { display: none; }
 }
 .dark-field input:focus { border-bottom-color: #77B8E6; }
 .dark-field em { font: 700 12px/1.2 var(--dt-font-ui); font-style: normal; color: #FF8A80; }
+.dark-form-error, .dark-notice { margin: 0 28px; font: 700 13px/1.35 var(--dt-font-ui); }
+.dark-form-error { color: #FF8A80; }
+.dark-notice { color: #9EE493; }
 .dark-segments { display: flex; justify-content: center; }
 .dark-screen .segmented { background: rgba(255, 255, 255, .08); }
 .dark-screen .seg { color: #B4BBDA; }

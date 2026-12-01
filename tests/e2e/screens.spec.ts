@@ -2,7 +2,7 @@ import { expect, test, type ConsoleMessage } from '@playwright/test';
 
 /** Captura cada pantalla en ambos temas y falla si hay errores de consola. */
 const OUT = process.env.SHOTS_DIR ?? 'test-results/shots';
-const ROUTES = ['login', 'registro', 'ajustes', 'home', 'red', 'mejoras', 'tienda', 'personalizar', 'logros', 'modal'] as const;
+const ROUTES = ['login', 'registro', 'recuperar', 'restablecer', 'ajustes', 'home', 'red', 'mejoras', 'tienda', 'personalizar', 'logros', 'modal'] as const;
 const THEMES = ['dark', 'light'] as const;
 
 for (const theme of THEMES) {

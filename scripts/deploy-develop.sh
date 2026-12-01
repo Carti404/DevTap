@@ -28,6 +28,7 @@ if [ "${COMMIT}" = "${DEPLOYED}" ]; then
 fi
 
 log "construyendo ${COMMIT}"
+printf '%s\n' "preparing-${COMMIT}-$(date +%s)" > "${DEPLOY_ROOT}/backend_restart"
 npm ci --no-audit --no-fund
 npm run build
 
@@ -43,4 +44,5 @@ ln -sfn "releases/${COMMIT}" "${DEPLOY_ROOT}/current.tmp"
 mv -T "${DEPLOY_ROOT}/current.tmp" "${DEPLOY_ROOT}/current"
 test -f "${DEPLOY_ROOT}/current/index.html"
 printf '%s\n' "${COMMIT}" > "${DEPLOYED_FILE}"
+printf '%s\n' "${COMMIT}" > "${DEPLOY_ROOT}/backend_restart"
 log "publicado ${COMMIT}"

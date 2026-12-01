@@ -1,0 +1,23 @@
+export type ServerErrorCode = 'unauthenticated' | 'validation_failed' | 'conflict' | 'not_found' | 'rate_limited' | 'internal_error';
+
+export class HttpError extends Error {
+  constructor(
+    public readonly statusCode: number,
+    public readonly code: ServerErrorCode,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+export function badRequest(message: string): HttpError {
+  return new HttpError(400, 'validation_failed', message);
+}
+
+export function unauthorized(message = 'Sesión no válida'): HttpError {
+  return new HttpError(401, 'unauthenticated', message);
+}
+
+export function conflict(message: string): HttpError {
+  return new HttpError(409, 'conflict', message);
+}

@@ -1,12 +1,15 @@
-/** Puerto de autenticación. Hoy es un stub local; mañana un cliente del backend (ver docs). */
+/** Puerto de autenticación. Las credenciales de sesión reales viven solo en cookie HttpOnly. */
 export interface AuthSession {
   kind: 'guest' | 'account';
   displayName: string;
+  userId?: string;
+  email?: string;
 }
 
-export type AuthErrorCode = 'invalid-credentials' | 'email-taken' | 'network' | 'unavailable';
+export type AuthErrorCode = 'invalid-credentials' | 'email-taken' | 'network' | 'unavailable' | 'invalid-reset-token';
 
 export type AuthResult = { ok: true; session: AuthSession } | { ok: false; error: AuthErrorCode };
+export type AuthSimpleResult = { ok: true } | { ok: false; error: AuthErrorCode };
 
 export interface SignUpInput {
   username: string;
@@ -19,4 +22,7 @@ export interface AuthPort {
   signUp(input: SignUpInput): Promise<AuthResult>;
   continueAsGuest(): Promise<AuthResult>;
   signOut(): Promise<void>;
+  me(): Promise<AuthSession | null>;
+  requestPasswordReset(email: string): Promise<AuthSimpleResult>;
+  resetPassword(token: string, password: string): Promise<AuthSimpleResult>;
 }

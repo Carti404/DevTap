@@ -1,0 +1,33 @@
+import { badRequest } from '../../shared/http-error';
+import { saveEnvelopeSchema, type SaveEnvelopePayload } from './save.schemas';
+import type { SaveRepository } from './save.repository';
+
+export type SaveWriteResult =
+  | { status: 'saved'; envelope: SaveEnvelopePayload }
+  | { status: 'conflict'; envelope: SaveEnvelopePayload };
+
+/** Mantiene un único guardado nube por usuario y resuelve conflictos por savedAt. */
+export class SaveService {
+  constructor(private readonly repository: SaveRepository, private readonly now: () => Date = () => new Date()) {}
+
+  get(userId: string): SaveEnvelopePayload | null {
+    const envelope = this.repository.findByUser(userId);
+    if (!envelope) return null;
+    const parsed = saveEnvelopeSchema.safeParse(envelope);
+    if (!parsed.success) throw badRequest('El guardado almacenado no tiene un formato válido');
+    return parsed.data;
+  }
+
+  put(userId: string, input: unknown): SaveWriteResult {
+    const parsed = saveEnvelopeSchema.safeParse(input);
+    if (!parsed.success) throw badRequest('Guardado inválido');
+    const incoming = parsed.data;
+    if (Date.parse(incoming.savedAt) > this.now().getTime() + 5 * 60 * 1000) throw badRequest('savedAt no puede estar en el futuro');
+    const current = this.get(userId);
+    if (current && Date.parse(incoming.savedAt) < Date.parse(current.savedAt)) {
+      return { status: 'conflict', envelope: current };
+    }
+    this.repository.upsert(userId, incoming, this.now().toISOString());
+    return { status: 'saved', envelope: incoming };
+  }
+}

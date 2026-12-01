@@ -3,7 +3,7 @@ import { create } from 'zustand';
 export type TabId = 'home' | 'red' | 'mejoras' | 'tienda';
 export type OverlayId = 'personalizar' | 'logros';
 /** Pantallas de estilo «Colorma» (fondo oscuro): no muestran barra superior ni dock. */
-export type FullScreenId = 'login' | 'registro' | 'ajustes';
+export type FullScreenId = 'login' | 'registro' | 'recuperar' | 'restablecer' | 'ajustes';
 export type ModalId = 'abrir-sobre';
 export type RouteId = TabId | OverlayId | FullScreenId | 'modal';
 
@@ -29,7 +29,7 @@ interface UiState {
 
 const TABS: TabId[] = ['home', 'red', 'mejoras', 'tienda'];
 const OVERLAYS: OverlayId[] = ['personalizar', 'logros'];
-const SCREENS: FullScreenId[] = ['login', 'registro', 'ajustes'];
+const SCREENS: FullScreenId[] = ['login', 'registro', 'recuperar', 'restablecer', 'ajustes'];
 let toastId = 0;
 
 export const useUiStore = create<UiState>((set, get) => ({

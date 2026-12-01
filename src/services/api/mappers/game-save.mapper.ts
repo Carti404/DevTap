@@ -1,0 +1,96 @@
+import Decimal from 'decimal.js';
+import { z } from 'zod';
+import type { KeycapId } from '../../../core/catalog/keycaps.catalog';
+import type { NodeId, NodeStatus } from '../../../core/catalog/network.catalog';
+import type { UpgradeId } from '../../../core/catalog/upgrades.catalog';
+import type { GameSaveDto, GameSnapshotDto } from '../../../contracts/dtos/save/game-save.dto';
+import type { GameSnapshot } from '../../../store/game.types';
+
+const decimalString = z.string().max(80).regex(/^\d+(\.\d+)?([eE][+-]?\d+)?$/);
+const smallInt = z.number().int().min(0).max(1_000_000);
+const timestamp = z.number().int().min(0).max(4_102_444_800_000);
+const keycap = z.enum(['code', 'prompt', 'coffee', 'braces', 'bug', 'duck', 'cloud', 'bolt']);
+const nodeStatus = z.enum(['ok', 'idle', 'down', 'locked']);
+
+const snapshotSchema = z.object({
+  coins: decimalString,
+  btc: decimalString,
+  xp: decimalString,
+  comboCount: smallInt.max(100_000),
+  comboExpiresAt: timestamp,
+  upgradeLevels: z.object({
+    'tap-power': smallInt.max(60),
+    'passive-income': smallInt.max(60),
+    critical: smallInt.max(60),
+    'offline-time': smallInt.max(60),
+    'auto-script': smallInt.max(20),
+  }).strict(),
+  nodes: z.object({ core: nodeStatus, dev: nodeStatus, qa: nodeStatus, staging: nodeStatus, prod: nodeStatus }).strict(),
+  ownedKeys: z.array(keycap).max(8),
+  equippedKeys: z.tuple([keycap, keycap]),
+  stats: z.object({
+    taps: smallInt,
+    crits: smallInt,
+    bugsFixed: smallInt,
+    bestCombo: smallInt.max(100_000),
+    round: smallInt.max(10_000),
+    offlineMinutes: smallInt.max(100_000),
+  }).strict(),
+  bug: z.object({
+    hp: smallInt.max(100_000),
+    maxHp: smallInt.max(100_000),
+    expiresAt: timestamp,
+    variant: z.enum(['mite', 'beetle', 'worm']).optional(),
+  }).strict().nullable(),
+  nextBugAt: timestamp,
+}).strict();
+
+const envelopeSchema = z.object({ version: z.literal(1), savedAt: z.string(), data: snapshotSchema }).strict();
+
+/** Dominio → DTO transportable; los Decimal siempre viajan como string. */
+export function serializeGameSnapshot(snapshot: GameSnapshot): GameSnapshotDto {
+  return {
+    coins: snapshot.coins.toString(),
+    btc: snapshot.btc.toString(),
+    xp: snapshot.xp.toString(),
+    comboCount: snapshot.comboCount,
+    comboExpiresAt: snapshot.comboExpiresAt,
+    upgradeLevels: { ...snapshot.upgradeLevels },
+    nodes: { ...snapshot.nodes },
+    ownedKeys: [...snapshot.ownedKeys],
+    equippedKeys: [snapshot.equippedKeys[0], snapshot.equippedKeys[1]],
+    stats: { ...snapshot.stats },
+    bug: snapshot.bug ? { ...snapshot.bug } : null,
+    nextBugAt: snapshot.nextBugAt,
+  };
+}
+
+/** DTO validado → dominio. Datos corruptos no se convierten en estado válido. */
+export function parseGameSave(value: unknown): GameSnapshot | null {
+  const parsed = envelopeSchema.safeParse(value);
+  if (!parsed.success || Date.parse(parsed.data.savedAt) < 0) return null;
+  const dto = parsed.data.data;
+  return {
+    coins: new Decimal(dto.coins),
+    btc: new Decimal(dto.btc),
+    xp: new Decimal(dto.xp),
+    comboCount: dto.comboCount,
+    comboExpiresAt: dto.comboExpiresAt,
+    upgradeLevels: dto.upgradeLevels as Record<UpgradeId, number>,
+    nodes: dto.nodes as Record<NodeId, NodeStatus>,
+    ownedKeys: dto.ownedKeys as KeycapId[],
+    equippedKeys: dto.equippedKeys as [KeycapId, KeycapId],
+    stats: { ...dto.stats },
+    bug: dto.bug ? { ...dto.bug } : null,
+    nextBugAt: dto.nextBugAt,
+  };
+}
+
+export function serializeGameSave(snapshot: GameSnapshot, savedAt = new Date()): GameSaveDto {
+  return { version: 1, savedAt: savedAt.toISOString(), data: serializeGameSnapshot(snapshot) };
+}
+
+export function parseGameSaveEnvelope(value: unknown): GameSaveDto | null {
+  const parsed = envelopeSchema.safeParse(value);
+  return parsed.success ? parsed.data as GameSaveDto : null;
+}

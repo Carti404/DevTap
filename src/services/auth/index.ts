@@ -1,5 +1,5 @@
 import type { AuthPort } from './auth.types';
-import { StubAuth } from './stubAuth';
+import { HttpAuth } from './httpAuth';
 
-export const auth: AuthPort = new StubAuth();
-export type { AuthErrorCode, AuthResult, AuthSession, SignUpInput } from './auth.types';
+export const auth: AuthPort = new HttpAuth();
+export type { AuthErrorCode, AuthResult, AuthSession, AuthSimpleResult, SignUpInput } from './auth.types';

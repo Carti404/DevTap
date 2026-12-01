@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+import { buildApp } from '../src/app';
+import { loadEnv } from '../src/config/env';
+import { createDatabase } from '../src/infrastructure/database';
+import type { PasswordResetMailer } from '../src/infrastructure/mailer';
+
+const SNAPSHOT = {
+  coins: '120', btc: '1', xp: '80', comboCount: 3, comboExpiresAt: 1000,
+  upgradeLevels: { 'tap-power': 1, 'passive-income': 0, critical: 0, 'offline-time': 0, 'auto-script': 0 },
+  nodes: { core: 'ok', dev: 'locked', qa: 'locked', staging: 'locked', prod: 'locked' },
+  ownedKeys: ['code', 'braces', 'prompt'], equippedKeys: ['code', 'braces'],
+  stats: { taps: 10, crits: 1, bugsFixed: 0, bestCombo: 3, round: 1, offlineMinutes: 0 },
+  bug: null, nextBugAt: 2000,
+};
+
+function testEnv() {
+  return loadEnv({
+    NODE_ENV: 'test',
+    DATABASE_PATH: ':memory:',
+    COOKIE_SECURE: 'false',
+    APP_BASE_URL: 'http://localhost:5173',
+  } as NodeJS.ProcessEnv);
+}
+
+async function makeApp(mailer: PasswordResetMailer) {
+  return buildApp({ env: testEnv(), db: createDatabase(':memory:'), mailer });
+}
+
+async function register(app: Awaited<ReturnType<typeof makeApp>>, email = 'dev@example.com') {
+  return app.inject({
+    method: 'POST',
+    url: '/api/auth/register',
+    payload: { username: 'devuser', email, password: 'password123' },
+  });
+}
+
+describe('backend auth y guardado', () => {
+  it('registra, conserva sesión en cookie HttpOnly y guarda progreso por usuario', async () => {
+    const links: string[] = [];
+    const app = await makeApp({ async sendPasswordReset(_email: string, url: string) { links.push(url); } });
+    const created = await register(app);
+    expect(created.statusCode).toBe(201);
+    const cookie = created.cookies.find((item) => item.name === 'devtap_session');
+    expect(cookie?.httpOnly).toBe(true);
+    expect(cookie?.value).toBeTruthy();
+
+    const me = await app.inject({ method: 'GET', url: '/api/auth/me', cookies: { devtap_session: cookie!.value } });
+    expect(me.statusCode).toBe(200);
+    expect(me.json().data.user.email).toBe('dev@example.com');
+
+    const envelope = { version: 1, savedAt: new Date().toISOString(), data: SNAPSHOT };
+    const saved = await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie!.value }, payload: envelope });
+    expect(saved.statusCode).toBe(200);
+    const loaded = await app.inject({ method: 'GET', url: '/api/save', cookies: { devtap_session: cookie!.value } });
+    expect(loaded.json().data.save.data.coins).toBe('120');
+    await app.close();
+  });
+
+  it('rechaza credenciales inválidas y endpoints sin sesión', async () => {
+    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
+    const app = await makeApp(mailer);
+    await register(app);
+    const login = await app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'dev@example.com', password: 'incorrecta' } });
+    expect(login.statusCode).toBe(401);
+    const save = await app.inject({ method: 'GET', url: '/api/save' });
+    expect(save.statusCode).toBe(401);
+    await app.close();
+  });
+
+  it('resuelve conflicto de guardado conservando el savedAt más reciente', async () => {
+    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
+    const app = await makeApp(mailer);
+    const created = await register(app);
+    const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
+    const newer = { version: 1, savedAt: '2026-01-02T00:00:00.000Z', data: { ...SNAPSHOT, coins: '200' } };
+    const older = { version: 1, savedAt: '2026-01-01T00:00:00.000Z', data: { ...SNAPSHOT, coins: '50' } };
+    await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: newer });
+    const result = await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: older });
+    expect(result.json().data.status).toBe('conflict');
+    expect(result.json().data.envelope.data.coins).toBe('200');
+    await app.close();
+  });
+
+  it('rechaza savedAt demasiado futuro para limitar manipulación de conflictos', async () => {
+    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
+    const app = await makeApp(mailer);
+    const created = await register(app);
+    const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
+    const future = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+    const result = await app.inject({
+      method: 'PUT',
+      url: '/api/save',
+      cookies: { devtap_session: cookie },
+      payload: { version: 1, savedAt: future, data: SNAPSHOT },
+    });
+    expect(result.statusCode).toBe(400);
+    await app.close();
+  });
+
+  it('restablece contraseña con token de un solo uso y revoca sesiones', async () => {
+    const links: string[] = [];
+    const mailer: PasswordResetMailer = { async sendPasswordReset(_email, url) { links.push(url); } };
+    const app = await makeApp(mailer);
+    const created = await register(app);
+    const oldCookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
+    const forgot = await app.inject({ method: 'POST', url: '/api/auth/forgot-password', payload: { email: 'dev@example.com' } });
+    expect(forgot.statusCode).toBe(202);
+    expect(links).toHaveLength(1);
+    const token = new URL(links[0]).hash.split('token=')[1];
+    expect(token).toBeTruthy();
+
+    const reset = await app.inject({ method: 'POST', url: '/api/auth/reset-password', payload: { token, password: 'newpassword123' } });
+    expect(reset.statusCode).toBe(200);
+    const reused = await app.inject({ method: 'POST', url: '/api/auth/reset-password', payload: { token, password: 'newpassword123' } });
+    expect(reused.statusCode).toBe(400);
+    const oldSession = await app.inject({ method: 'GET', url: '/api/auth/me', cookies: { devtap_session: oldCookie } });
+    expect(oldSession.statusCode).toBe(401);
+    const login = await app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'dev@example.com', password: 'newpassword123' } });
+    expect(login.statusCode).toBe(200);
+    await app.close();
+  });
+});

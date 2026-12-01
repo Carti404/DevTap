@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const LIMIT = 300;
-const ROOTS = ['src', 'tests', 'scripts'];
+const ROOTS = ['src', 'server', 'tests', 'scripts'];
 const EXT = /\.(ts|tsx|css|mjs)$/;
 const offenders = [];
 
