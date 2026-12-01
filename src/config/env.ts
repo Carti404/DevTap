@@ -1,4 +1,3 @@
-import { Capacitor } from '@capacitor/core';
 const appEnvironments = ['development', 'test', 'staging', 'production'] as const;
 
 export type AppEnvironment = (typeof appEnvironments)[number];
@@ -12,13 +11,9 @@ if (!appEnvironments.includes(rawAppEnv as AppEnvironment)) {
 }
 
 const appEnv = rawAppEnv as AppEnvironment;
-const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL;
-// En nativo no existe un origen API same-origin; se puede sobrescribir con VITE_API_BASE_URL por entorno.
-const apiBaseUrl = configuredApiBaseUrl ?? (Capacitor.isNativePlatform() ? 'https://devtap.tech-service.com.mx' : '');
-
 export const env = Object.freeze({
   appEnv,
-  apiBaseUrl,
+  apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? '',
   isDevelopment: appEnv === 'development',
   isTest: appEnv === 'test',
   isProduction: appEnv === 'production',
