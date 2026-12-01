@@ -34,8 +34,7 @@ services:
       start_period: 20s
 
   deployer:
-    build:
-      context: ./repo/deploy/deployer
+    image: node:22-bookworm
     container_name: devtap-deployer
     restart: unless-stopped
     user: "1000:1000"
@@ -43,6 +42,24 @@ services:
       npm_config_cache: /workspace/.npm-cache
     volumes:
       - ./:/workspace
+    command:
+      - bash
+      - -lc
+      - |
+        set -u
+        REPO_DIR="${DEVTAP_REPO_DIR:-/workspace/repo}"
+        BRANCH="${DEVTAP_BRANCH:-develop}"
+        REPO_URL="${DEVTAP_REPO_URL:-https://github.com/Carti404/DevTap.git}"
+        INTERVAL="${DEVTAP_POLL_INTERVAL:-30}"
+        if [ ! -d "${REPO_DIR}/.git" ]; then
+          rm -rf "${REPO_DIR}"
+          git clone --branch "${BRANCH}" --depth 1 "${REPO_URL}" "${REPO_DIR}"
+        fi
+        while true; do
+          cp "${REPO_DIR}/scripts/deploy-develop.sh" /tmp/devtap-deploy-develop.sh
+          bash /tmp/devtap-deploy-develop.sh || printf '%s\n' '[devtap-deployer] despliegue fallido; se reintenta'
+          sleep "${INTERVAL}"
+        done
 
 networks:
   dev_network:
