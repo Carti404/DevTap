@@ -35,7 +35,7 @@ Cada proyecto concreto avanza por estas capas. Al terminarlo, el jugador obtiene
 Representa la vida profesional del jugador.
 
 ```text
-Universidad → Búsqueda de empleo → Junior → Semi-Senior → Senior → Decisión de carrera
+Universidad → Búsqueda de empleo → Junior → Semi-Senior → Senior → Continuar hacia CTO o reiniciar carrera
 ```
 
 La carrera determina qué tipo de proyectos aparecen, qué decisiones están disponibles, qué tan complejas son las capas técnicas y qué recompensas recibe el jugador.
@@ -280,11 +280,11 @@ El cambio de plataforma puede representarse como una transición profesional:
 
 ### Opción 2: empezar desde cero en otra empresa
 
-Esta opción integra el sistema de prestigio.
+Esta opción integra una primera forma de prestigio profesional.
 
 El jugador decide reiniciar su carrera en una nueva empresa. Aunque regresa a un nivel inferior, conserva beneficios permanentes porque ya acumuló experiencia profesional.
 
-El prestigio puede otorgar:
+Este reinicio de carrera puede otorgar:
 
 - multiplicadores globales;
 - moneda premium ficticia;
@@ -296,6 +296,30 @@ El prestigio puede otorgar:
 La fantasía es:
 
 > Ya aprendí cómo funciona la industria; ahora puedo empezar de nuevo y crecer mucho más rápido.
+
+## Dos rutas complementarias de prestigio
+
+El reinicio disponible desde Senior no sustituye la venta de empresa. Son dos momentos distintos de la carrera:
+
+### Reinicio profesional desde Senior
+
+- Ocurre cuando el jugador alcanza Senior.
+- Representa dejar la empresa actual y empezar desde cero en otra empresa.
+- Reinicia rango y parte del progreso temporal.
+- Otorga beneficios permanentes por experiencia acumulada.
+- Permite cambiar libremente entre Web y Mobile.
+- Es la forma temprana y más accesible de prestigio.
+
+### Venta de empresa desde CTO
+
+- Ocurre únicamente si el jugador decide continuar trabajando y alcanza CTO.
+- Representa vender la empresa o ejecutar el exit definitivo.
+- Es la forma máxima de prestigio dentro de una carrera completa.
+- Debe otorgar recompensas superiores al reinicio profesional.
+- Puede conservar el estatus de Inversionista Ángel definido en la idea principal.
+- Mantiene la fantasía de cerrar un ciclo empresarial completo antes de empezar de nuevo.
+
+En términos de diseño, ambas rutas se complementan: el jugador puede reiniciar antes desde Senior si quiere progresar más rápido, o continuar hasta CTO si prefiere completar la fantasía empresarial y vender la compañía.
 
 ## Cambio de plataforma sin prestigio
 
@@ -404,9 +428,9 @@ Ascender dentro de la empresa
     ↓
 Llegar a Senior
     ↓
-Decidir continuar, cambiar de plataforma o empezar desde cero
+Decidir reiniciar en otra empresa o continuar hacia CTO
     ↓
-Prestigio o ruta avanzada
+Reinicio profesional temprano o venta de empresa como CTO
     ↓
 Nueva carrera con mayor maestría
 ```
