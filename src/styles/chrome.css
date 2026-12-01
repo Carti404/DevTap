@@ -11,7 +11,7 @@
   border-radius: 50%;
   background: var(--dt-violet-100);
   color: var(--dt-violet-900);
-  box-shadow: 0 2px 0 rgba(0,0,0,.22);
+  box-shadow: var(--dt-sticker-shadow);
 }
 .sticker-icon .line-icon { stroke-width: 2.8; }
 
@@ -60,14 +60,14 @@
   border: 2px solid var(--dt-violet-900);
   border-radius: var(--dt-radius-md);
   background: var(--dt-violet-100);
-  box-shadow: 0 3px 0 rgba(0,0,0,.18);
+  box-shadow: var(--dt-icon-shadow);
   color: var(--dt-violet-900);
   transition: transform var(--dt-dur-fast) var(--dt-ease-out);
 }
 .icon-btn:active { transform: scale(.94); }
 .icon-btn img { width: 24px; height: 24px; }
 .icon-btn .line-icon { color: var(--dt-violet-900); stroke-width: 2.6; }
-.icon-btn.tone-dark .line-icon { color: #FFFFFF; }
+.icon-btn.tone-dark > .line-icon { color: #FFFFFF; }
 .icon-btn.is-round { width: 56px; height: 56px; border-radius: 50%; }
 .icon-btn.is-round img { width: 28px; height: 28px; }
 .icon-btn.tone-soft { background: #FFF4D6; border-color: #F5DFA0; }
@@ -79,7 +79,7 @@
   font: 700 11px/16px var(--dt-font-display);
 }
 .level-btn { display: flex; flex-direction: column; gap: 0; line-height: 1; font-family: var(--dt-font-display); }
-.level-btn .lv-kicker { font-size: 8px; font-weight: 600; letter-spacing: .12em; color: var(--dt-ink-soft); }
+.level-btn .lv-kicker { font-size: 8px; font-weight: 600; letter-spacing: .12em; color: var(--dt-violet-700); }
 .level-btn strong { font-size: 18px; font-weight: 700; }
 [data-theme=dark] .tone-soft { background: #2A2410; border-color: #4A3D12; }
 [data-theme=dark] .icon-btn.tone-dark { background: #F5F8FF; }
@@ -150,3 +150,10 @@
 .dock-item.is-on { color: var(--dt-primary-text); }
 .dock-item.is-on img { opacity: 1; }
 .dock-pill { position: absolute; inset: 0; z-index: -1; border-radius: 16px; background: var(--dt-primary-soft); }
+
+@media (max-width: 360px) {
+  .segmented { max-width: calc(100vw - 40px); }
+  .seg { min-width: 0; padding: 7px 6px; gap: 4px; font-size: 10.5px; }
+  .seg .sticker-icon { width: 17px; height: 17px; }
+  .seg .sticker-icon .line-icon { width: 11px; height: 11px; }
+}
