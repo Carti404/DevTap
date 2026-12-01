@@ -18,9 +18,29 @@ interface Ember {
   hue: number;
 }
 
+const BOUNDS = {
+  key: { padX: 8, padTop: 28, padBottom: 4, radius: 22 },
+  pill: { padX: 10, padTop: 24, padBottom: 6, radius: 999 },
+} as const;
+
+function roundedRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
+  const cr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + cr, y);
+  ctx.lineTo(x + w - cr, y);
+  ctx.arcTo(x + w, y, x + w, y + cr, cr);
+  ctx.lineTo(x + w, y + h - cr);
+  ctx.arcTo(x + w, y + h, x + w - cr, y + h, cr);
+  ctx.lineTo(x + cr, y + h);
+  ctx.arcTo(x, y + h, x, y + h - cr, cr);
+  ctx.lineTo(x, y + cr);
+  ctx.arcTo(x, y, x + cr, y, cr);
+  ctx.closePath();
+}
+
 /**
- * Lienzo Canvas 2D ligero para flamas orgánicas luminosas y chispas ascendentes.
- * Usa composición aditiva ('lighter') para iluminar sin oscurecer el fondo ni el texto.
+ * Lienzo Canvas 2D ligero para flamas orgánicas luminosas que siguen el contorno redondeado
+ * exacto de cada botón o píldora y emiten chispas ascendentes sin oscurecer el contenido.
  */
 export function FlameCanvas({ heat, variant, blazing = false }: FlameCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -37,6 +57,7 @@ export function FlameCanvas({ heat, variant, blazing = false }: FlameCanvasProps
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const cfg = BOUNDS[variant];
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const embers: Ember[] = [];
     let raf = 0;
@@ -59,20 +80,26 @@ export function FlameCanvas({ heat, variant, blazing = false }: FlameCanvasProps
       w: number,
       h: number,
       sway: number,
+      tilt: number,
       innerColor: string,
       outerColor: string,
     ) => {
-      const grad = ctx.createLinearGradient(x, baseY, x + sway * 0.5, baseY - h);
+      ctx.save();
+      ctx.translate(x, baseY);
+      ctx.rotate(tilt);
+      const grad = ctx.createLinearGradient(0, 0, sway * 0.45, -h);
       grad.addColorStop(0, innerColor);
-      grad.addColorStop(0.55, outerColor);
+      grad.addColorStop(0.58, outerColor);
       grad.addColorStop(1, 'rgba(255, 180, 40, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.moveTo(x - w, baseY);
-      ctx.quadraticCurveTo(x - w * 0.7 + sway * 0.35, baseY - h * 0.55, x + sway, baseY - h);
-      ctx.quadraticCurveTo(x + w * 0.7 + sway * 0.35, baseY - h * 0.55, x + w, baseY);
+      ctx.moveTo(-w, 0);
+      ctx.quadraticCurveTo(-w * 0.72 + sway * 0.35, -h * 0.56, sway, -h);
+      ctx.quadraticCurveTo(w * 0.72 + sway * 0.35, -h * 0.56, w, 0);
+      ctx.quadraticCurveTo(0, w * 0.35, -w, 0);
       ctx.closePath();
       ctx.fill();
+      ctx.restore();
     };
 
     const tick = (now: number) => {
@@ -85,44 +112,80 @@ export function FlameCanvas({ heat, variant, blazing = false }: FlameCanvasProps
 
       ctx.clearRect(0, 0, width, height);
 
-      if (hVal > 0.03 && width > 0 && height > 0) {
+      const bw = width - cfg.padX * 2;
+      const bh = height - cfg.padTop - cfg.padBottom;
+      if (hVal > 0.03 && bw > 12 && bh > 12) {
+        const bx = cfg.padX;
+        const by = cfg.padTop;
+        const r = Math.min(cfg.radius, bw / 2, bh / 2);
         const t = now * 0.006;
+
+        const arcY = (x: number) => {
+          const leftCx = bx + r;
+          const rightCx = bx + bw - r;
+          if (x < leftCx) {
+            const dx = Math.min(r, leftCx - x);
+            return by + r - Math.sqrt(Math.max(0, r * r - dx * dx));
+          }
+          if (x > rightCx) {
+            const dx = Math.min(r, x - rightCx);
+            return by + r - Math.sqrt(Math.max(0, r * r - dx * dx));
+          }
+          return by;
+        };
+
+        const shoulderTilt = (x: number) => {
+          const leftCx = bx + r;
+          const rightCx = bx + bw - r;
+          if (x < leftCx) return -((leftCx - x) / Math.max(1, r)) * 0.42;
+          if (x > rightCx) return ((x - rightCx) / Math.max(1, r)) * 0.42;
+          return 0;
+        };
+
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
 
-        const count = variant === 'pill' ? 7 : 9;
-        const margin = variant === 'pill' ? width * 0.14 : width * 0.08;
-        const span = Math.max(10, width - margin * 2);
-        const baseY = height * (variant === 'pill' ? 0.78 : 0.72);
-        const maxH = height * (variant === 'pill' ? 0.62 : 0.58) * (0.45 + hVal * 0.55);
+        const count = variant === 'pill' ? 9 : 11;
+        const inset = variant === 'pill' ? 7 : 6;
+        const span = Math.max(10, bw - inset * 2);
+        const maxH = cfg.padTop * 0.92 * (0.48 + hVal * 0.52);
 
         for (let i = 0; i < count; i += 1) {
           const ratio = count > 1 ? i / (count - 1) : 0.5;
-          const edgeBoost = variant === 'key' ? 0.72 + Math.abs(ratio - 0.5) * 0.65 : 1 - Math.abs(ratio - 0.5) * 0.45;
-          const x = margin + span * ratio;
+          const x = bx + inset + span * ratio;
+          const edgeDrop = 1 - Math.pow(Math.abs(ratio - 0.5) * 2, 2.6) * (variant === 'pill' ? 0.34 : 0.24);
           const wave = Math.sin(t * 1.45 + i * 1.7) * 0.5 + 0.5;
-          const sway = Math.sin(t * 1.9 + i * 2.1) * (variant === 'pill' ? 4 : 5.5) * hVal;
-          const flameH = maxH * edgeBoost * (0.62 + wave * 0.44);
-          const flameW = (span / count) * (variant === 'pill' ? 0.95 : 0.85);
-          const alpha = (0.34 + hVal * 0.42).toFixed(2);
-          const outer = isBlazing
-            ? `rgba(255, 92, 168, ${alpha})`
-            : `rgba(255, 114, 24, ${alpha})`;
-          const core = `rgba(255, 224, 96, ${(0.42 + hVal * 0.45).toFixed(2)})`;
-          drawTongue(x, baseY, flameW, flameH, sway, core, outer);
-          drawTongue(x, baseY, flameW * 0.46, flameH * 0.66, sway * 0.7, `rgba(255, 250, 220, ${(0.55 * hVal).toFixed(2)})`, core);
+          const sway = Math.sin(t * 1.9 + i * 2.1) * (variant === 'pill' ? 3.5 : 4.8) * hVal;
+          const flameH = maxH * edgeDrop * (0.64 + wave * 0.42);
+          const flameW = (span / count) * (variant === 'pill' ? 0.92 : 0.88);
+          const baseY = arcY(x) + 7;
+          const tilt = shoulderTilt(x);
+          const alpha = (0.38 + hVal * 0.42).toFixed(2);
+          const outer = isBlazing ? `rgba(255, 92, 168, ${alpha})` : `rgba(255, 114, 24, ${alpha})`;
+          const core = `rgba(255, 224, 96, ${(0.45 + hVal * 0.45).toFixed(2)})`;
+          drawTongue(x, baseY, flameW, flameH + 5, sway, tilt, core, outer);
+          drawTongue(x, baseY, flameW * 0.48, flameH * 0.68 + 4, sway * 0.7, tilt, `rgba(255, 250, 220, ${(0.58 * hVal).toFixed(2)})`, core);
         }
 
-        const spawnChance = (variant === 'pill' ? 0.35 : 0.48) * hVal;
+        // Recorta el interior del botón con su radio exacto para que las flamas nazcan del borde sin cortes rectos.
+        ctx.globalCompositeOperation = 'destination-out';
+        roundedRectPath(ctx, bx + 0.5, by + 0.5, bw - 1, bh - 1, Math.max(0, r - 0.5));
+        ctx.fillStyle = '#000000';
+        ctx.fill();
+
+        // Chispas ascendentes sobre el halo luminoso.
+        ctx.globalCompositeOperation = 'lighter';
+        const spawnChance = (variant === 'pill' ? 0.36 : 0.48) * hVal;
         if (Math.random() < spawnChance && embers.length < 24) {
+          const ex = bx + inset + Math.random() * span;
           embers.push({
-            x: margin + Math.random() * span,
-            y: baseY - Math.random() * 8,
-            vx: (Math.random() - 0.5) * 28,
-            vy: -(32 + Math.random() * 48) * (0.6 + hVal * 0.6),
-            r: 1.4 + Math.random() * 2.2,
+            x: ex,
+            y: arcY(ex) - 1,
+            vx: (Math.random() - 0.5) * 26,
+            vy: -(30 + Math.random() * 44) * (0.6 + hVal * 0.55),
+            r: 1.3 + Math.random() * 2,
             life: 0,
-            maxLife: 0.45 + Math.random() * 0.45,
+            maxLife: 0.42 + Math.random() * 0.42,
             hue: isBlazing && Math.random() < 0.35 ? 330 : 32 + Math.random() * 24,
           });
         }
