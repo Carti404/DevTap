@@ -35,7 +35,7 @@ services:
 
   deployer:
     build:
-      context: ./deployer
+      context: ./repo/deploy/deployer
     container_name: devtap-deployer
     restart: unless-stopped
     user: "1000:1000"
