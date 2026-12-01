@@ -10,6 +10,7 @@ import { useApplySettings } from '../features/settings/hooks/useApplySettings';
 import { SettingsScreen } from '../features/settings/components/SettingsScreen';
 import { PackModal } from '../features/shop/components/PackModal';
 import { PixelFxLayer } from '../features/pixelart/components/PixelFxLayer';
+import { useGameStore } from '../store/gameStore';
 import { useUiStore } from '../store/uiStore';
 import { useBootRoute } from './hooks/useBootRoute';
 import { useGameLoop } from './hooks/useGameLoop';
@@ -26,6 +27,7 @@ export default function App() {
   useGameFx();
   const screen = useUiStore((s) => s.screen);
   const modal = useUiStore((s) => s.modal);
+  const bugActive = useGameStore((s) => Boolean(s.bug));
   const FullScreen = screen ? FULL_SCREENS[screen] : null;
 
   return (
@@ -43,6 +45,7 @@ export default function App() {
             {modal && <PackModal />}
           </>
         )}
+        {bugActive && <div className="bug-alert-overlay" aria-hidden="true" />}
         <FxCanvas />
         <PixelFxLayer />
         <Toast />

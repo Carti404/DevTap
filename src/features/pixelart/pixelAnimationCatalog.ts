@@ -1,4 +1,6 @@
+import bugBeetleIdleUrl from '../../assets/pixelart/bug-beetle-idle.png';
 import bugIdleUrl from '../../assets/pixelart/bug-idle.png';
+import bugWormIdleUrl from '../../assets/pixelart/bug-worm-idle.png';
 import comboFlameUrl from '../../assets/pixelart/combo-flame.png';
 import companionCelebrateUrl from '../../assets/pixelart/companion-celebrate.png';
 import companionIdleUrl from '../../assets/pixelart/companion-idle.png';
@@ -47,7 +49,7 @@ export const COMBO_FIRE_ANIMATION = {
   loop: true,
 } as const satisfies PixelAnimationDefinition;
 
-export const BUG_IDLE_ANIMATION = {
+const bugMiteIdle = {
   src: bugIdleUrl,
   frameWidth: 64,
   frameHeight: 64,
@@ -56,6 +58,13 @@ export const BUG_IDLE_ANIMATION = {
   scale: 1.35,
   loop: true,
 } as const satisfies PixelAnimationDefinition;
+
+/** Variantes visuales del evento Bug; la lógica comparte HP/recompensas y solo cambia la presentación. */
+export const BUG_IDLE_ANIMATIONS = {
+  mite: bugMiteIdle,
+  beetle: { ...bugMiteIdle, src: bugBeetleIdleUrl, frames: 4, fps: 6 },
+  worm: { ...bugMiteIdle, src: bugWormIdleUrl, frames: 4, fps: 6 },
+} as const;
 
 export type CompanionAnimationId = keyof typeof COMPANION_ANIMATIONS;
 export type PixelAnimationId = keyof typeof PIXEL_ANIMATIONS;
