@@ -62,7 +62,7 @@ export function SettingsScreen() {
   };
 
   return (
-    <DarkScreen label="Ajustes">
+    <DarkScreen label="Ajustes" className="is-settings">
       <SpacedWordmark text="AJUSTES" size="md" />
       <div className="dark-segments" data-in>
         <SegmentedControl segments={TABS} active={tab} onChange={setTab} label="Secciones de ajustes" />

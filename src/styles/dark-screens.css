@@ -141,3 +141,4 @@ html[data-motion=reduced] .matrix-rain { display: none; }
   box-shadow: inset 0 -2px 0 rgba(255,255,255,.08);
 }
 .setting-row:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.dark-screen.is-settings .dark-body { justify-content: flex-start; padding-top: 118px; padding-bottom: 42px; }

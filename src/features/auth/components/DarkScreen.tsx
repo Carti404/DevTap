@@ -4,12 +4,12 @@ import { LockedTiles } from './LockedTiles';
 import { SquaresBackdrop } from './SquaresBackdrop';
 
 /** Marco común de Login, Registro y Ajustes (estilo Colorma con paleta DevTap). */
-export function DarkScreen({ label, children }: { label: string; children: ReactNode }) {
+export function DarkScreen({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
   const body = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => enterStagger(body.current), []);
 
   return (
-    <section className="dark-screen" aria-label={label}>
+    <section className={`dark-screen ${className}`.trim()} aria-label={label}>
       <SquaresBackdrop />
       <LockedTiles />
       <div className="dark-body" ref={body}>
