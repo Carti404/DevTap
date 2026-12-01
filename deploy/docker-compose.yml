@@ -47,18 +47,18 @@ services:
       - -lc
       - |
         set -u
-        REPO_DIR="${DEVTAP_REPO_DIR:-/workspace/repo}"
-        BRANCH="${DEVTAP_BRANCH:-develop}"
-        REPO_URL="${DEVTAP_REPO_URL:-https://github.com/Carti404/DevTap.git}"
-        INTERVAL="${DEVTAP_POLL_INTERVAL:-30}"
-        if [ ! -d "${REPO_DIR}/.git" ]; then
-          rm -rf "${REPO_DIR}"
-          git clone --branch "${BRANCH}" --depth 1 "${REPO_URL}" "${REPO_DIR}"
+        REPO_DIR="$${DEVTAP_REPO_DIR:-/workspace/repo}"
+        BRANCH="$${DEVTAP_BRANCH:-develop}"
+        REPO_URL="$${DEVTAP_REPO_URL:-https://github.com/Carti404/DevTap.git}"
+        INTERVAL="$${DEVTAP_POLL_INTERVAL:-30}"
+        if [ ! -d "$${REPO_DIR}/.git" ]; then
+          rm -rf "$${REPO_DIR}"
+          git clone --branch "$${BRANCH}" --depth 1 "$${REPO_URL}" "$${REPO_DIR}"
         fi
         while true; do
-          cp "${REPO_DIR}/scripts/deploy-develop.sh" /tmp/devtap-deploy-develop.sh
+          cp "$${REPO_DIR}/scripts/deploy-develop.sh" /tmp/devtap-deploy-develop.sh
           bash /tmp/devtap-deploy-develop.sh || printf '%s\n' '[devtap-deployer] despliegue fallido; se reintenta'
-          sleep "${INTERVAL}"
+          sleep "$${INTERVAL}"
         done
 
 networks:
