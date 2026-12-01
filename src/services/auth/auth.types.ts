@@ -21,7 +21,7 @@ export interface AuthPort {
   signIn(email: string, password: string): Promise<AuthResult>;
   signUp(input: SignUpInput): Promise<AuthResult>;
   continueAsGuest(): Promise<AuthResult>;
-  signOut(): Promise<void>;
+  signOut(): Promise<boolean>;
   me(): Promise<AuthSession | null>;
   requestPasswordReset(email: string): Promise<AuthSimpleResult>;
   resetPassword(token: string, password: string): Promise<AuthSimpleResult>;

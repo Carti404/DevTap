@@ -47,8 +47,13 @@ export class HttpAuth implements AuthPort {
     return { ok: true, session: { kind: 'guest', displayName: 'Invitado' } };
   }
 
-  async signOut(): Promise<void> {
-    await endpoints.logout().catch(() => null);
+  async signOut(): Promise<boolean> {
+    try {
+      await endpoints.logout();
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   async me(): Promise<AuthSession | null> {

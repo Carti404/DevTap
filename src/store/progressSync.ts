@@ -8,6 +8,24 @@ import type { GameSnapshot } from './game.types';
 import { createInitialSnapshot } from './initialState';
 
 const localRepository = new GameSaveRepository();
+let hydratedKey: string | null = null;
+
+export function progressSessionKey(session: AuthSession | null): string {
+  if (!session) return 'none';
+  return `${session.kind}:${session.userId ?? session.displayName}`;
+}
+
+export function markProgressHydrated(session: AuthSession | null): void {
+  hydratedKey = progressSessionKey(session);
+}
+
+export function clearProgressHydration(): void {
+  hydratedKey = null;
+}
+
+export function isProgressHydrated(session: AuthSession | null): boolean {
+  return hydratedKey === progressSessionKey(session);
+}
 
 export function snapshotFromGameState(state: GameState): GameSnapshot {
   return {
@@ -37,6 +55,7 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
     useGameStore.getState().loadSnapshot(local ?? createInitialSnapshot());
     return true;
   }
+  if (!session.userId) return false;
 
   try {
     const response = await getGameSave();
@@ -49,12 +68,13 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
     // Si la red falla al entrar, no activamos autosave: así evitamos sobrescribir la nube.
     return false;
   }
-  return saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()));
+  return saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
 }
 
-export async function saveAccountSnapshot(snapshot: GameSnapshot): Promise<boolean> {
+export async function saveAccountSnapshot(snapshot: GameSnapshot, ownerId: string | undefined): Promise<boolean> {
+  if (!ownerId) return false;
   try {
-    const result = await putGameSave(serializeGameSave(snapshot));
+    const result = await putGameSave(serializeGameSave(snapshot, new Date(), ownerId));
     if (result.status === 'conflict') {
       const remote = parseGameSave(result.envelope);
       if (remote) useGameStore.getState().loadSnapshot(remote);
@@ -65,8 +85,8 @@ export async function saveAccountSnapshot(snapshot: GameSnapshot): Promise<boole
   }
 }
 
-export function saveCurrentAccountProgress(): Promise<boolean> {
-  return saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()));
+export function saveCurrentAccountProgress(session: AuthSession): Promise<boolean> {
+  return saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
 }
 
 export function saveGuestProgress(): void {
@@ -74,9 +94,9 @@ export function saveGuestProgress(): void {
 }
 
 /** Envío best-effort al ocultar/cerrar la app; usa POST porque sendBeacon no permite PUT. */
-export function beaconAccountProgress(): boolean {
-  if (!navigator.sendBeacon) return false;
-  const envelope = serializeGameSave(snapshotFromGameState(useGameStore.getState()));
+export function beaconAccountProgress(session: AuthSession): boolean {
+  if (!navigator.sendBeacon || !session.userId) return false;
+  const envelope = serializeGameSave(snapshotFromGameState(useGameStore.getState()), new Date(), session.userId);
   const body = new Blob([JSON.stringify(envelope)], { type: 'application/json' });
   const base = env.apiBaseUrl.replace(/\/$/, '');
   return navigator.sendBeacon(`${base}/api/save`, body);

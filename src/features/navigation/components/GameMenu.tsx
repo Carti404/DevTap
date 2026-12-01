@@ -43,7 +43,11 @@ export function GameMenu() {
 
   const handleSignOut = () => {
     closeMenu();
-    void signOut().then(() => {
+    void signOut().then((signedOut) => {
+      if (!signedOut) {
+        showToast('No se pudo cerrar sesión; revisa tu conexión', 'error');
+        return;
+      }
       openScreen('login');
       showToast('Sesión cerrada', 'message');
     });

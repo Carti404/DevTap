@@ -2,6 +2,8 @@
 export interface SaveEnvelope<T> {
   version: number;
   savedAt: string;
+  /** Presente solo en guardados de cuenta; el servidor lo compara con la sesión. */
+  ownerId?: string;
   data: T;
 }
 

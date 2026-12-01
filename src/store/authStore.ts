@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { auth, type AuthErrorCode, type AuthResult, type AuthSession, type SignUpInput } from '../services/auth';
 import { WebKeyValueStorage } from '../services/persistence/key-value.storage';
-import { saveCurrentAccountProgress } from './progressSync';
+import { isProgressHydrated, saveCurrentAccountProgress, saveGuestProgress } from './progressSync';
 
 const KEY = 'devtap.session';
 const storage = new WebKeyValueStorage();
@@ -36,13 +36,16 @@ interface AuthState {
   signIn: (email: string, password: string) => Promise<boolean>;
   signUp: (input: SignUpInput) => Promise<boolean>;
   guest: () => Promise<boolean>;
-  signOut: () => Promise<void>;
+  signOut: () => Promise<boolean>;
   requestPasswordReset: (email: string) => Promise<boolean>;
   resetPassword: (token: string, password: string) => Promise<boolean>;
 }
 
 export const useAuthStore = create<AuthState>((set, get) => {
-  const remember = (session: AuthSession | null) => storage.write(KEY, JSON.stringify(session));
+  const remember = (session: AuthSession | null) => {
+    const safe = session?.kind === 'account' ? { kind: session.kind, displayName: session.displayName } : session;
+    storage.write(KEY, JSON.stringify(safe));
+  };
 
   const run = async (action: () => Promise<AuthResult>): Promise<boolean> => {
     set({ busy: true, error: null });
@@ -79,10 +82,14 @@ export const useAuthStore = create<AuthState>((set, get) => {
     signUp: (input) => run(() => auth.signUp(input)),
     guest: () => run(() => auth.continueAsGuest()),
     signOut: async () => {
-      if (get().session?.kind === 'account') await saveCurrentAccountProgress();
-      await auth.signOut();
+      const current = get().session;
+      if (current?.kind === 'account' && isProgressHydrated(current)) await saveCurrentAccountProgress(current);
+      if (current?.kind === 'guest') saveGuestProgress();
+      const signedOut = await auth.signOut();
+      if (!signedOut && current?.kind === 'account') return false;
       remember(null);
-      set({ session: null, restored: true });
+      set({ session: null, restored: true, error: null });
+      return true;
     },
     requestPasswordReset: (email) => runSimple(() => auth.requestPasswordReset(email)),
     resetPassword: (token, password) => runSimple(() => auth.resetPassword(token, password)),

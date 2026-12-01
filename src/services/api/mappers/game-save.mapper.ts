@@ -45,7 +45,7 @@ const snapshotSchema = z.object({
   nextBugAt: timestamp,
 }).strict();
 
-const envelopeSchema = z.object({ version: z.literal(1), savedAt: z.string(), data: snapshotSchema }).strict();
+const envelopeSchema = z.object({ version: z.literal(1), savedAt: z.string(), ownerId: z.string().uuid().optional(), data: snapshotSchema }).strict();
 
 /** Dominio → DTO transportable; los Decimal siempre viajan como string. */
 export function serializeGameSnapshot(snapshot: GameSnapshot): GameSnapshotDto {
@@ -86,8 +86,8 @@ export function parseGameSave(value: unknown): GameSnapshot | null {
   };
 }
 
-export function serializeGameSave(snapshot: GameSnapshot, savedAt = new Date()): GameSaveDto {
-  return { version: 1, savedAt: savedAt.toISOString(), data: serializeGameSnapshot(snapshot) };
+export function serializeGameSave(snapshot: GameSnapshot, savedAt = new Date(), ownerId?: string): GameSaveDto {
+  return { version: 1, savedAt: savedAt.toISOString(), ...(ownerId ? { ownerId } : {}), data: serializeGameSnapshot(snapshot) };
 }
 
 export function parseGameSaveEnvelope(value: unknown): GameSaveDto | null {
