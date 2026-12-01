@@ -3,6 +3,8 @@
   --dt-bg: #F7FAFD;
   --dt-hair: #E3EAF2;
   --dt-soft-shadow: 0 2px 10px rgba(20, 35, 70, .06);
+  --dt-sticker-shadow: 0 2px 0 rgba(0, 0, 0, .22);
+  --dt-icon-shadow: 0 3px 0 rgba(0, 0, 0, .18);
   --dt-chip: #EEF3F9;
 }
 [data-theme=dark] {
