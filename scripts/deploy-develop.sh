@@ -28,7 +28,6 @@ if [ "${COMMIT}" = "${DEPLOYED}" ]; then
 fi
 
 log "construyendo ${COMMIT}"
-printf '%s\n' "preparing-${COMMIT}-$(date +%s)" > "${DEPLOY_ROOT}/backend_restart"
 npm ci --no-audit --no-fund
 npm run build
 
