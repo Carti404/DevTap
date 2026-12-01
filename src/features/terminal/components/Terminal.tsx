@@ -32,7 +32,6 @@ export function Terminal({ heat }: { heat: number }) {
             <i className="g" />
           </span>
           <span className="term-title">devtap.js</span>
-          <span className="live">Live</span>
         </div>
         <div ref={body} className="term-body" aria-label="Terminal de código" role="log">
           {lines.map((line) => (

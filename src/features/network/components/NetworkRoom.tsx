@@ -1,4 +1,5 @@
 import { GameIcon } from '../../../components/ui/GameIcon';
+import { LineIcon } from '../../../components/ui/LineIcon';
 import { PriceButton } from '../../../components/ui/PriceButton';
 import { hasAsset } from '../../../assets/registry';
 import type { NetworkNodeDefinition, NodeStatus } from '../../../core/catalog/network.catalog';
@@ -29,7 +30,7 @@ export function NetworkRoom({ node, status, price, canAfford, onBuy }: NetworkRo
       data-in
       style={{ left: node.x, top: node.y, width: MAP_SIZE.room.width }}
     >
-      {locked ? <GameIcon className="lock" name="ui/lock" /> : <GameIcon name={iconFor(node, status)} label={node.label} />}
+      {locked ? <LineIcon className="lock" name="lock" size={32} /> : <GameIcon name={iconFor(node, status)} label={node.label} />}
       <em>{node.label}</em>
       {locked && price && (
         <PriceButton price={price} canAfford={canAfford} aria-label={`Comprar ${node.label} por ${price} monedas`} onClick={onBuy} />

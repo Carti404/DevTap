@@ -15,20 +15,13 @@
   box-shadow: 0 10px 30px rgba(10, 26, 58, .18);
   color: #F5F8FF;
 }
-.term-bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 12px 16px; }
+.term-bar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; padding: 12px 16px; }
 .dots { display: flex; gap: 6px; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
 .dots .r { background: #FF8A80; }
 .dots .y { background: #FFC72C; }
 .dots .g { background: #6ED6AA; }
-.term-title { text-align: center; font: 800 11px/1 var(--dt-font-ui); letter-spacing: .16em; text-transform: uppercase; color: #A9B6D3; }
-.live {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 10px; border-radius: 999px; background: rgba(110, 214, 170, .14); color: #6ED6AA;
-  font: 700 11px/1.2 var(--dt-font-display);
-}
-.live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #6ED6AA; animation: live 1.6s ease-in-out infinite; }
-@keyframes live { 50% { opacity: .25; } }
+.term-title { text-align: left; font: 800 11px/1 var(--dt-font-ui); letter-spacing: .16em; text-transform: uppercase; color: #A9B6D3; }
 
 /* Área de código: el scroll lo controla el juego (siempre muestra la última línea). */
 .term-body {

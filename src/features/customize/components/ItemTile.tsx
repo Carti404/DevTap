@@ -1,4 +1,5 @@
 import { GameIcon } from '../../../components/ui/GameIcon';
+import { LineIcon } from '../../../components/ui/LineIcon';
 
 interface ItemTileProps {
   art: string | null;
@@ -23,8 +24,8 @@ export function ItemTile({ art, label, caption, isOn, isLocked, onSelect }: Item
     >
       {art ? <GameIcon name={art} /> : <span className="tile-text">{label}</span>}
       {caption && <span className="tile-caption">{caption}</span>}
-      {isOn && <GameIcon className="tick" name="ui/check" label="Equipado" />}
-      {isLocked && <GameIcon className="lock" name="ui/lock" label="Bloqueado" />}
+      {isOn && <LineIcon className="tick" name="check" size={18} />}
+      {isLocked && <LineIcon className="lock" name="lock" size={18} />}
     </button>
   );
 }

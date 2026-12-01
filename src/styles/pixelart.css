@@ -1,4 +1,4 @@
-/* Capa de sprites pixel art: efectos breves, nítidos y no interactivos. */
+/* Capa de sprites pixel art y efectos luminosos de combo/flamas. */
 .pixel-fx-layer {
   position: absolute;
   inset: 0;
@@ -30,74 +30,135 @@ html[data-motion=reduced] .pixel-fx-layer { display: none; }
 }
 html[data-motion=reduced] .pixel-companion { display: none; }
 
-/* Combo vivo: el fuego envuelve el badge y las teclas según el calor real del combo. */
-.play-key { position: relative; }
+/* Flamas y energía de teclas: halo luminoso limpio sin oscurecer el botón ni el glifo. */
+.play-key { position: relative; overflow: visible; }
 .play-key-flame {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -56%) scale(calc(.55 + var(--heat, 0) * .55)) scaleX(1.45);
-  transform-origin: center bottom;
-  opacity: calc(var(--heat, 0) * .95);
+  left: -10px;
+  right: -10px;
+  top: -34px;
+  height: 54px;
   pointer-events: none;
   z-index: 1;
+  opacity: calc(.25 + var(--heat, 0) * .75);
+}
+.flame-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .play-key.is-burning::before {
   content: '';
   position: absolute;
-  inset: 5px;
+  inset: 0;
   z-index: 1;
-  border: 3px solid rgba(255, 134, 19, .78);
-  border-radius: 18px;
-  box-shadow: inset 0 0 12px rgba(255, 207, 4, .42), 0 0 13px rgba(238, 4, 3, .34);
-  opacity: var(--heat, 0);
+  border: 2.5px solid rgba(255, 206, 84, .92);
+  border-radius: inherit;
+  background: radial-gradient(90% 60% at 50% 0%, rgba(255, 224, 112, .28), transparent 72%);
+  box-shadow: inset 0 0 16px rgba(255, 207, 64, .34), 0 0 calc(10px + var(--heat, 0) * 18px) rgba(255, 134, 24, .58);
+  opacity: calc(.35 + var(--heat, 0) * .65);
   pointer-events: none;
+  animation: key-pulse 1.1s ease-in-out infinite;
+}
+.play-key.is-blazing::before {
+  border-color: rgba(255, 132, 208, .95);
+  box-shadow: inset 0 0 18px rgba(255, 170, 230, .4), 0 0 26px rgba(255, 92, 168, .68);
 }
 .play-key-glyph { position: relative; z-index: 2; }
 .play-key.is-burning {
-  box-shadow: 0 6px 0 0 var(--_edge), 0 0 calc(8px + var(--heat, 0) * 18px) rgba(255, 111, 0, .38);
-  filter: brightness(calc(1 + var(--heat, 0) * .12)) saturate(calc(1 + var(--heat, 0) * .25));
+  box-shadow: 0 6px 0 0 var(--_edge), 0 0 calc(12px + var(--heat, 0) * 20px) rgba(255, 140, 28, .45);
+  filter: brightness(calc(1 + var(--heat, 0) * .08)) saturate(calc(1 + var(--heat, 0) * .18));
 }
+.play-key.is-burning:active,
+.play-key.is-burning.is-pressed {
+  box-shadow: 0 0 0 0 var(--_edge), 0 0 22px rgba(255, 196, 56, .65);
+}
+@keyframes key-pulse {
+  50% { opacity: 1; }
+}
+
+/* Píldora de combo: clara y brillante en todos los niveles (nunca se oscurece). */
 .combo-pill {
   position: relative;
   isolation: isolate;
-  background: transparent;
-  transition: padding .24s ease;
-}
-.combo-pill::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-  border-radius: inherit;
+  overflow: visible;
   background: var(--dt-chip);
-  opacity: calc(1 - var(--heat, 0) * 3);
+  border: 1.5px solid var(--dt-hair);
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.combo-pill em,
-.combo-pill b {
+.combo-content {
   position: relative;
-  z-index: 2;
-  transform: translateY(2px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
 }
-.combo-pill.is-burning::before { opacity: 0; }
-.combo-pill.is-hot.is-burning { background: transparent; }
+.combo-flame-glyph {
+  align-self: center;
+  flex: none;
+  filter: drop-shadow(0 0 6px rgba(255, 196, 48, .75));
+  animation: glyph-flicker .65s ease-in-out infinite alternate;
+}
+@keyframes glyph-flicker {
+  from { transform: scale(1) rotate(-3deg); }
+  to { transform: scale(1.12) rotate(3deg); }
+}
+.combo-pill.is-hot {
+  background: linear-gradient(135deg, #FF7A18 0%, #FFB703 100%);
+  border-color: rgba(255, 240, 175, .75);
+  box-shadow: 0 4px 16px rgba(255, 138, 24, .34);
+}
+.combo-pill.is-hot em,
+.combo-pill.is-hot b {
+  color: #FFFFFF;
+  text-shadow: 0 1.5px 0 rgba(74, 22, 0, .55);
+}
 .combo-pill.is-burning {
-  padding: 12px 24px 8px;
-  color: #4A1600;
-  text-shadow: 0 1px 0 rgba(255, 244, 180, .55);
+  background: linear-gradient(135deg, #FF512F 0%, #FF8E1C 52%, #FFC837 100%);
+  border-color: rgba(255, 246, 196, .9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .45),
+    0 0 calc(14px + var(--heat, 0) * 18px) rgba(255, 132, 24, .62),
+    0 6px 18px rgba(255, 81, 47, .35);
+}
+.combo-pill.is-blazing {
+  background: linear-gradient(135deg, #FF3E8A 0%, #FF7A18 52%, #FFD43B 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    0 0 26px rgba(255, 92, 168, .66),
+    0 6px 20px rgba(255, 122, 24, .42);
 }
 .combo-fire {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 0;
-  transform: translate(-50%, -54%) scale(calc(.68 + var(--heat, 0) * .32)) scaleX(5.8);
-  transform-origin: center bottom;
-  opacity: calc(var(--heat, 0) * .96);
+  left: -14px;
+  right: -14px;
+  top: -28px;
+  height: 46px;
+  z-index: 1;
   pointer-events: none;
 }
-.combo-pill.is-burning em,
-.combo-pill.is-burning b { color: #4A1600; }
+.combo-meter {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 3px;
+  z-index: 3;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .28);
+  overflow: hidden;
+  pointer-events: none;
+}
+.combo-meter > i {
+  display: block;
+  height: 100%;
+  width: calc(var(--heat, 0) * 100%);
+  border-radius: inherit;
+  background: #FFF9D6;
+  box-shadow: 0 0 6px #FFFFFF;
+  transition: width 80ms linear;
+}
+
 .term--alive .term-line { text-shadow: 0 0 7px rgba(255, 138, 46, .2); }
 .term-body .fx-fire,
 .term-body .fx-word-rainbow,

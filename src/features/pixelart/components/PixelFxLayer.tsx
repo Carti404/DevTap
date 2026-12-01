@@ -60,12 +60,8 @@ export function PixelFxLayer() {
           const point = toLocal(event.origin.x, event.origin.y);
           return spawn(event.critical ? 'critBurst' : 'tapSpark', point.x, point.y);
         }
-        case 'comboUp': {
-          const point = centerOf($('.combo-pill'));
-          return spawn('comboFlame', point.x, point.y - 8);
-        }
         case 'levelUp': {
-          const point = centerOf($('.level-btn'));
+          const point = centerOf($('.topbar-title'));
           return spawn('levelUp', point.x, point.y);
         }
         case 'purchase': {

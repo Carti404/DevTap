@@ -1,19 +1,16 @@
-/* Barra superior (ref. sudoku), botones de icono, píldoras, control segmentado y dock. */
+/* Barra superior, botones de icono Kenney, píldoras y control segmentado. */
 
-/* Iconos sticker compartidos por navegación, pestañas y acciones rápidas. */
+/* Iconos Kenney (blanco sólido con contorno negro nítido). */
+.kenney-icon {
+  flex: none;
+  filter: drop-shadow(0 1.5px 0 rgba(0, 0, 0, .28));
+}
+
 .sticker-icon {
   flex: none;
-  width: 34px;
-  height: 34px;
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  border: var(--dt-outline-w) solid var(--dt-violet-900);
-  border-radius: 50%;
-  background: var(--dt-violet-100);
-  color: var(--dt-violet-900);
-  box-shadow: 0 2px 0 rgba(0,0,0,.22);
 }
-.sticker-icon .line-icon { stroke-width: 2.8; }
 
 .topbar {
   display: grid;
@@ -57,33 +54,26 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border: 2px solid var(--dt-violet-900);
-  border-radius: var(--dt-radius-md);
-  background: var(--dt-violet-100);
-  box-shadow: 0 3px 0 rgba(0,0,0,.18);
-  color: var(--dt-violet-900);
-  transition: transform var(--dt-dur-fast) var(--dt-ease-out);
+  border: 1.5px solid var(--dt-hair);
+  border-radius: 13px;
+  background: var(--dt-surface);
+  box-shadow: var(--dt-soft-shadow);
+  color: var(--dt-ink);
+  transition: transform var(--dt-dur-fast) var(--dt-ease-out), background var(--dt-dur-fast) var(--dt-ease-out);
 }
-.icon-btn:active { transform: scale(.94); }
+.icon-btn:active { transform: scale(.93); }
 .icon-btn img { width: 24px; height: 24px; }
-.icon-btn .line-icon { color: var(--dt-violet-900); stroke-width: 2.6; }
-.icon-btn.tone-dark .line-icon { color: #FFFFFF; }
 .icon-btn.is-round { width: 56px; height: 56px; border-radius: 50%; }
 .icon-btn.is-round img { width: 28px; height: 28px; }
-.icon-btn.tone-soft { background: #FFF4D6; border-color: #F5DFA0; }
-.icon-btn.tone-dark { background: #14171D; border-color: #14171D; }
-.icon-btn.tone-dark img { filter: brightness(0) invert(1); }
+.icon-btn.tone-soft { background: #FFC72C; border-color: #D99B00; box-shadow: 0 4px 0 #C48A00; }
+.icon-btn.tone-dark { background: #2A58A4; border-color: #1C3D75; box-shadow: 0 4px 0 #1C3D75; }
 .icon-badge {
   position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
   border-radius: 999px; background: #14171D; color: #fff; border: 2px solid var(--dt-surface);
   font: 700 11px/16px var(--dt-font-display);
 }
-.level-btn { display: flex; flex-direction: column; gap: 0; line-height: 1; font-family: var(--dt-font-display); }
-.level-btn .lv-kicker { font-size: 8px; font-weight: 600; letter-spacing: .12em; color: var(--dt-ink-soft); }
-.level-btn strong { font-size: 18px; font-weight: 700; }
-[data-theme=dark] .tone-soft { background: #2A2410; border-color: #4A3D12; }
-[data-theme=dark] .icon-btn.tone-dark { background: #F5F8FF; }
-[data-theme=dark] .icon-btn.tone-dark img { filter: none; }
+[data-theme=dark] .icon-btn.tone-soft { background: #D9981E; border-color: #FFC72C; box-shadow: 0 4px 0 #8F5E06; }
+[data-theme=dark] .icon-btn.tone-dark { background: #3D5CCC; border-color: #77B8E6; box-shadow: 0 4px 0 #233784; }
 
 /* Control segmentado en píldora */
 .segmented {
@@ -113,40 +103,8 @@
   font-size: 13px;
 }
 .seg img { width: 22px; height: 22px; opacity: .6; }
-.seg .sticker-icon { width: 23px; height: 23px; border-width: 2px; box-shadow: none; opacity: .72; }
+.seg .sticker-icon { opacity: .78; transition: opacity var(--dt-dur-fast) var(--dt-ease-out); }
 .seg.is-on .sticker-icon { opacity: 1; }
 .seg.is-on { color: var(--dt-primary-text); }
 .seg.is-on img { opacity: 1; }
 .seg-thumb { position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--dt-surface); box-shadow: var(--dt-soft-shadow); }
-
-/* Dock */
-.dock {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  padding: 8px 12px 18px;
-  background: var(--dt-surface);
-  border-top: 1px solid var(--dt-hair);
-  flex: 0 0 auto;
-}
-.dock-item {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  min-height: 54px;
-  padding: 8px 4px 6px;
-  border: 0;
-  border-radius: 16px;
-  background: transparent;
-  color: var(--dt-ink-soft);
-  font: 700 11px/1.2 var(--dt-font-ui);
-}
-.dock-item img { width: 22px; height: 22px; opacity: .5; transition: opacity var(--dt-dur-fast) var(--dt-ease-out); }
-.dock-item .sticker-icon { width: 31px; height: 31px; opacity: .68; transition: opacity var(--dt-dur-fast) var(--dt-ease-out), transform var(--dt-dur-fast) var(--dt-ease-out); }
-.dock-item.is-on .sticker-icon { opacity: 1; transform: translateY(-1px); }
-.dock-item.is-on { color: var(--dt-primary-text); }
-.dock-item.is-on img { opacity: 1; }
-.dock-pill { position: absolute; inset: 0; z-index: -1; border-radius: 16px; background: var(--dt-primary-soft); }
