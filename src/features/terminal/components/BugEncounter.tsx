@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useGameStore } from '../../../store/gameStore';
 import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
-import { BUG_IDLE_ANIMATION } from '../../pixelart/pixelAnimationCatalog';
+import { BUG_IDLE_ANIMATIONS } from '../../pixelart/pixelAnimationCatalog';
+import type { PixelAnimationDefinition } from '../../pixelart/pixelAnimationCatalog';
 import { PixelSprite } from '../../pixelart/components/PixelSprite';
 
-function StaticBug() {
+function StaticBug({ animation }: { animation: PixelAnimationDefinition }) {
   const style = {
-    width: BUG_IDLE_ANIMATION.frameWidth * BUG_IDLE_ANIMATION.scale,
-    height: BUG_IDLE_ANIMATION.frameHeight * BUG_IDLE_ANIMATION.scale,
-    backgroundImage: `url(${BUG_IDLE_ANIMATION.src})`,
-    backgroundSize: `${BUG_IDLE_ANIMATION.frameWidth * BUG_IDLE_ANIMATION.frames * BUG_IDLE_ANIMATION.scale}px ${BUG_IDLE_ANIMATION.frameHeight * BUG_IDLE_ANIMATION.scale}px`,
+    width: animation.frameWidth * animation.scale,
+    height: animation.frameHeight * animation.scale,
+    backgroundImage: `url(${animation.src})`,
+    backgroundSize: `${animation.frameWidth * animation.frames * animation.scale}px ${animation.frameHeight * animation.scale}px`,
   } satisfies CSSProperties;
   return <span className="pixel-sprite" style={style} aria-hidden="true" />;
 }
@@ -39,13 +40,14 @@ export function BugEncounter() {
   }, [bug]);
 
   if (!bug) return null;
+  const animation = BUG_IDLE_ANIMATIONS[bug.variant ?? 'mite'];
   const ratio = Math.max(0, bug.hp / bug.maxHp);
   const seconds = Math.max(0, Math.ceil((bug.expiresAt - now) / 1000));
 
   return (
     <div className={`bug-encounter${hit ? ' is-hit' : ''}`} role="status" aria-label={`Bug activo, ${bug.hp} de ${bug.maxHp} de vida`}>
       <div className="bug-sprite-wrap">
-        {reduce ? <StaticBug /> : <PixelSprite animation={BUG_IDLE_ANIMATION} />}
+        {reduce ? <StaticBug animation={animation} /> : <PixelSprite animation={animation} />}
       </div>
       <div className="bug-panel">
         <div className="bug-meta">

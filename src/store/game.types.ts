@@ -2,11 +2,13 @@ import type Decimal from 'decimal.js';
 import type { KeycapId } from '../core/catalog/keycaps.catalog';
 import type { NodeId, NodeStatus } from '../core/catalog/network.catalog';
 import type { UpgradeId } from '../core/catalog/upgrades.catalog';
+import type { BugVariant } from '../core/bugs/bugs';
 
 export interface BugEncounter {
   hp: number;
   maxHp: number;
   expiresAt: number;
+  variant?: BugVariant;
 }
 
 export interface PlayerStats {
