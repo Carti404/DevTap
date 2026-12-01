@@ -1,8 +1,8 @@
 import { expect, test, type ConsoleMessage } from '@playwright/test';
 
-/** Captura cada pantalla en ambos temas y falla si hay errores de consola. */
+/** Captura cada pantalla en ambos temas y valida flujos clave sin errores de consola. */
 const OUT = process.env.SHOTS_DIR ?? 'test-results/shots';
-const ROUTES = ['login', 'registro', 'recuperar', 'restablecer', 'ajustes', 'home', 'red', 'mejoras', 'tienda', 'personalizar', 'logros', 'modal'] as const;
+const ROUTES = ['login', 'registro', 'recuperar', 'restablecer', 'ajustes', 'home', 'red', 'mejoras', 'tienda', 'personalizar', 'logros', 'acerca', 'modal'] as const;
 const THEMES = ['dark', 'light'] as const;
 
 for (const theme of THEMES) {
@@ -18,7 +18,7 @@ for (const theme of THEMES) {
           localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' }));
         }, theme);
         await page.goto(`/?demo#/${route}`);
-        await page.waitForTimeout(1400);
+        await page.waitForTimeout(1200);
         await page.screenshot({ path: `${OUT}/${route}-${theme}.png` });
         expect(errors).toEqual([]);
       });
@@ -26,7 +26,45 @@ for (const theme of THEMES) {
   });
 }
 
-test('tap suma monedas y combo', async ({ page }) => {
+test('interfaz limpia: sin bottom bar, sin badge Live, con menú lateral y toast superior', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
+  await page.goto('/#/home');
+
+  await expect(page.locator('nav.dock')).toHaveCount(0);
+  await expect(page.locator('.term .live')).toHaveCount(0);
+  await expect(page.locator('svg.kenney-icon').first()).toBeVisible();
+
+  await page.getByRole('button', { name: 'Menú' }).click();
+  const menu = page.locator('#game-menu');
+  await expect(menu).toBeVisible();
+  for (const label of ['Inicio', 'Red', 'Mejoras', 'Tienda', 'Acerca de', 'Cerrar sesión']) {
+    await expect(menu.getByRole('button', { name: label })).toBeVisible();
+  }
+  await page.waitForTimeout(360);
+  await page.screenshot({ path: `${OUT}/menu-open-dark.png` });
+
+  await menu.getByRole('button', { name: 'Acerca de' }).click();
+  await expect(page.getByRole('heading', { name: 'Acerca de' })).toBeVisible();
+  await page.getByRole('button', { name: 'Volver' }).click();
+
+  await page.getByRole('button', { name: 'Boost' }).click();
+  await page.getByRole('button', { name: 'Boost' }).click();
+  const toast = page.locator('[role="status"]').last();
+  await expect(toast).toBeVisible();
+  await page.waitForTimeout(450);
+  const box = await toast.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.y).toBeGreaterThanOrEqual(8);
+  expect(box!.y).toBeLessThan(100);
+  await page.screenshot({ path: `${OUT}/toast-top-dark.png` });
+
+  while ((await page.getByRole('button', { name: 'Cerrar notificación' }).count()) > 0) {
+    await page.getByRole('button', { name: 'Cerrar notificación' }).last().click();
+  }
+  await expect(page.locator('[role="status"]')).toHaveCount(0);
+});
+
+test('tap suma monedas, enciende combo y flamas limpias sin oscurecer', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
   await page.goto('/#/home');
   const coins = page.getByTestId('coins');
@@ -42,8 +80,9 @@ test('tap suma monedas y combo', async ({ page }) => {
   await expect(page.locator('.term--alive')).toBeVisible();
   await expect(page.locator('.fx-fire').first()).toBeVisible();
   await expect(page.locator('.fx-word-rainbow').first()).toBeVisible();
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: `${OUT}/combo-burning-dark.png` });
 });
-
 
 test('home muestra el bug activo y las teclas reducen su vida', async ({ page }) => {
   await page.goto('/?demo#/home');

@@ -6,7 +6,7 @@ import { FxCanvas } from '../features/fx/components/FxCanvas';
 import { Toast } from '../features/fx/components/Toast';
 import { useGameFx } from '../features/fx/hooks/useGameFx';
 import { TopBar } from '../features/hud/components/TopBar';
-import { Dock } from '../features/navigation/components/Dock';
+import { GameMenu } from '../features/navigation/components/GameMenu';
 import { useHashRoute } from '../features/navigation/hooks/useHashRoute';
 import { useApplySettings } from '../features/settings/hooks/useApplySettings';
 import { SettingsScreen } from '../features/settings/components/SettingsScreen';
@@ -27,7 +27,7 @@ const FULL_SCREENS = {
   ajustes: SettingsScreen,
 } as const;
 
-/** Composition root: elige entre pantalla oscura completa, modal o juego (barra + vista + dock). */
+/** Composition root: elige entre pantalla oscura completa, modal o juego (barra + vista + menú). */
 export default function App() {
   useBootRoute();
   useHashRoute();
@@ -37,7 +37,6 @@ export default function App() {
   useGameFx();
   const screen = useUiStore((s) => s.screen);
   const modal = useUiStore((s) => s.modal);
-  const overlay = useUiStore((s) => s.overlay);
   const bugActive = useGameStore((s) => Boolean(s.bug));
   const FullScreen = screen ? FULL_SCREENS[screen] : null;
 
@@ -52,7 +51,7 @@ export default function App() {
             <main className="shell">
               <ScreenOutlet />
             </main>
-            {overlay !== 'logros' && <Dock />}
+            <GameMenu />
             {modal && <PackModal />}
           </>
         )}

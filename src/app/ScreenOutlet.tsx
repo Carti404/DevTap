@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { enterStagger } from '../components/motion/motion';
+import { AboutScreen } from '../features/about/components/AboutScreen';
 import { AchievementsScreen } from '../features/achievements/components/AchievementsScreen';
 import { CustomizeScreen } from '../features/customize/components/CustomizeScreen';
 import { HomeScreen } from '../features/home/components/HomeScreen';
@@ -15,6 +16,7 @@ const SCREENS = {
   tienda: ShopScreen,
   personalizar: CustomizeScreen,
   logros: AchievementsScreen,
+  acerca: AboutScreen,
 } as const;
 
 /** Vista activa del juego con entrada escalonada (GSAP) al cambiar. */

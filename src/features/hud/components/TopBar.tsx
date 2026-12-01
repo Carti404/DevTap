@@ -1,10 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { LineIcon } from '../../../components/ui/LineIcon';
 import { GameIcon } from '../../../components/ui/GameIcon';
 import { IconButton } from '../../../components/ui/IconButton';
-import { pop } from '../../../components/motion/motion';
+import { LineIcon } from '../../../components/ui/LineIcon';
 import { formatBits, formatDecimal } from '../../../core/shared/format';
-import { gameSelectors, useGameStore } from '../../../store/gameStore';
+import { useGameStore } from '../../../store/gameStore';
 import { useUiStore, type OverlayId, type TabId } from '../../../store/uiStore';
 
 const TITLES: Record<TabId | OverlayId, string> = {
@@ -14,41 +12,36 @@ const TITLES: Record<TabId | OverlayId, string> = {
   tienda: 'Tienda',
   personalizar: 'Personalizar',
   logros: 'Logros',
+  acerca: 'Acerca de',
 };
 
 /**
- * Barra superior limpia (referencia sudoku): botón izquierdo (nivel o volver), título centrado
- * con píldora de monedas/BTC y engranaje a la derecha.
+ * Barra superior limpia: botón izquierdo (menú de navegación o volver), título centrado
+ * con píldora de monedas/BTC y engranaje de ajustes a la derecha.
  */
 export function TopBar() {
-  const level = useGameStore((s) => gameSelectors.career(s).level);
-  const title = useGameStore((s) => gameSelectors.career(s).title);
   const coins = useGameStore((s) => formatDecimal(s.coins, 0));
   const btc = useGameStore((s) => formatBits(s.btc));
   const tab = useUiStore((s) => s.tab);
   const overlay = useUiStore((s) => s.overlay);
-  const { openOverlay, closeOverlay, openScreen } = useUiStore.getState();
-  const levelRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    pop(levelRef.current, 1.25);
-  }, [level]);
+  const menuOpen = useUiStore((s) => s.menuOpen);
+  const { toggleMenu, closeOverlay, openScreen } = useUiStore.getState();
 
   return (
     <header className="topbar">
       {overlay ? (
         <IconButton label="Volver" onClick={closeOverlay}>
-          <LineIcon name="back" />
+          <LineIcon name="back" size={22} />
         </IconButton>
       ) : (
         <IconButton
-          ref={levelRef}
-          label={`Nivel ${level}: ${title}. Personalizar`}
-          className="level-btn"
-          onClick={() => openOverlay('personalizar')}
+          label="Menú"
+          className="menu-btn"
+          aria-expanded={menuOpen}
+          aria-controls="game-menu"
+          onClick={toggleMenu}
         >
-          <span className="lv-kicker">NIV.</span>
-          <strong>{level}</strong>
+          <LineIcon name="menu" size={22} />
         </IconButton>
       )}
       <div className="topbar-center">
@@ -65,7 +58,7 @@ export function TopBar() {
         </div>
       </div>
       <IconButton label="Ajustes" onClick={() => openScreen('ajustes')}>
-        <LineIcon name="gear" />
+        <LineIcon name="gear" size={22} />
       </IconButton>
     </header>
   );
