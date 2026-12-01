@@ -1,4 +1,5 @@
 import { GameIcon } from '../../../components/ui/GameIcon';
+import { StickerIcon } from '../../../components/ui/StickerIcon';
 import { ProgressBar } from '../../../components/ui/ProgressBar';
 import { ACHIEVEMENTS, ACHIEVEMENTS_TOTAL } from '../../../core/catalog/achievements.catalog';
 import { useAchievementProgress } from '../hooks/useAchievementProgress';
@@ -12,7 +13,7 @@ export function AchievementsScreen() {
     <section className="panel-stage" aria-label="Logros">
       <div className="stat-row is-center">
         <span className="pill-stat" data-in>
-          <GameIcon name="ui/trophy" />
+          <StickerIcon name="trophy" size={18} />
           {`Desbloqueados ${done} / ${ACHIEVEMENTS_TOTAL}`}
         </span>
       </div>
