@@ -1,5 +1,7 @@
+import { ForgotPasswordScreen } from '../features/auth/components/ForgotPasswordScreen';
 import { LoginScreen } from '../features/auth/components/LoginScreen';
 import { RegisterScreen } from '../features/auth/components/RegisterScreen';
+import { ResetPasswordScreen } from '../features/auth/components/ResetPasswordScreen';
 import { FxCanvas } from '../features/fx/components/FxCanvas';
 import { Toast } from '../features/fx/components/Toast';
 import { useGameFx } from '../features/fx/hooks/useGameFx';
@@ -14,9 +16,16 @@ import { useGameStore } from '../store/gameStore';
 import { useUiStore } from '../store/uiStore';
 import { useBootRoute } from './hooks/useBootRoute';
 import { useGameLoop } from './hooks/useGameLoop';
+import { useProgressPersistence } from './hooks/useProgressPersistence';
 import { ScreenOutlet } from './ScreenOutlet';
 
-const FULL_SCREENS = { login: LoginScreen, registro: RegisterScreen, ajustes: SettingsScreen } as const;
+const FULL_SCREENS = {
+  login: LoginScreen,
+  registro: RegisterScreen,
+  recuperar: ForgotPasswordScreen,
+  restablecer: ResetPasswordScreen,
+  ajustes: SettingsScreen,
+} as const;
 
 /** Composition root: elige entre pantalla oscura completa, modal o juego (barra + vista + menú). */
 export default function App() {
@@ -24,6 +33,7 @@ export default function App() {
   useHashRoute();
   useApplySettings();
   useGameLoop();
+  useProgressPersistence();
   useGameFx();
   const screen = useUiStore((s) => s.screen);
   const modal = useUiStore((s) => s.modal);

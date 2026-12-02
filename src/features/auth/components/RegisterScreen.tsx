@@ -9,11 +9,11 @@ import { DarkScreen } from './DarkScreen';
 
 type Field = 'username' | 'email' | 'password' | 'confirm';
 
-/** Registro (UI + stub). No guarda la contraseña en ningún lado. */
+/** Registro. No guarda la contraseña en ningún lado. */
 export function RegisterScreen() {
   const [form, setForm] = useState<Record<Field, string>>({ username: '', email: '', password: '', confirm: '' });
   const [errors, setErrors] = useState<FieldErrors<Field>>({});
-  const { signUp, busy } = useAuthStore();
+  const { signUp, busy, error } = useAuthStore();
   const { openScreen, goTab } = useUiStore.getState();
   const bind = (field: Field) => ({ value: form[field], onChange: (e: { target: { value: string } }) => setForm({ ...form, [field]: e.target.value }), error: errors[field] });
 
@@ -33,6 +33,8 @@ export function RegisterScreen() {
         <DarkField label="Correo" type="email" autoComplete="email" inputMode="email" maxLength={254} {...bind('email')} />
         <DarkField label="Contraseña" type="password" autoComplete="new-password" maxLength={128} {...bind('password')} />
         <DarkField label="Confirmar" type="password" autoComplete="new-password" maxLength={128} {...bind('confirm')} />
+        {error === 'email-taken' && <p className="dark-form-error" data-in>Ese correo o usuario ya está registrado.</p>}
+        {error && error !== 'email-taken' && <p className="dark-form-error" data-in>No pudimos crear la cuenta. Intenta de nuevo.</p>}
         <div className="angled-stack">
           <AngledButton variant="primary" type="submit" disabled={busy} data-in>
             {busy ? 'Creando…' : 'Crear cuenta'}

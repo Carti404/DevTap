@@ -54,7 +54,7 @@ export function SettingsScreen() {
       <SettingRow key="l" icon="trophy" onClick={() => openOverlay('logros')}>Logros</SettingRow>,
       <SettingRow key="r" icon="bag" onClick={() => void restorePurchases()}>Restaurar compras</SettingRow>,
       session ? (
-        <SettingRow key="o" icon="logout" value={session.displayName} onClick={() => void signOut().then(() => openScreen('login'))}>Cerrar sesión</SettingRow>
+        <SettingRow key="o" icon="logout" value={session.displayName} onClick={() => void signOut().then((signedOut) => signedOut ? openScreen('login') : showToast('No se pudo cerrar sesión; revisa tu conexión', 'error'))}>Cerrar sesión</SettingRow>
       ) : (
         <SettingRow key="o" icon="user" onClick={() => openScreen('login')}>Iniciar sesión</SettingRow>
       ),

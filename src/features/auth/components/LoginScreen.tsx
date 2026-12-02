@@ -7,12 +7,12 @@ import { validateLogin, type FieldErrors } from '../lib/validation';
 import { DarkField } from './DarkField';
 import { DarkScreen } from './DarkScreen';
 
-/** Inicio de sesión (UI + stub). Al entrar va al juego. */
+/** Inicio de sesión. Al entrar va al juego. */
 export function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<FieldErrors<'email' | 'password'>>({});
-  const { signIn, guest, busy } = useAuthStore();
+  const { signIn, guest, busy, error } = useAuthStore();
   const { openScreen, goTab } = useUiStore.getState();
 
   const submit = async (e: FormEvent) => {
@@ -31,9 +31,14 @@ export function LoginScreen() {
           onChange={(e) => setEmail(e.target.value)} error={errors.email} />
         <DarkField label="Contraseña" type="password" autoComplete="current-password" value={password} maxLength={128}
           onChange={(e) => setPassword(e.target.value)} error={errors.password} />
+        {error === 'invalid-credentials' && <p className="dark-form-error" data-in>Correo o contraseña incorrectos.</p>}
+        {error && error !== 'invalid-credentials' && <p className="dark-form-error" data-in>No pudimos iniciar sesión. Intenta de nuevo.</p>}
         <div className="angled-stack">
           <AngledButton variant="primary" type="submit" disabled={busy} data-in>
             {busy ? 'Entrando…' : 'Entrar'}
+          </AngledButton>
+          <AngledButton icon="lock" onClick={() => openScreen('recuperar')} data-in>
+            Recuperar contraseña
           </AngledButton>
           <AngledButton icon="user" onClick={() => openScreen('registro')} data-in>
             Crear cuenta

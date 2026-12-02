@@ -11,7 +11,6 @@ if (!appEnvironments.includes(rawAppEnv as AppEnvironment)) {
 }
 
 const appEnv = rawAppEnv as AppEnvironment;
-
 export const env = Object.freeze({
   appEnv,
   apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? '',

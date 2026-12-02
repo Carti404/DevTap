@@ -1,0 +1,66 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: devtap-frontend-dev
+    restart: unless-stopped
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - dev_network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  backend:
+    image: node:22-bookworm-slim
+    container_name: devtap-backend-dev
+    restart: unless-stopped
+    user: "1000:1000"
+    env_file:
+      - ./backend.env
+    volumes:
+      - ./:/workspace
+    networks:
+      - dev_network
+    command: ["bash", "/workspace/repo/scripts/run-backend.sh"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  deployer:
+    image: node:22-bookworm
+    container_name: devtap-deployer
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      npm_config_cache: /workspace/.npm-cache
+    volumes:
+      - ./:/workspace
+    command:
+      - bash
+      - -lc
+      - |
+        set -u
+        REPO_DIR="$${DEVTAP_REPO_DIR:-/workspace/repo}"
+        BRANCH="$${DEVTAP_BRANCH:-develop}"
+        REPO_URL="$${DEVTAP_REPO_URL:-https://github.com/Carti404/DevTap.git}"
+        INTERVAL="$${DEVTAP_POLL_INTERVAL:-30}"
+        if [ ! -d "$${REPO_DIR}/.git" ]; then
+          rm -rf "$${REPO_DIR}"
+          git clone --branch "$${BRANCH}" --depth 1 "$${REPO_URL}" "$${REPO_DIR}"
+        fi
+        while true; do
+          cp "$${REPO_DIR}/scripts/deploy-develop.sh" /tmp/devtap-deploy-develop.sh
+          bash /tmp/devtap-deploy-develop.sh || printf '%s\n' '[devtap-deployer] despliegue fallido; se reintenta'
+          sleep "$${INTERVAL}"
+        done
+
+networks:
+  dev_network:
+    external: true

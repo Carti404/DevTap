@@ -18,6 +18,11 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'server/**/*.test.ts'],
+  },
+  server: {
+    proxy: {
+      '/api': 'http://localhost:3001',
+    },
   },
 });

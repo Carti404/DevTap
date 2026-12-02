@@ -22,7 +22,7 @@ const actor = () => (document.activeElement instanceof HTMLElement ? document.ac
 export function PixelFxLayer() {
   const host = useRef<HTMLDivElement>(null);
   const nextId = useRef(0);
-  const lastTapFxAt = useRef(0);
+  const lastTapFxAt = useRef(-Infinity);
   const timers = useRef<number[]>([]);
   const [active, setActive] = useState<ActivePixelFx[]>([]);
 

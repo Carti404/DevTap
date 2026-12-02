@@ -10,3 +10,5 @@ dist-ssr/
 Thumbs.db
 test-results/
 playwright-report/
+
+server/data/

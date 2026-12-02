@@ -12,7 +12,9 @@ export function useHashRoute(): void {
     window.addEventListener('hashchange', fromHash);
     const unsubscribe = useUiStore.subscribe((state) => {
       const next = `#/${state.route()}`;
-      if (window.location.hash !== next) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${next}`);
+      const currentPath = window.location.hash.split('?')[0];
+      if (currentPath === next) return;
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${next}`);
     });
     return () => {
       window.removeEventListener('hashchange', fromHash);

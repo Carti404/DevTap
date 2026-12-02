@@ -6,14 +6,22 @@ import { createDemoSnapshot } from '../../store/initialState';
 import { useUiStore } from '../../store/uiStore';
 
 /**
- * Arranque: `?demo` carga el estado de las capturas (fuera de producción) y sin sesión
- * se muestra Login, salvo que el hash pida otra pantalla.
+ * Arranque: restaura la cookie real antes de decidir si Login es necesario.
+ * `?demo` carga el estado de capturas fuera de producción.
  */
 export function useBootRoute(): void {
   useEffect(() => {
+    let cancelled = false;
     const params = new URLSearchParams(window.location.search);
     if (params.has('demo') && !env.isProduction) useGameStore.getState().loadSnapshot(createDemoSnapshot(Date.now()));
-    const hasHash = window.location.hash.length > 2;
-    if (!useAuthStore.getState().session && !hasHash) useUiStore.getState().openScreen('login');
+
+    void useAuthStore.getState().restore().then(() => {
+      if (cancelled) return;
+      const hasHash = window.location.hash.length > 2;
+      if (!useAuthStore.getState().session && !hasHash) useUiStore.getState().openScreen('login');
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 }
