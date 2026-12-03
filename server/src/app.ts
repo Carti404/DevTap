@@ -51,14 +51,6 @@ export async function buildApp({ env, db, mailer }: AppDependencies): Promise<Fa
   const authController = new AuthController(authService, env.cookieSecure);
   const saveController = new SaveController(new SaveService(new SaveRepository(db)));
 
-  app.get('/api/health', async () => ({ ok: true, data: { status: 'up' } }));
-  registerAuthRoutes(app, authController);
-  registerSaveRoutes(app, saveController, requireSession(authService, env.cookieSecure));
-
-  if (fs.existsSync(path.join(env.webDistDir, 'index.html'))) {
-    await app.register(fastifyStatic, { root: path.resolve(env.webDistDir), prefix: '/', wildcard: false });
-  }
-
   app.setErrorHandler((error, request, reply) => {
     const requestId = request.id;
     if (error instanceof HttpError) {
@@ -73,6 +65,14 @@ export async function buildApp({ env, db, mailer }: AppDependencies): Promise<Fa
     app.log.error({ err: error, requestId }, 'Error interno');
     return reply.code(500).send({ ok: false, error: { code: 'internal_error', message: 'Error interno', requestId } });
   });
+
+  app.get('/api/health', async () => ({ ok: true, data: { status: 'up' } }));
+  registerAuthRoutes(app, authController);
+  registerSaveRoutes(app, saveController, requireSession(authService, env.cookieSecure));
+
+  if (fs.existsSync(path.join(env.webDistDir, 'index.html'))) {
+    await app.register(fastifyStatic, { root: path.resolve(env.webDistDir), prefix: '/', wildcard: false });
+  }
 
   return app;
 }

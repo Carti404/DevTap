@@ -19,6 +19,7 @@ function testEnv() {
     DATABASE_PATH: ':memory:',
     COOKIE_SECURE: 'false',
     APP_BASE_URL: 'http://localhost:5173',
+    WEB_DIST_DIR: 'server/test/fixtures/public',
   } as NodeJS.ProcessEnv);
 }
 
@@ -54,6 +55,16 @@ describe('backend auth y guardado', () => {
     expect(saved.statusCode).toBe(200);
     const loaded = await app.inject({ method: 'GET', url: '/api/save', cookies: { devtap_session: cookie!.value } });
     expect(loaded.json().data.save.data.coins).toBe('120');
+    await app.close();
+  });
+
+  it('devuelve 400 genérico cuando el registro tiene datos inválidos', async () => {
+    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
+    const app = await makeApp(mailer);
+    const result = await app.inject({ method: 'POST', url: '/api/auth/register', payload: {} });
+    expect(result.statusCode).toBe(400);
+    expect(result.json().error.code).toBe('validation_failed');
+    expect(result.body).not.toContain('username');
     await app.close();
   });
 
