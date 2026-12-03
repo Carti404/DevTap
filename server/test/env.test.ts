@@ -12,8 +12,8 @@ function smtpEnv(extra: Record<string, string> = {}) {
 }
 
 describe('configuración SMTP', () => {
-  it('usa el host como servername TLS por defecto', () => {
-    expect(smtpEnv().smtp?.tlsServername).toBe('stalwart-mail');
+  it('conserva el servername TLS automático de nodemailer por defecto', () => {
+    expect(smtpEnv().smtp?.tlsServername).toBeUndefined();
   });
 
   it('permite separar host interno y servername TLS público', () => {
