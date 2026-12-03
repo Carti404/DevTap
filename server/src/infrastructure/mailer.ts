@@ -14,6 +14,7 @@ export class SmtpPasswordResetMailer implements PasswordResetMailer {
       port: env.port,
       secure: env.secure,
       auth: { user: env.user, pass: env.pass },
+      tls: { servername: env.tlsServername },
     });
   }
 

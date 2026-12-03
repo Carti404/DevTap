@@ -13,6 +13,7 @@ export interface ServerEnv {
     host: string;
     port: number;
     secure: boolean;
+    tlsServername: string;
     user: string;
     pass: string;
     fromName: string;
@@ -53,6 +54,7 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): ServerEnv {
           host: smtpHost,
           port: int(source.SMTP_PORT, 465),
           secure: bool(source.SMTP_SECURE, true),
+          tlsServername: source.SMTP_TLS_SERVERNAME ?? smtpHost,
           user: smtpUser,
           pass: smtpPass,
           fromName: source.SMTP_FROM_NAME ?? 'DevTap',
