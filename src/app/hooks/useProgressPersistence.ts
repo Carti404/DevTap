@@ -86,6 +86,11 @@ export function useProgressPersistence(): void {
         if (!hydrated || hiddenAt.current === null || !current) return;
         const elapsedSeconds = Math.max(0, (Date.now() - hiddenAt.current) / 1000);
         hiddenAt.current = null;
+        if (current.kind === 'guest') {
+          dirty.current = false;
+          void hydrateProgress(current);
+          return;
+        }
         useGameStore.getState().applyOfflineProgress(elapsedSeconds);
         dirty.current = false;
         persistCurrent(dirty);
