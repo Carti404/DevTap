@@ -2,6 +2,8 @@ export interface AuthUserDto {
   id: string;
   username: string;
   email: string;
+  /** Ausente en respuestas de backends antiguos: se trata como no verificado. */
+  emailVerified?: boolean;
 }
 
 export interface AuthUserResponseDto {
@@ -26,4 +28,15 @@ export interface ForgotPasswordRequestDto {
 export interface ResetPasswordRequestDto {
   token: string;
   password: string;
+}
+
+export interface ResetPasswordWithCodeRequestDto {
+  email: string;
+  code: string;
+  password: string;
+}
+
+export interface VerifyEmailRequestDto {
+  email: string;
+  code: string;
 }

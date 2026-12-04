@@ -1,10 +1,10 @@
 import type { AuthUserDto } from '../../contracts/dtos/auth/auth-user.dto';
 import { ApiRequestError } from '../api/client';
 import * as endpoints from '../api/endpoints/auth.endpoints';
-import type { AuthPort, AuthResult, AuthSession, AuthSimpleResult, SignUpInput } from './auth.types';
+import type { AuthErrorCode, AuthPort, AuthResult, AuthSession, AuthSimpleResult, SignUpInput } from './auth.types';
 
 function toSession(user: AuthUserDto): AuthSession {
-  return { kind: 'account', displayName: user.username, userId: user.id, email: user.email };
+  return { kind: 'account', displayName: user.username, userId: user.id, email: user.email, emailVerified: user.emailVerified ?? false };
 }
 
 function authFailure(error: unknown, fallback: AuthResult): AuthResult {
@@ -15,10 +15,11 @@ function authFailure(error: unknown, fallback: AuthResult): AuthResult {
   return { ok: false, error: 'unavailable' };
 }
 
-function simpleFailure(error: unknown): AuthSimpleResult {
+function simpleFailure(error: unknown, invalid: AuthErrorCode = 'invalid-reset-token'): AuthSimpleResult {
   if (error instanceof ApiRequestError) {
     if (error.code === 'network') return { ok: false, error: 'network' };
-    if (error.status === 400 || error.status === 401) return { ok: false, error: 'invalid-reset-token' };
+    if (error.status === 429) return { ok: false, error: 'rate-limited' };
+    if (error.status === 400 || error.status === 401) return { ok: false, error: invalid };
   }
   return { ok: false, error: 'unavailable' };
 }
@@ -80,6 +81,34 @@ export class HttpAuth implements AuthPort {
       return { ok: true };
     } catch (error) {
       return simpleFailure(error);
+    }
+  }
+
+  async resetPasswordWithCode(email: string, code: string, password: string): Promise<AuthSimpleResult> {
+    try {
+      await endpoints.resetPassword({ email, code, password });
+      return { ok: true };
+    } catch (error) {
+      return simpleFailure(error, 'invalid-code');
+    }
+  }
+
+  async verifyEmail(email: string, code: string): Promise<AuthResult> {
+    try {
+      const response = await endpoints.verifyEmail({ email, code });
+      return { ok: true, session: toSession(response.user) };
+    } catch (error) {
+      const failure = simpleFailure(error, 'invalid-code');
+      return failure.ok ? { ok: false, error: 'unavailable' } : failure;
+    }
+  }
+
+  async resendVerification(): Promise<AuthSimpleResult> {
+    try {
+      await endpoints.resendVerification();
+      return { ok: true };
+    } catch (error) {
+      return simpleFailure(error, 'unavailable');
     }
   }
 }

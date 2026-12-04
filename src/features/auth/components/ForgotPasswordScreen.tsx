@@ -1,44 +1,54 @@
 import { useState, type FormEvent } from 'react';
-import { AngledButton } from '../../../components/ui/AngledButton';
-import { SpacedWordmark } from '../../../components/ui/SpacedWordmark';
+import { Button } from '../../../components/ui/Button';
+import { TextField } from '../../../components/ui/TextField';
 import { useAuthStore } from '../../../store/authStore';
 import { useUiStore } from '../../../store/uiStore';
+import { authErrorText } from '../lib/authMessages';
 import { validateEmail } from '../lib/validation';
-import { DarkField } from './DarkField';
-import { DarkScreen } from './DarkScreen';
+import { AuthLayout } from './AuthLayout';
+import { FormAlert } from './FormAlert';
+import { ResetCodeForm } from './ResetCodeForm';
 
-/** Solicitud de recuperación: la respuesta es genérica para no filtrar si el correo existe. */
+/** Recuperación en dos pasos: correo → código OTP + contraseña nueva. Respuesta genérica (no filtra cuentas). */
 export function ForgotPasswordScreen() {
   const [email, setEmail] = useState('');
-  const [error, setError] = useState<string>();
-  const [sent, setSent] = useState(false);
-  const { requestPasswordReset, busy } = useAuthStore();
+  const [fieldError, setFieldError] = useState<string>();
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const { requestPasswordReset, busy, error } = useAuthStore();
   const { openScreen } = useUiStore.getState();
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     const found = validateEmail(email);
-    setError(found);
+    setFieldError(found);
     if (found) return;
-    if (await requestPasswordReset(email.trim())) setSent(true);
+    if (await requestPasswordReset(email.trim())) setSentTo(email.trim());
   };
 
+  const message = authErrorText(error);
+
   return (
-    <DarkScreen label="Recuperar contraseña">
-      <SpacedWordmark text="RECUPERAR" size="md" />
-      <form className="dark-form" onSubmit={submit} noValidate>
-        <DarkField label="Correo" type="email" autoComplete="email" inputMode="email" value={email} maxLength={254}
-          onChange={(event) => setEmail(event.target.value)} error={error} />
-        {sent && <p className="dark-notice" data-in>Si el correo existe, enviamos un enlace para restablecer la contraseña.</p>}
-        <div className="angled-stack">
-          <AngledButton variant="primary" type="submit" disabled={busy} data-in>
-            {busy ? 'Enviando…' : 'Enviar enlace'}
-          </AngledButton>
-          <AngledButton icon="back" onClick={() => openScreen('login')} data-in>
+    <AuthLayout
+      label="Recuperar contraseña"
+      title={sentTo ? 'Revisa tu correo' : 'Recupera tu acceso'}
+      subtitle={sentTo ? 'Escribe el código y elige tu nueva contraseña.' : 'Te enviaremos un código de 6 dígitos y un enlace.'}
+      hero={['¿Se te olvidó?', 'Nos pasa a todos.']}
+    >
+      {sentTo ? (
+        <ResetCodeForm key={sentTo} email={sentTo} onChangeEmail={() => setSentTo(null)} />
+      ) : (
+        <form className="auth-form" onSubmit={submit} noValidate>
+          <TextField label="Correo" icon="mail" type="email" autoComplete="email" inputMode="email" value={email} maxLength={254}
+            placeholder="tu@correo.com" onChange={(event) => setEmail(event.target.value)} error={fieldError} />
+          {message && <FormAlert>{message}</FormAlert>}
+          <Button type="submit" block loading={busy} data-in>
+            Enviar código
+          </Button>
+          <Button variant="ghost" icon="back" block onClick={() => openScreen('login')} data-in>
             Volver al login
-          </AngledButton>
-        </div>
-      </form>
-    </DarkScreen>
+          </Button>
+        </form>
+      )}
+    </AuthLayout>
   );
 }

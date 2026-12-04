@@ -4,9 +4,10 @@ export interface AuthSession {
   displayName: string;
   userId?: string;
   email?: string;
+  emailVerified?: boolean;
 }
 
-export type AuthErrorCode = 'invalid-credentials' | 'email-taken' | 'network' | 'unavailable' | 'invalid-reset-token';
+export type AuthErrorCode = 'invalid-credentials' | 'email-taken' | 'network' | 'unavailable' | 'invalid-reset-token' | 'invalid-code' | 'rate-limited';
 
 export type AuthResult = { ok: true; session: AuthSession } | { ok: false; error: AuthErrorCode };
 export type AuthSimpleResult = { ok: true } | { ok: false; error: AuthErrorCode };
@@ -25,4 +26,7 @@ export interface AuthPort {
   me(): Promise<AuthSession | null>;
   requestPasswordReset(email: string): Promise<AuthSimpleResult>;
   resetPassword(token: string, password: string): Promise<AuthSimpleResult>;
+  resetPasswordWithCode(email: string, code: string, password: string): Promise<AuthSimpleResult>;
+  verifyEmail(email: string, code: string): Promise<AuthResult>;
+  resendVerification(): Promise<AuthSimpleResult>;
 }

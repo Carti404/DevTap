@@ -1,20 +1,16 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { AngledButton } from '../../../components/ui/AngledButton';
-import { SpacedWordmark } from '../../../components/ui/SpacedWordmark';
+import { Button } from '../../../components/ui/Button';
+import { TextField } from '../../../components/ui/TextField';
 import { useAuthStore } from '../../../store/authStore';
 import { useUiStore } from '../../../store/uiStore';
+import { hashParam } from '../lib/authMessages';
 import { validatePasswordReset, type FieldErrors } from '../lib/validation';
-import { DarkField } from './DarkField';
-import { DarkScreen } from './DarkScreen';
+import { AuthLayout } from './AuthLayout';
+import { FormAlert } from './FormAlert';
 
-function tokenFromHash(): string {
-  const query = window.location.hash.split('?')[1] ?? '';
-  return new URLSearchParams(query).get('token') ?? '';
-}
-
-/** Restablecimiento con token de un solo uso enviado por correo. */
+/** Restablecimiento con el enlace de un solo uso del correo (`#/restablecer?token=…`). */
 export function ResetPasswordScreen() {
-  const token = useMemo(tokenFromHash, []);
+  const token = useMemo(() => hashParam('token'), []);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [errors, setErrors] = useState<FieldErrors<'password' | 'confirm'>>({});
@@ -28,7 +24,7 @@ export function ResetPasswordScreen() {
     setErrors(found);
     if (Object.keys(found).length) return;
     if (await resetPassword(token, password)) {
-      showToast('Contraseña actualizada');
+      showToast({ text: 'Contraseña actualizada', type: 'success' });
       openScreen('login');
     } else {
       setFailed(true);
@@ -36,24 +32,21 @@ export function ResetPasswordScreen() {
   };
 
   return (
-    <DarkScreen label="Restablecer contraseña">
-      <SpacedWordmark text="NUEVA CLAVE" size="md" />
-      <form className="dark-form" onSubmit={submit} noValidate>
-        {!token && <p className="dark-form-error" data-in>El enlace no contiene un token válido.</p>}
-        {failed && <p className="dark-form-error" data-in>El enlace venció o ya fue usado. Solicita uno nuevo.</p>}
-        <DarkField label="Contraseña" type="password" autoComplete="new-password" value={password} maxLength={128}
-          onChange={(event) => setPassword(event.target.value)} error={errors.password} />
-        <DarkField label="Confirmar" type="password" autoComplete="new-password" value={confirm} maxLength={128}
-          onChange={(event) => setConfirm(event.target.value)} error={errors.confirm} />
-        <div className="angled-stack">
-          <AngledButton variant="primary" type="submit" disabled={busy || !token} data-in>
-            {busy ? 'Guardando…' : 'Guardar clave'}
-          </AngledButton>
-          <AngledButton icon="back" onClick={() => openScreen('login')} data-in>
-            Volver al login
-          </AngledButton>
-        </div>
+    <AuthLayout label="Restablecer contraseña" title="Nueva contraseña" subtitle="Elige una contraseña que no uses en otro sitio." hero={['Nueva clave,', 'mismo progreso.']}>
+      <form className="auth-form" onSubmit={submit} noValidate>
+        {!token && <FormAlert>El enlace no contiene un token válido.</FormAlert>}
+        {failed && <FormAlert>El enlace venció o ya fue usado. Solicita uno nuevo.</FormAlert>}
+        <TextField label="Contraseña" icon="lock" type="password" autoComplete="new-password" value={password} maxLength={128}
+          placeholder="Mínimo 8 caracteres" onChange={(event) => setPassword(event.target.value)} error={errors.password} />
+        <TextField label="Confirmar" icon="shield" type="password" autoComplete="new-password" value={confirm} maxLength={128}
+          placeholder="Repite tu contraseña" onChange={(event) => setConfirm(event.target.value)} error={errors.confirm} />
+        <Button type="submit" block loading={busy} disabled={!token} data-in>
+          Guardar contraseña
+        </Button>
+        <Button variant="ghost" icon="back" block onClick={() => openScreen('login')} data-in>
+          Volver al login
+        </Button>
       </form>
-    </DarkScreen>
+    </AuthLayout>
   );
 }

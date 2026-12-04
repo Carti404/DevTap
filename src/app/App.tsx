@@ -1,6 +1,7 @@
 import { ForgotPasswordScreen } from '../features/auth/components/ForgotPasswordScreen';
 import { LoginScreen } from '../features/auth/components/LoginScreen';
 import { RegisterScreen } from '../features/auth/components/RegisterScreen';
+import { VerifyEmailScreen } from '../features/auth/components/VerifyEmailScreen';
 import { ResetPasswordScreen } from '../features/auth/components/ResetPasswordScreen';
 import { FxCanvas } from '../features/fx/components/FxCanvas';
 import { Toast } from '../features/fx/components/Toast';
@@ -24,10 +25,11 @@ const FULL_SCREENS = {
   registro: RegisterScreen,
   recuperar: ForgotPasswordScreen,
   restablecer: ResetPasswordScreen,
+  verificar: VerifyEmailScreen,
   ajustes: SettingsScreen,
 } as const;
 
-/** Composition root: elige entre pantalla oscura completa, modal o juego (barra + vista + menú). */
+/** Composition root: elige entre pantalla completa, modal o juego (barra + vista + menú). */
 export default function App() {
   useBootRoute();
   useHashRoute();
@@ -42,7 +44,7 @@ export default function App() {
 
   return (
     <div className="app-stage">
-      <div className={`app ${FullScreen ? 'is-dark' : ''} ${modal ? 'has-modal' : ''}`.trim()}>
+      <div className={`app ${FullScreen ? 'is-full' : ''} ${modal ? 'has-modal' : ''}`.trim()}>
         {FullScreen ? (
           <FullScreen />
         ) : (

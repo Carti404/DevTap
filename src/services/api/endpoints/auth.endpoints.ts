@@ -4,6 +4,8 @@ import type {
   LoginRequestDto,
   RegisterRequestDto,
   ResetPasswordRequestDto,
+  ResetPasswordWithCodeRequestDto,
+  VerifyEmailRequestDto,
 } from '../../../contracts/dtos/auth/auth-user.dto';
 import { apiRequest } from '../client';
 
@@ -27,6 +29,14 @@ export function forgotPassword(body: ForgotPasswordRequestDto): Promise<{ accept
   return apiRequest('/api/auth/forgot-password', { method: 'POST', body });
 }
 
-export function resetPassword(body: ResetPasswordRequestDto): Promise<{ reset: boolean }> {
+export function resetPassword(body: ResetPasswordRequestDto | ResetPasswordWithCodeRequestDto): Promise<{ reset: boolean }> {
   return apiRequest('/api/auth/reset-password', { method: 'POST', body });
+}
+
+export function verifyEmail(body: VerifyEmailRequestDto): Promise<AuthUserResponseDto> {
+  return apiRequest('/api/auth/verify-email', { method: 'POST', body });
+}
+
+export function resendVerification(): Promise<{ accepted: boolean }> {
+  return apiRequest('/api/auth/resend-verification', { method: 'POST' });
 }

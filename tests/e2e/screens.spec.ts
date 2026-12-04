@@ -2,7 +2,7 @@ import { expect, test, type ConsoleMessage } from '@playwright/test';
 
 /** Captura cada pantalla en ambos temas y valida flujos clave sin errores de consola. */
 const OUT = process.env.SHOTS_DIR ?? 'test-results/shots';
-const ROUTES = ['login', 'registro', 'recuperar', 'restablecer', 'ajustes', 'home', 'red', 'mejoras', 'tienda', 'personalizar', 'logros', 'acerca', 'modal'] as const;
+const ROUTES = ['login', 'registro', 'recuperar', 'restablecer', 'verificar', 'ajustes', 'home', 'red', 'mejoras', 'tienda', 'personalizar', 'logros', 'acerca', 'modal'] as const;
 const THEMES = ['dark', 'light'] as const;
 
 for (const theme of THEMES) {
@@ -32,7 +32,7 @@ test('interfaz limpia: sin bottom bar, sin badge Live, con menú lateral y toast
 
   await expect(page.locator('nav.dock')).toHaveCount(0);
   await expect(page.locator('.term .live')).toHaveCount(0);
-  await expect(page.locator('svg.kenney-icon').first()).toBeVisible();
+  await expect(page.locator('svg.dt-icon').first()).toBeVisible();
 
   await page.getByRole('button', { name: 'Menú' }).click();
   const menu = page.locator('#game-menu');

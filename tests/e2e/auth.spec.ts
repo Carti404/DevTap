@@ -11,6 +11,11 @@ test('registro real, cierre de sesión y progreso individual en la nube', async 
   await page.getByLabel('Contraseña', { exact: true }).fill('password123');
   await page.getByLabel('Confirmar').fill('password123');
   await page.getByRole('button', { name: 'Crear cuenta' }).click();
+  await expect(page.getByRole('heading', { name: 'Verifica tu correo' })).toBeVisible({ timeout: 10_000 });
+  await page.getByLabel('Dígito 1').fill('000000');
+  await page.getByRole('button', { name: 'Verificar correo' }).click();
+  await expect(page.getByText('El código no es válido o ya venció.')).toBeVisible();
+  await page.getByRole('button', { name: 'Hacerlo después' }).click();
   await expect(page.getByTestId('coins')).toBeVisible({ timeout: 10_000 });
 
   for (let i = 0; i < 3; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
@@ -22,8 +27,9 @@ test('registro real, cierre de sesión y progreso individual en la nube', async 
   await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();
 
   await page.getByLabel('Correo').fill(email);
-  await page.getByLabel('Contraseña').fill('password123');
+  await page.getByLabel('Contraseña', { exact: true }).fill('password123');
   await page.getByRole('button', { name: 'Entrar' }).click();
+  await page.getByRole('button', { name: 'Hacerlo después' }).click();
   await expect(page.getByTestId('coins')).toBeVisible({ timeout: 10_000 });
   await expect(page.getByTestId('coins')).not.toHaveText('0');
 });
@@ -39,13 +45,14 @@ test('login rechaza credenciales incorrectas', async ({ page }) => {
   await page.getByLabel('Contraseña', { exact: true }).fill('password123');
   await page.getByLabel('Confirmar').fill('password123');
   await page.getByRole('button', { name: 'Crear cuenta' }).click();
+  await page.getByRole('button', { name: 'Hacerlo después' }).click();
   await expect(page.getByTestId('coins')).toBeVisible({ timeout: 10_000 });
   await page.goto('/#/ajustes');
   await page.getByRole('tab', { name: 'Cuenta' }).click();
   await page.getByRole('button', { name: /Cerrar sesión/ }).click();
 
   await page.getByLabel('Correo').fill(email);
-  await page.getByLabel('Contraseña').fill('incorrecta123');
+  await page.getByLabel('Contraseña', { exact: true }).fill('incorrecta123');
   await page.getByRole('button', { name: 'Entrar' }).click();
   await expect(page.getByText('Correo o contraseña incorrectos.')).toBeVisible();
 });

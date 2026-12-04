@@ -39,6 +39,10 @@ interface AuthState {
   signOut: () => Promise<boolean>;
   requestPasswordReset: (email: string) => Promise<boolean>;
   resetPassword: (token: string, password: string) => Promise<boolean>;
+  resetPasswordWithCode: (email: string, code: string, password: string) => Promise<boolean>;
+  /** Confirma el correo; si la sesión es de esa cuenta, la marca como verificada. */
+  verifyEmail: (email: string, code: string) => Promise<boolean>;
+  resendVerification: () => Promise<boolean>;
 }
 
 export const useAuthStore = create<AuthState>((set, get) => {
@@ -93,5 +97,19 @@ export const useAuthStore = create<AuthState>((set, get) => {
     },
     requestPasswordReset: (email) => runSimple(() => auth.requestPasswordReset(email)),
     resetPassword: (token, password) => runSimple(() => auth.resetPassword(token, password)),
+    resetPasswordWithCode: (email, code, password) => runSimple(() => auth.resetPasswordWithCode(email, code, password)),
+    verifyEmail: async (email, code) => {
+      set({ busy: true, error: null });
+      const result = await auth.verifyEmail(email, code).catch((): AuthResult => ({ ok: false, error: 'network' }));
+      if (!result.ok) {
+        set({ busy: false, error: result.error });
+        return false;
+      }
+      const current = get().session;
+      const same = current?.kind === 'account' && current.userId === result.session.userId;
+      set({ busy: false, session: same ? { ...current, emailVerified: true } : current });
+      return true;
+    },
+    resendVerification: () => runSimple(() => auth.resendVerification()),
   };
 });
