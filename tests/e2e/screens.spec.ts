@@ -141,6 +141,19 @@ test('home muestra el bug activo y las teclas reducen su vida', async ({ page })
   await page.screenshot({ path: `${OUT}/bug-encounter.png` });
 });
 
+test('ventanas bajas conservan terminal legible y permiten desplazarse', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 480 });
+  await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
+  await page.goto('/#/home');
+
+  const terminal = await page.locator('.term').boundingBox();
+  expect(terminal?.height).toBeGreaterThanOrEqual(180);
+  const scroll = await page.locator('.shell').evaluate((node) => ({ client: node.clientHeight, scroll: node.scrollHeight }));
+  expect(scroll.scroll).toBeGreaterThan(scroll.client);
+  await page.locator('.shell').evaluate((node) => { node.scrollTop = node.scrollHeight; });
+  await expect(page.getByTestId('key-code')).toBeInViewport();
+});
+
 test('escritorio: marco de teléfono centrado', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
