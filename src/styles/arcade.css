@@ -1,0 +1,120 @@
+/*
+ * DevTap v3 «Arcade IDE». Firma visual:
+ *  - papel de cuaderno con retícula de puntos (claro) / IDE nocturno índigo (oscuro);
+ *  - contornos de tinta de 2px y sombras duras desplazadas (nada de sombras difusas de plantilla);
+ *  - todo lo que se toca es una keycap: cara, faldón inferior y presión real;
+ *  - etiquetas en fuente pixel (Silkscreen) que conversan con Bit, el robot pixel.
+ */
+.app-stage { background: var(--dt-bg); }
+.app {
+  background-color: var(--dt-bg);
+  background-image: radial-gradient(var(--dt-bg-dots) 1.2px, transparent 1.3px);
+  background-size: 18px 18px;
+  background-position: -4px -4px;
+}
+
+.pixel-tag {
+  display: inline-block;
+  font: 400 10px/1.2 var(--dt-font-pixel);
+  letter-spacing: .04em;
+  color: var(--dt-ink-soft);
+  text-transform: uppercase;
+}
+
+/* Iconos sticker: el contexto decide el relleno */
+.dt-icon-fill { fill: var(--icon-fill, currentColor); fill-opacity: var(--icon-fill-opacity, .18); }
+
+/* Receta keycap reutilizable */
+.keycap, .btn, .icon-btn, .price-btn, .btn-chunky {
+  --k-face: var(--dt-surface);
+  --k-edge: var(--dt-surface2);
+  --k-hl: rgba(255, 255, 255, .55);
+  position: relative;
+  border: 2px solid var(--dt-ink-line);
+  background: var(--k-face);
+  box-shadow: inset 0 -5px 0 var(--k-edge), inset 0 2px 0 var(--k-hl), 0 3px 0 var(--dt-ink-line);
+  transition: transform 90ms var(--dt-ease-out), box-shadow 90ms var(--dt-ease-out), background var(--dt-dur-fast) var(--dt-ease-out);
+}
+:is(.keycap, .btn, .icon-btn, .price-btn, .btn-chunky):active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 -2px 0 var(--k-edge), inset 0 2px 0 var(--k-hl), 0 0 0 var(--dt-ink-line);
+}
+[data-theme=dark] :is(.keycap, .btn, .icon-btn, .price-btn, .btn-chunky) { --k-hl: rgba(255, 255, 255, .12); }
+.tone-blue { --k-face: var(--dt-primary); --k-edge: var(--dt-primary-edge); color: #FFFFFF; }
+.tone-mint { --k-face: var(--dt-mint); --k-edge: var(--dt-mint-edge); color: #0E2A1D; }
+.tone-yellow { --k-face: var(--dt-accent); --k-edge: var(--dt-accent-edge); color: #1A1B3A; }
+.tone-coral { --k-face: var(--dt-coral); --k-edge: var(--dt-coral-edge); color: #2A0E12; }
+.tone-violet { --k-face: var(--dt-violet); --k-edge: var(--dt-violet-edge); color: #FFFFFF; }
+[data-theme=dark] .tone-blue, [data-theme=dark] .tone-violet { color: #0B0A20; }
+
+/* Logo de keycaps */
+.kc-logo { display: flex; justify-content: center; gap: 6px; padding: 4px 0 6px; }
+.kc-key {
+  display: grid;
+  place-items: start center;
+  width: 48px;
+  height: 54px;
+  padding-top: 6px;
+  border: 2px solid var(--dt-ink-line);
+  border-radius: 12px;
+  background: var(--k-face);
+  box-shadow: inset 0 -8px 0 var(--k-edge), 0 4px 0 var(--dt-ink-line);
+}
+.kc-key.is-down { box-shadow: inset 0 -3px 0 var(--k-edge), 0 1px 0 var(--dt-ink-line); }
+.kc-cap {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, .06));
+  font: 800 24px/1 var(--dt-font-display);
+}
+.kc-logo.is-sm .kc-key { width: 30px; height: 34px; padding-top: 3px; border-radius: 8px; box-shadow: inset 0 -5px 0 var(--k-edge), 0 2px 0 var(--dt-ink-line); }
+.kc-logo.is-sm .kc-cap { width: 22px; height: 20px; font-size: 15px; border-radius: 5px; }
+.kc-logo .kc-key:nth-child(odd) { transform: rotate(-2deg); }
+.kc-logo .kc-key:nth-child(even) { transform: rotate(2deg) translateY(2px); }
+
+/* Marca compacta */
+.wordmark { display: inline-flex; align-items: center; gap: 8px; color: var(--dt-ink); white-space: nowrap; }
+.wordmark-mark {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border: 2px solid var(--dt-ink-line); border-radius: 10px;
+  background: var(--dt-code-bg); color: var(--dt-accent);
+  font: 800 12px/1 var(--dt-font-mono); box-shadow: 0 2px 0 var(--dt-ink-line);
+}
+.wordmark-text { font: 800 22px/1 var(--dt-font-display); letter-spacing: -.02em; }
+.wordmark-cursor { color: var(--dt-mint); animation: blink 1s steps(1) infinite; }
+
+/* Tarjetas: contorno de tinta + sombra dura */
+.upgrade-row, .mini-card, .clean-panel, .map, .hero-card, .modal-card, .room, .income-box, .pill-stat, .achieve-row, .item-tile, .file-card, .settings-list, .profile-card {
+  border: 2px solid var(--dt-ink-line);
+  background: var(--dt-surface);
+  box-shadow: var(--dt-soft-shadow);
+}
+
+/* Control segmentado: fila de keycaps hundidas */
+.segmented {
+  display: inline-flex; align-self: center; gap: 4px; padding: 4px;
+  border: 2px solid var(--dt-ink-line); border-radius: 16px;
+  background: var(--dt-surface2); box-shadow: inset 0 3px 0 rgba(26, 27, 58, .10);
+}
+.seg {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; min-width: 84px; padding: 9px 12px 11px; border: 0; border-radius: 11px;
+  background: transparent; color: var(--dt-ink-soft); font: 700 13px/1 var(--dt-font-ui);
+}
+.seg.is-on { color: #1A1B3A; }
+.seg-thumb {
+  position: absolute; inset: 0; z-index: -1; border-radius: 11px; border: 2px solid var(--dt-ink-line);
+  background: var(--dt-accent); box-shadow: inset 0 -4px 0 var(--dt-accent-edge);
+}
+.seg.is-on .dt-icon { --icon-fill-opacity: 0; }
+@media (max-width: 360px) {
+  .seg { min-width: 0; padding: 8px 6px 10px; gap: 4px; font-size: 11px; }
+}
+
+/* Foco accesible consistente */
+:where(button, a, input, [tabindex]):focus-visible { outline: 3px solid var(--dt-focus); outline-offset: 3px; }
+@keyframes blink { 50% { opacity: 0; } }
+html[data-motion=reduced] .wordmark-cursor { animation: none; }

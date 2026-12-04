@@ -32,7 +32,7 @@ export function ResetPasswordScreen() {
   };
 
   return (
-    <AuthLayout label="Restablecer contraseña" title="Nueva contraseña" subtitle="Elige una contraseña que no uses en otro sitio." hero={['Nueva clave,', 'mismo progreso.']}>
+    <AuthLayout label="Restablecer contraseña" file="nueva-clave.ts" title="Nueva contraseña" subtitle="Elige una contraseña que no uses en otro sitio." scene={{ command: 'passwd --nueva', lines: ['✓ enlace válido', 'progreso intacto'], bubble: '¡Casi listo!' }}>
       <form className="auth-form" onSubmit={submit} noValidate>
         {!token && <FormAlert>El enlace no contiene un token válido.</FormAlert>}
         {failed && <FormAlert>El enlace venció o ya fue usado. Solicita uno nuevo.</FormAlert>}

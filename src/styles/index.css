@@ -1,6 +1,7 @@
 @import "./fonts.css";
 @import "./tokens.css";
 @import "./base.css";
+@import "./arcade.css";
 @import "./buttons.css";
 @import "./chrome.css";
 @import "./home.css";
@@ -11,8 +12,10 @@
 @import "./menu.css";
 @import "./toast.css";
 @import "./forms.css";
+@import "./fields.css";
 @import "./auth.css";
 @import "./settings.css";
 @import "./fx.css";
 @import "./pixelart.css";
-@import "./studio.css";
+@import "./game.css";
+@import "./terminal.css";

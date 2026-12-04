@@ -1,11 +1,18 @@
-import { useEffect, useRef } from 'react';
-import { ensureGsap, reducedMotion } from '../../../components/motion/motion';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { PixelCompanion } from '../../pixelart/components/PixelCompanion';
 import { useReducedMotion } from '../../settings/hooks/useReducedMotion';
 import { startMatrixRain } from '../lib/matrixRain';
 
-/** Banner de bienvenida: lluvia de código, titular grande y Bit (el robot pixelado, sin cambios). */
-export function AuthHero({ line1, line2 }: { line1: string; line2: string }) {
+interface AuthHeroProps {
+  command: string;
+  lines: [string, string];
+  bubble: string;
+}
+
+const typed = (text: string, delay: number): CSSProperties => ({ '--chars': text.length, '--delay': `${delay}s` } as CSSProperties);
+
+/** Monitor CRT: lluvia de código, un comando que se escribe solo y Bit (sin cambios) con su globo de diálogo. */
+export function AuthHero({ command, lines, bubble }: AuthHeroProps) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
@@ -17,27 +24,23 @@ export function AuthHero({ line1, line2 }: { line1: string; line2: string }) {
     return startMatrixRain(el, box);
   }, [reduce]);
 
-  useEffect(() => {
-    const el = host.current;
-    if (!el || reducedMotion()) return undefined;
-    const tween = ensureGsap().fromTo(el.querySelectorAll('.auth-hero-line'), { y: 22, autoAlpha: 0 }, {
-      y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.08, ease: 'expo.out', clearProps: 'transform,opacity,visibility',
-    });
-    return () => {
-      tween.kill();
-    };
-  }, []);
-
   return (
-    <div className="auth-hero" ref={host}>
-      <canvas ref={canvas} className="matrix-rain" aria-hidden="true" />
-      <i className="auth-hero-orb" aria-hidden="true" />
-      <h2 className="auth-hero-title">
-        <span className="auth-hero-line">{line1}</span>
-        <span className="auth-hero-line is-accent">{line2}</span>
-      </h2>
-      <div className="auth-hero-bot">
-        <PixelCompanion />
+    <div className="crt" aria-hidden="true">
+      <div className="crt-screen" ref={host}>
+        <canvas ref={canvas} className="matrix-rain" />
+        <div className="crt-code">
+          <p className="crt-line is-prompt" style={typed(`$ ${command}`, 0.1)}><span>$ {command}</span></p>
+          <p className="crt-line is-out" style={typed(lines[0], 0.6)}><span>{lines[0]}</span></p>
+          <p className="crt-line is-hot" style={typed(lines[1], 1.05)}><span>{lines[1]}</span><i className="crt-caret" /></p>
+        </div>
+        <div className="crt-bit">
+          <span className="bit-bubble">{bubble}</span>
+          <PixelCompanion />
+        </div>
+      </div>
+      <div className="crt-chin">
+        <span className="crt-led" />
+        <span className="crt-brand">DEVTAP·86</span>
       </div>
     </div>
   );

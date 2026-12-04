@@ -1,0 +1,77 @@
+/* Inicio v3: monitor de código entintado y teclas de juego como keycaps reales (cara, faldón y presión). */
+.term {
+  background: var(--dt-code-bg);
+  border: 2px solid var(--dt-ink-line);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 var(--dt-ink-line);
+}
+.term::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+}
+.term-bar { position: relative; background: var(--dt-code-surface); border-bottom: 2px solid #07061A; padding: 10px 14px; }
+.dots i { width: 12px; height: 12px; border: 2px solid #07061A; }
+.dots .r { background: #FF6B6B; }
+.dots .y { background: #FFC93C; }
+.dots .g { background: #45E0A0; }
+.term-title {
+  justify-self: start; padding: 5px 10px; border-radius: 8px 8px 0 0; margin-bottom: -12px; padding-bottom: 9px;
+  background: var(--dt-code-bg); border: 2px solid #07061A; border-bottom: 0;
+  letter-spacing: 0; text-transform: none; font: 600 12px/1 var(--dt-font-mono); color: #E9E6FF;
+}
+.term-body { position: relative; counter-reset: ln; padding: 12px 16px 16px 10px; color: #E9E6FF; font-size: 13px; }
+.term--companion .term-line:nth-last-child(-n+4) { padding-right: 0; }
+.term--companion .term-line:nth-last-child(-n+3) { padding-right: 84px; }
+.term-line { counter-increment: ln; padding-left: 36px; position: relative; }
+.term-line::before {
+  content: counter(ln); position: absolute; left: 0; width: 24px; text-align: right;
+  color: rgba(179, 174, 219, .38); font-size: 12px;
+}
+.term-body .kw { color: #B39DFF; font-weight: 700; }
+.term-body .fn { color: #6FB6FF; }
+.term-body .st { color: #FFD25A; }
+.term-body .num { color: #FF8F8F; }
+.term-body .cm { color: #6E6A99; font-style: italic; }
+
+.combo-pill { border: 2px solid var(--dt-ink-line); box-shadow: 0 3px 0 var(--dt-ink-line); }
+
+.play-keys { gap: 12px; padding-bottom: 8px; }
+.play-key {
+  --_face: #335EEB;
+  --_edge: #2443B8;
+  position: relative;
+  height: 96px;
+  padding-bottom: 12px;
+  border: 2.5px solid var(--dt-ink-line);
+  border-radius: 22px;
+  background: var(--_face);
+  box-shadow: inset 0 -12px 0 var(--_edge), 0 5px 0 var(--dt-ink-line);
+  font: 800 34px/1 var(--dt-font-mono);
+  transition: transform 70ms var(--dt-ease-out), box-shadow 70ms var(--dt-ease-out);
+}
+.play-key::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 8px;
+  bottom: 20px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .04));
+  pointer-events: none;
+}
+.play-key:active, .play-key.is-pressed {
+  transform: translateY(5px);
+  box-shadow: inset 0 -6px 0 var(--_edge), 0 0 0 var(--dt-ink-line);
+}
+.play-key.face-blue { --_face: #335EEB; --_edge: #2443B8; color: #FFFFFF; }
+.play-key.face-yellow { --_face: #FFC93C; --_edge: #D08C00; color: #1A1B3A; }
+.play-key.face-green { --_face: #2FCF8A; --_edge: #148A57; color: #0E2A1D; }
+.play-key.face-white { --_face: #FFFCF5; --_edge: #D8CFBF; color: #2443B8; }
+.play-key.face-coral { --_face: #FF6B6B; --_edge: #C63F49; color: #2A0E12; }
+.play-key.face-pink { --_face: #FFA8C5; --_edge: #D06A8E; color: #2A0E1A; }
+.play-key.face-violet { --_face: #6E4FE0; --_edge: #4B2FB8; color: #FFFFFF; }

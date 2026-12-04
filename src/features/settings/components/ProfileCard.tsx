@@ -28,8 +28,9 @@ export function ProfileCard({ session, onVerify, onSignIn }: ProfileCardProps) {
     <div className="profile-card">
       <span className="profile-avatar" aria-hidden="true">{session.displayName.slice(0, 1).toUpperCase()}</span>
       <div className="profile-text">
+        <span className="pixel-tag">{isGuest ? 'INVITADO' : 'JUGADOR 1'}</span>
         <strong>{session.displayName}</strong>
-        <span>{isGuest ? 'Invitado · progreso local' : session.email}</span>
+        <span>{isGuest ? 'Progreso guardado en este equipo' : session.email}</span>
       </div>
       {!isGuest && (verified ? (
         <span className="chip is-success"><LineIcon name="check" size={14} />Verificado</span>

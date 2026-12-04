@@ -63,7 +63,7 @@ export function VerifyEmailScreen() {
   const canResend = session?.kind === 'account';
 
   return (
-    <AuthLayout label="Verificar correo" title="Verifica tu correo" subtitle="Escribe el código de 6 dígitos que te enviamos." badge="Paso final" hero={['Un commit más', 'y estás dentro.']}>
+    <AuthLayout label="Verificar correo" file="verificar.ts" title="Verifica tu correo" subtitle="Escribe el código de 6 dígitos que te enviamos." badge="PASO FINAL" scene={{ command: 'npm run verify', lines: ['esperando código…', 'un paso más y entras'], bubble: 'Revisa tu correo' }}>
       <form className="auth-form" onSubmit={submit} noValidate>
         {knownEmail ? (
           <FormAlert tone="info">{`Código enviado a ${email}. Vence en 30 minutos.`}</FormAlert>

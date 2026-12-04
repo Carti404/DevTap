@@ -19,6 +19,8 @@
 - [x] Set de iconos propio duotono (sin Kenney ni emojis).
 - [x] Rediseño «Studio» v2 (SpyderQ v2 + paleta DevTap), wordmark «devtap.» sin recorte.
 - [ ] Pantalla de perfil y cambio de correo.
+- [ ] **v3 «Arcade IDE»** (docs/07): revisión del ingeniero; si aprueba, integrar `feature/v3-rediseno` en develop/main.
+- [ ] Ilustraciones de keycap por mejora y sonido de tecla sincronizado con el logo.
 - [ ] Selector de idioma, reporte de errores y créditos.
 - [ ] Animación de subida de nivel y de desbloqueo de logro.
 - [ ] Revisar en dispositivo Android real (rendimiento de three.js y vibración).

@@ -30,9 +30,10 @@ export function ForgotPasswordScreen() {
   return (
     <AuthLayout
       label="Recuperar contraseña"
-      title={sentTo ? 'Revisa tu correo' : 'Recupera tu acceso'}
+      file="recuperar.ts"
+      title={sentTo ? 'Revisa tu correo' : '¿Olvidaste la clave?'}
       subtitle={sentTo ? 'Escribe el código y elige tu nueva contraseña.' : 'Te enviaremos un código de 6 dígitos y un enlace.'}
-      hero={['¿Se te olvidó?', 'Nos pasa a todos.']}
+      scene={{ command: 'git reset --clave', lines: ['¿clave olvidada?', 'pasa hasta en prod'], bubble: 'Yo te ayudo' }}
     >
       {sentTo ? (
         <ResetCodeForm key={sentTo} email={sentTo} onChangeEmail={() => setSentTo(null)} />

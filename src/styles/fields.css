@@ -1,0 +1,67 @@
+/* Campos «línea de terminal», OTP en keycaps, avisos y enlaces. */
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field label { font: 400 11px/1.2 var(--dt-font-pixel); letter-spacing: .03em; text-transform: uppercase; color: var(--dt-ink); }
+.field-control { position: relative; display: flex; align-items: center; }
+.field-control input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 2px solid var(--dt-ink-line);
+  border-radius: 14px;
+  background: var(--dt-surface2);
+  box-shadow: inset 0 3px 0 rgba(26, 27, 58, .08);
+  color: var(--dt-ink);
+  font: 600 16px/1.2 var(--dt-font-ui);
+  outline: none;
+  transition: background var(--dt-dur-fast) var(--dt-ease-out), box-shadow var(--dt-dur-fast) var(--dt-ease-out);
+}
+[data-theme=dark] .field-control input { box-shadow: inset 0 3px 0 rgba(0, 0, 0, .25); }
+.field-control input::placeholder { color: color-mix(in srgb, var(--dt-ink-soft) 75%, transparent); font-weight: 500; }
+.field-control input:focus { background: var(--dt-surface); box-shadow: 0 0 0 4px var(--dt-primary-soft); border-color: var(--dt-primary); }
+.field-icon { position: absolute; left: 15px; color: var(--dt-ink-soft); pointer-events: none; }
+.field-icon ~ input { padding-left: 48px; }
+.field-control:focus-within .field-icon { color: var(--dt-primary-text); --icon-fill: var(--dt-accent); --icon-fill-opacity: 1; }
+.field-toggle {
+  position: absolute; right: 7px; display: grid; place-items: center; width: 40px; height: 40px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--dt-ink-soft);
+}
+.field-toggle:hover { background: var(--dt-chip); color: var(--dt-ink); }
+.field-control:has(.field-toggle) input { padding-right: 52px; }
+.field.has-error input { border-color: var(--dt-error); background: var(--dt-error-soft); }
+.field-error, .field-hint { margin: 0; font: 600 12.5px/1.35 var(--dt-font-ui); }
+.field-error { color: var(--dt-error); }
+.field-hint { color: var(--dt-ink-soft); }
+
+.otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+.otp-cell {
+  width: 100%; min-width: 0; height: 62px; padding-bottom: 5px;
+  border: 2px solid var(--dt-ink-line); border-radius: 13px;
+  background: var(--dt-surface); color: var(--dt-ink);
+  box-shadow: inset 0 -6px 0 var(--dt-surface2), 0 3px 0 var(--dt-ink-line);
+  font: 800 26px/1 var(--dt-font-mono); text-align: center; outline: none; caret-color: var(--dt-primary);
+  transition: transform 90ms var(--dt-ease-out), box-shadow 90ms var(--dt-ease-out), background var(--dt-dur-fast);
+}
+.otp-cell.is-filled { transform: translateY(2px); box-shadow: inset 0 -3px 0 var(--dt-accent-edge), 0 1px 0 var(--dt-ink-line); background: var(--dt-accent); color: #1A1B3A; }
+.otp-cell:focus { border-color: var(--dt-primary); box-shadow: inset 0 -6px 0 var(--dt-surface2), 0 3px 0 var(--dt-primary), 0 0 0 4px var(--dt-primary-soft); }
+.otp.is-invalid .otp-cell { background: var(--dt-error-soft); color: var(--dt-error); }
+
+.form-alert {
+  display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 14px;
+  border: 2px solid var(--dt-ink-line); border-radius: 14px;
+  font: 600 13.5px/1.45 var(--dt-font-ui); box-shadow: 0 2px 0 var(--dt-ink-line);
+}
+.form-alert .line-icon { flex: none; margin-top: 1px; --icon-fill-opacity: .35; }
+.form-alert.is-error { background: var(--dt-error-soft); color: var(--dt-error); }
+.form-alert.is-info { background: var(--dt-primary-soft); color: var(--dt-primary-text); }
+.form-alert.is-success { background: var(--dt-success-soft); color: var(--dt-success); }
+
+.text-link {
+  padding: 4px 2px; border: 0; background: none; color: var(--dt-primary-text);
+  font: 700 14px/1.3 var(--dt-font-ui); cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--dt-primary) 35%, transparent);
+}
+.text-link:hover { text-decoration-color: currentColor; }
+.text-link.is-end { align-self: flex-end; margin-top: -4px; }
+.text-link.is-center { align-self: center; }
+.text-link:disabled { opacity: .5; }

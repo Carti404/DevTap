@@ -65,7 +65,10 @@ export function SettingsScreen() {
         <button type="button" className="icon-btn" aria-label="Volver" onClick={closeScreen}>
           <LineIcon name="back" size={22} />
         </button>
-        <h1>Ajustes</h1>
+        <div className="settings-title">
+          <h1>Ajustes</h1>
+          <span className="pixel-tag">ajustes.json</span>
+        </div>
         <ThemeToggle />
       </header>
       <ProfileCard session={session} onVerify={() => openScreen('verificar')} onSignIn={() => openScreen('login')} />

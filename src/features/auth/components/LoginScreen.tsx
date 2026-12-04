@@ -29,7 +29,7 @@ export function LoginScreen() {
   const message = authErrorText(error);
 
   return (
-    <AuthLayout label="Iniciar sesión" title="¿Listo para programar?" subtitle="Inicia sesión para guardar tu progreso en la nube.">
+    <AuthLayout label="Iniciar sesión" file="login.tsx" title="Continuar partida" subtitle="Entra para guardar tu progreso en la nube.">
       <form className="auth-form" onSubmit={submit} noValidate>
         <TextField label="Correo" icon="mail" type="email" autoComplete="email" inputMode="email" value={email} maxLength={254}
           placeholder="tu@correo.com" onChange={(e) => setEmail(e.target.value)} error={errors.email} />
