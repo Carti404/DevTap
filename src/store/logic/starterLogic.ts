@@ -11,7 +11,7 @@ import {
 } from '../../core/economy/economy';
 import { BOOST_CYCLE_MS, BOOST_DURATION_MS, boostMultiplier } from '../../core/boost/boost';
 import { bugCoinReward, bugDamage, bugMaxHp, bugTimeLimitMs, bugVariant, bugXpReward, nextBugDelayMs } from '../../core/bugs/bugs';
-import { OFFLINE_MINIMUM_SECONDS, OFFLINE_SECONDS_PER_UPGRADE, calculateOfflineProgress } from '../../core/offline/offline';
+import { OFFLINE_MINIMUM_SECONDS, OFFLINE_MINUTES_STAT_CAP, OFFLINE_SECONDS_PER_UPGRADE, calculateOfflineProgress } from '../../core/offline/offline';
 import { getCareerLevel } from '../../core/progression/progression';
 import { formatDuration, formatShort } from '../../core/shared/format';
 import type { UpgradeId } from '../../core/catalog/upgrades.catalog';
@@ -181,7 +181,7 @@ export const starterLogic: GameLogic = {
         coins: state.coins.plus(progress.coins),
         comboCount: 0,
         comboExpiresAt: 0,
-        stats: { ...state.stats, offlineMinutes: state.stats.offlineMinutes + minutes },
+        stats: { ...state.stats, offlineMinutes: Math.min(OFFLINE_MINUTES_STAT_CAP, state.stats.offlineMinutes + minutes) },
       },
       events: [{ type: 'offlineProgress', coins: progress.coins, minutes }],
     };

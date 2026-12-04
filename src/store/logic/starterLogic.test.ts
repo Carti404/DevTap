@@ -119,4 +119,16 @@ describe('starterLogic', () => {
     expect(patch.stats?.offlineMinutes).toBe(20);
     expect(events.some((event) => event.type === 'offlineProgress')).toBe(true);
   });
+
+  it('satura el contador acumulado de minutos offline dentro del formato de guardado', () => {
+    const initial = createInitialSnapshot();
+    const state = {
+      ...initial,
+      upgradeLevels: { ...initial.upgradeLevels, 'passive-income': 1 },
+      stats: { ...initial.stats, offlineMinutes: 99_990 },
+    };
+    const { patch } = starterLogic.applyOfflineProgress(state, 1200);
+
+    expect(patch.stats?.offlineMinutes).toBe(100_000);
+  });
 });

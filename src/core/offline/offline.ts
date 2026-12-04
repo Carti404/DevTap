@@ -5,6 +5,7 @@ export const OFFLINE_SECONDS_PER_UPGRADE = 300;
 export const OFFLINE_MAX_LIMIT_SECONDS = 28_800;
 export const OFFLINE_BASE_EFFICIENCY = 0.5;
 export const OFFLINE_MINIMUM_SECONDS = 60;
+export const OFFLINE_MINUTES_STAT_CAP = 100_000;
 
 export interface OfflineProgressInput {
   incomePerSecond: Decimal;
