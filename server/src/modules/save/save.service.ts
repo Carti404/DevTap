@@ -33,8 +33,9 @@ export class SaveService {
       const previousMinutes = current.data.stats.offlineMinutes;
       const nextMinutes = incoming.data.stats.offlineMinutes;
       const elapsedSeconds = Math.max(0, (this.now().getTime() - Date.parse(currentRecord.serverUpdatedAt)) / 1000);
-      if (nextMinutes < previousMinutes || (nextMinutes - previousMinutes) * 60 > elapsedSeconds + 5) {
-        throw badRequest('El tiempo offline acumulado no corresponde al tiempo transcurrido');
+      if (nextMinutes > previousMinutes) {
+        const maxMinutes = previousMinutes + Math.floor((elapsedSeconds + 5) / 60);
+        incoming.data.stats.offlineMinutes = Math.min(nextMinutes, maxMinutes);
       }
     }
     this.repository.upsert(userId, incoming, this.now().toISOString());

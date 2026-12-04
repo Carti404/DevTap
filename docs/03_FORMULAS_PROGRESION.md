@@ -287,7 +287,7 @@ monedasPorSegundoEnSesion = monedasPorSegundo * multiplicadorUptime
 
 El cálculo offline no incluye combo ni uptime. Esto evita explotar estados temporales justo antes de cerrar el juego.
 
-En guardados de cuenta, el servidor compara el incremento de `offlineMinutes` contra el tiempo transcurrido desde la última escritura registrada en servidor. La primera migración desde un cliente sin historial se acepta como estado inicial; las validaciones anti-manipulación posteriores usan ese primer guardado como referencia.
+En guardados de cuenta, el servidor limita el incremento de `offlineMinutes` según el tiempo transcurrido desde la última escritura registrada en servidor. Si hay conflicto, el guardado más reciente prevalece y solo se corrige ese contador. La primera migración desde un cliente sin historial se acepta como estado inicial.
 
 ```text
 segundosValidosOffline = min(segundosDesconectado, limiteOfflineSegundos)

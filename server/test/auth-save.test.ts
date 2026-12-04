@@ -106,7 +106,7 @@ describe('backend auth y guardado', () => {
     await app.close();
   });
 
-  it('rechaza saltos de minutos offline imposibles según el reloj del servidor', async () => {
+  it('limita saltos de minutos offline imposibles sin descartar el guardado reciente', async () => {
     const app = await makeApp();
     const created = await register(app);
     const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
@@ -120,7 +120,8 @@ describe('backend auth y guardado', () => {
       data: { ...SNAPSHOT, stats: { ...SNAPSHOT.stats, offlineMinutes: 20 } },
     };
     const result = await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: manipulated });
-    expect(result.statusCode).toBe(400);
+    expect(result.statusCode).toBe(200);
+    expect(result.json().data.envelope.data.stats.offlineMinutes).toBe(0);
     await app.close();
   });
 
