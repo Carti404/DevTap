@@ -10,7 +10,11 @@ const isoDate = z.string().max(40).refine((value) => Number.isFinite(Date.parse(
 const projectLayer = z.object({
   progress: smallInt.max(1000),
   status: z.enum(['locked', 'active', 'complete']),
-}).strict();
+}).strict().refine((layer) => {
+  if (layer.status === 'complete') return layer.progress === 1000;
+  if (layer.status === 'active') return layer.progress < 1000;
+  return layer.progress === 0;
+});
 const project = z.object({
   activeLayer: z.enum(['frontend', 'backend', 'database', 'cicd']),
   layers: z.object({

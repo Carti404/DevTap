@@ -30,6 +30,14 @@ describe('game-save mapper', () => {
     expect(restored?.snapshot.project.layers.frontend.progress).toBe(0);
   });
 
+  it('rechaza una capa marcada como completa sin el trabajo requerido', () => {
+    const envelope = JSON.parse(JSON.stringify(serializeGameSave(createInitialSnapshot()))) as Record<string, unknown>;
+    const data = envelope.data as { project: { layers: { frontend: { progress: number; status: string } } } };
+    data.project.layers.frontend = { progress: 999, status: 'complete' };
+
+    expect(parseGameSave(envelope)).toBeNull();
+  });
+
   it('rechaza datos corruptos o niveles fuera de rango', () => {
     const envelope = serializeGameSave(createInitialSnapshot());
     const corrupt = JSON.parse(JSON.stringify(envelope)) as Record<string, unknown>;

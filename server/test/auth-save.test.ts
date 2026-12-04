@@ -136,6 +136,28 @@ describe('backend auth y guardado', () => {
     await app.close();
   });
 
+  it('rechaza una capa completa con progreso insuficiente', async () => {
+    const app = await makeApp();
+    const created = await register(app);
+    const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
+    const ownerId = created.json().data.user.id;
+    const project = {
+      activeLayer: 'frontend',
+      layers: {
+        frontend: { progress: 999, status: 'complete' },
+        backend: { progress: 0, status: 'locked' },
+        database: { progress: 0, status: 'locked' },
+        cicd: { progress: 0, status: 'locked' },
+      },
+    };
+    const envelope = { version: 1, savedAt: new Date().toISOString(), ownerId, data: { ...SNAPSHOT, project } };
+
+    const result = await app.inject({ method: 'PUT', url: '/api/save?schema=2', cookies: { devtap_session: cookie }, payload: envelope });
+
+    expect(result.statusCode).toBe(400);
+    await app.close();
+  });
+
   it('limita saltos de minutos offline imposibles sin descartar el guardado reciente', async () => {
     const app = await makeApp();
     const created = await register(app);

@@ -16,7 +16,11 @@ const nodeStatus = z.enum(['ok', 'idle', 'down', 'locked']);
 const projectLayerSchema = z.object({
   progress: smallInt.max(PROJECT_LAYER_REQUIRED_WORK),
   status: z.enum(['locked', 'active', 'complete']),
-}).strict();
+}).strict().refine((layer) => {
+  if (layer.status === 'complete') return layer.progress === PROJECT_LAYER_REQUIRED_WORK;
+  if (layer.status === 'active') return layer.progress < PROJECT_LAYER_REQUIRED_WORK;
+  return layer.progress === 0;
+});
 const projectSchema = z.object({
   activeLayer: z.enum(['frontend', 'backend', 'database', 'cicd']),
   layers: z.object({
