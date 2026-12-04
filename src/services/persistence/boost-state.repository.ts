@@ -8,6 +8,7 @@ const boostStateSchema = z.object({
   version: z.literal(1),
   savedAt: z.string(),
   data: z.object({
+    ownerKey: z.string().min(1).max(64),
     expiresAt: timestamp,
     cooldownUntil: timestamp,
   }).strict(),
@@ -22,18 +23,19 @@ export interface BoostState {
 export class BoostStateRepository {
   constructor(private readonly storage: KeyValueStorage = new WebKeyValueStorage()) {}
 
-  load(): BoostState | null {
+  load(ownerKey: string): BoostState | null {
     const raw = this.storage.read(KEY);
     if (!raw) return null;
     try {
       const parsed = boostStateSchema.safeParse(JSON.parse(raw));
-      return parsed.success ? { ...parsed.data.data } : null;
+      if (!parsed.success || parsed.data.data.ownerKey !== ownerKey) return null;
+      return { expiresAt: parsed.data.data.expiresAt, cooldownUntil: parsed.data.data.cooldownUntil };
     } catch {
       return null;
     }
   }
 
-  save(state: BoostState): void {
-    this.storage.write(KEY, JSON.stringify({ version: 1, savedAt: new Date().toISOString(), data: state }));
+  save(ownerKey: string, state: BoostState): void {
+    this.storage.write(KEY, JSON.stringify({ version: 1, savedAt: new Date().toISOString(), data: { ownerKey, ...state } }));
   }
 }

@@ -60,8 +60,10 @@ export function useProgressPersistence(): void {
   useEffect(() => {
     const unsubscribe = useGameStore.subscribe((state, previous) => {
       dirty.current = true;
-      if (state.boostExpiresAt !== previous.boostExpiresAt || state.boostCooldownUntil !== previous.boostCooldownUntil) {
-        boostRepository.save({ expiresAt: state.boostExpiresAt, cooldownUntil: state.boostCooldownUntil });
+      const session = useAuthStore.getState().session;
+      const boostChanged = state.boostExpiresAt !== previous.boostExpiresAt || state.boostCooldownUntil !== previous.boostCooldownUntil;
+      if (boostChanged && session && isProgressHydrated(session)) {
+        boostRepository.save(session.userId ?? 'guest', { expiresAt: state.boostExpiresAt, cooldownUntil: state.boostCooldownUntil });
       }
     });
     const interval = window.setInterval(() => {

@@ -18,13 +18,14 @@ describe('BoostStateRepository', () => {
   it('guarda y restaura plazos válidos', () => {
     const storage = memoryStorage();
     const repository = new BoostStateRepository(storage);
-    repository.save({ expiresAt: 1000, cooldownUntil: 2000 });
+    repository.save('guest', { expiresAt: 1000, cooldownUntil: 2000 });
 
-    expect(new BoostStateRepository(storage).load()).toEqual({ expiresAt: 1000, cooldownUntil: 2000 });
+    expect(new BoostStateRepository(storage).load('guest')).toEqual({ expiresAt: 1000, cooldownUntil: 2000 });
+    expect(new BoostStateRepository(storage).load('other-user')).toBeNull();
   });
 
   it('rechaza datos corruptos', () => {
     const repository = new BoostStateRepository(memoryStorage({ 'devtap.boost-state': '{"version":1' }));
-    expect(repository.load()).toBeNull();
+    expect(repository.load('guest')).toBeNull();
   });
 });

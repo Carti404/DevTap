@@ -50,8 +50,12 @@ export function snapshotFromGameState(state: GameState): GameSnapshot {
   };
 }
 
-function withPersistedBoost(snapshot: GameSnapshot, now: number): GameSnapshot {
-  const boost = boostRepository.load();
+function boostOwnerKey(ownerId: string | undefined): string {
+  return ownerId ?? 'guest';
+}
+
+function withPersistedBoost(snapshot: GameSnapshot, now: number, ownerId: string | undefined): GameSnapshot {
+  const boost = boostRepository.load(boostOwnerKey(ownerId));
   if (!boost) return snapshot;
   return {
     ...snapshot,
@@ -60,8 +64,8 @@ function withPersistedBoost(snapshot: GameSnapshot, now: number): GameSnapshot {
   };
 }
 
-function loadSnapshotWithOfflineProgress(snapshot: GameSnapshot, savedAt: string, now = Date.now()): boolean {
-  snapshot = withPersistedBoost(snapshot, now);
+function loadSnapshotWithOfflineProgress(snapshot: GameSnapshot, savedAt: string, ownerId: string | undefined, now = Date.now()): boolean {
+  snapshot = withPersistedBoost(snapshot, now, ownerId);
   const savedMs = Date.parse(savedAt);
   const elapsedSeconds = Number.isFinite(savedMs) ? Math.max(0, (now - savedMs) / 1000) : 0;
   const result = activeLogic.applyOfflineProgress(snapshot, elapsedSeconds);
@@ -82,7 +86,7 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
       useGameStore.getState().loadSnapshot(createInitialSnapshot());
       return true;
     }
-    const offlineApplied = loadSnapshotWithOfflineProgress(local.snapshot, local.savedAt);
+    const offlineApplied = loadSnapshotWithOfflineProgress(local.snapshot, local.savedAt, undefined);
     if (offlineApplied) saveGuestProgress();
     return true;
   }
@@ -92,7 +96,7 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
     const response = await getGameSave();
     const remote = response.save ? parseGameSaveWithMetadata(response.save) : null;
     if (remote) {
-      const offlineApplied = loadSnapshotWithOfflineProgress(remote.snapshot, remote.savedAt);
+      const offlineApplied = loadSnapshotWithOfflineProgress(remote.snapshot, remote.savedAt, session.userId);
       if (offlineApplied) void saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
       return true;
     }
