@@ -21,8 +21,7 @@ export class GameSaveRepository {
       if (hasEmbeddedProject) {
         const migrated = { ...value, data: { ...value.data } };
         delete migrated.data.project;
-        projects.save(ownerKey, parsed.snapshot.project);
-        this.storage.write(KEY, JSON.stringify(migrated));
+        if (projects.save(ownerKey, parsed.snapshot.project)) this.storage.write(KEY, JSON.stringify(migrated));
         return parsed;
       }
       const project = projects.load(ownerKey);

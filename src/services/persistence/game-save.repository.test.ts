@@ -30,6 +30,20 @@ describe('GameSaveRepository', () => {
     expect(repository.load()?.snapshot.project.layers.frontend.progress).toBe(250);
   });
 
+  it('conserva el project incrustado si no puede escribir la entrada separada', () => {
+    const snapshot = createInitialSnapshot();
+    snapshot.project.layers.frontend.progress = 300;
+    const embedded = JSON.stringify(serializeGameSave(snapshot, new Date('2026-01-01T00:00:00.000Z')));
+    const storage = memoryStorage({ 'devtap.game-save': embedded });
+    const originalWrite = storage.write.bind(storage);
+    storage.write = (key, value) => key.startsWith('devtap.project-state') ? false : originalWrite(key, value);
+
+    const loaded = new GameSaveRepository(storage).load();
+
+    expect(loaded?.snapshot.project.layers.frontend.progress).toBe(300);
+    expect(storage.data['devtap.game-save']).toContain('"project"');
+  });
+
   it('migra un project incrustado para que clientes v1 puedan leer el guardado base', () => {
     const snapshot = createInitialSnapshot();
     snapshot.project.layers.frontend.progress = 300;
