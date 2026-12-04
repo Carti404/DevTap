@@ -328,6 +328,22 @@ cicloBoost = 360 segundos desde la activación
 
 El boost multiplica monedas por tap y producción en sesión. No multiplica XP, Bits ni progreso offline.
 
+## Capa frontend del proyecto inicial
+
+La primera capa del proyecto usa trabajo de construcción independiente de las monedas. Solo los taps activos la avanzan; la producción pasiva y el progreso offline no construyen interfaz.
+
+```text
+trabajoFrontendTotal = 1000 unidades
+trabajoFrontendPorTap = max(1, floor(poderBaseTap * multiplicadorMejoraTap * multiplicadorCombo))
+progresoFrontend = min(100%, trabajoFrontendAcumulado / trabajoFrontendTotal)
+```
+
+Críticos, boost, uptime y monedas generadas no aumentan directamente el trabajo de frontend. Las mejoras de poder por tap y los combos sí aceleran la construcción porque representan escribir más y mejor código.
+
+La simulación visual de la página aparece progresivamente: navegación desde 10%, hero desde 35%, primera tarjeta desde 60% y segunda tarjeta desde 85%.
+
+Compatibilidad de guardado: los clientes actuales solicitan `schema=2` al endpoint de guardado. Los clientes v1 reciben el guardado sin el campo aditivo `project`; si sobrescriben su partida, el servidor conserva el progreso de proyecto ya existente.
+
 ---
 
 # 7. Uptime de servidores

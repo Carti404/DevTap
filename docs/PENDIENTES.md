@@ -6,6 +6,8 @@
 - [x] Progreso offline base aplicado al cargar la partida.
 - [ ] Pantalla de bienvenida detallada para progreso offline.
 - [x] Efecto real del botón de boost (x2 monedas por 60 s, ciclo de 6 min).
+- [x] Capa Frontend inicial del proyecto: barra larga, avance por taps y simulación visual de la página.
+- [ ] Capas Backend, Base de datos y CI/CD del proyecto inicial.
 
 ## Integraciones
 - [x] Cliente de autenticación real (backend Fastify + cookies HttpOnly).

@@ -58,6 +58,36 @@ describe('backend auth y guardado', () => {
     await app.close();
   });
 
+  it('oculta project a clientes v1 y lo conserva cuando sobrescriben el guardado', async () => {
+    const app = await makeApp();
+    const created = await register(app);
+    const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
+    const ownerId = created.json().data.user.id;
+    const project = {
+      activeLayer: 'frontend',
+      layers: {
+        frontend: { progress: 250, status: 'active' },
+        backend: { progress: 0, status: 'locked' },
+        database: { progress: 0, status: 'locked' },
+        cicd: { progress: 0, status: 'locked' },
+      },
+    };
+    const withProject = { version: 1, savedAt: new Date().toISOString(), ownerId, data: { ...SNAPSHOT, project } };
+    await app.inject({ method: 'PUT', url: '/api/save?schema=2', cookies: { devtap_session: cookie }, payload: withProject });
+
+    const legacyRead = await app.inject({ method: 'GET', url: '/api/save', cookies: { devtap_session: cookie } });
+    expect(legacyRead.json().data.save.data.project).toBeUndefined();
+    const modernRead = await app.inject({ method: 'GET', url: '/api/save?schema=2', cookies: { devtap_session: cookie } });
+    expect(modernRead.json().data.save.data.project.layers.frontend.progress).toBe(250);
+
+    const legacyWrite = { version: 1, savedAt: new Date().toISOString(), ownerId, data: { ...SNAPSHOT, coins: '150' } };
+    await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: legacyWrite });
+    const reread = await app.inject({ method: 'GET', url: '/api/save?schema=2', cookies: { devtap_session: cookie } });
+    expect(reread.json().data.save.data.coins).toBe('150');
+    expect(reread.json().data.save.data.project.layers.frontend.progress).toBe(250);
+    await app.close();
+  });
+
   it('devuelve 400 genérico cuando el registro tiene datos inválidos', async () => {
     const app = await makeApp();
     const result = await app.inject({ method: 'POST', url: '/api/auth/register', payload: {} });

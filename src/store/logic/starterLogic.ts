@@ -13,6 +13,7 @@ import { BOOST_CYCLE_MS, BOOST_DURATION_MS, boostMultiplier } from '../../core/b
 import { bugCoinReward, bugDamage, bugMaxHp, bugTimeLimitMs, bugVariant, bugXpReward, nextBugDelayMs } from '../../core/bugs/bugs';
 import { OFFLINE_MINIMUM_SECONDS, OFFLINE_MINUTES_STAT_CAP, OFFLINE_SECONDS_PER_UPGRADE, calculateOfflineProgress } from '../../core/offline/offline';
 import { getCareerLevel } from '../../core/progression/progression';
+import { applyProjectWork, projectWorkForTap } from '../../core/project/project';
 import { formatDuration, formatShort } from '../../core/shared/format';
 import type { UpgradeId } from '../../core/catalog/upgrades.catalog';
 import type { GameEvent } from '../gameEvents';
@@ -99,7 +100,10 @@ export const starterLogic: GameLogic = {
     const multiplier = Math.floor(result.comboMultiplier.toNumber());
     const prevMultiplier = Math.floor(comboMultiplier(state.comboCount).toNumber());
     const dropped = ctx.random() < BITS_DROP_CHANCE;
+    const tapPower = tapPowerBase(before.level).mul(tapMultiplier(state)).toNumber();
+    const projectResult = applyProjectWork(state.project, state.project.activeLayer, projectWorkForTap(tapPower, result.comboMultiplier.toNumber()));
 
+    if (projectResult.completed) events.push({ type: 'projectLayerCompleted', layer: state.project.activeLayer });
     if (multiplier > prevMultiplier && state.comboExpiresAt > ctx.now) events.push({ type: 'comboUp', multiplier });
     if (after.level > before.level) events.push({ type: 'levelUp', level: after.level, title: after.title });
     if (dropped) events.push({ type: 'btcDrop', amount: BITS_DROP_AMOUNT });
@@ -113,6 +117,7 @@ export const starterLogic: GameLogic = {
         comboExpiresAt: ctx.now + COMBO_WINDOW_MS,
         bug,
         nextBugAt,
+        project: projectResult.project,
         stats: {
           ...state.stats,
           taps: state.stats.taps + 1,

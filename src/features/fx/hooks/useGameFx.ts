@@ -76,6 +76,11 @@ function react(event: GameEvent): void {
         return toast(`Boost disponible en ${formatDuration((event.remainingMs ?? 0) / 1000)}`, 'warning');
       }
       return toast('Boost terminado', 'message');
+    case 'projectLayerCompleted':
+      sfx.play('levelUp');
+      haptics.cue('success');
+      fxBridge.burstFrom($('.project-panel'), 'reveal');
+      return toast('¡Frontend completado! La interfaz ya cobró vida', 'success');
     case 'offlineProgress':
       sfx.play('coin');
       haptics.cue('success');

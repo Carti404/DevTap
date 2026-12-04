@@ -7,6 +7,20 @@ const keycap = z.enum(['code', 'prompt', 'coffee', 'braces', 'bug', 'duck', 'clo
 const nodeStatus = z.enum(['ok', 'idle', 'down', 'locked']);
 const isoDate = z.string().max(40).refine((value) => Number.isFinite(Date.parse(value)));
 
+const projectLayer = z.object({
+  progress: smallInt.max(1000),
+  status: z.enum(['locked', 'active', 'complete']),
+}).strict();
+const project = z.object({
+  activeLayer: z.enum(['frontend', 'backend', 'database', 'cicd']),
+  layers: z.object({
+    frontend: projectLayer,
+    backend: projectLayer,
+    database: projectLayer,
+    cicd: projectLayer,
+  }).strict(),
+}).strict();
+
 export const gameSnapshotSchema = z.object({
   coins: decimalString,
   btc: decimalString,
@@ -44,6 +58,7 @@ export const gameSnapshotSchema = z.object({
     variant: z.enum(['mite', 'beetle', 'worm']).optional(),
   }).strict().nullable(),
   nextBugAt: timestamp,
+  project: project.optional(),
 }).strict().refine((snapshot) => snapshot.ownedKeys.length === new Set(snapshot.ownedKeys).size);
 
 export const saveEnvelopeSchema = z.object({

@@ -19,6 +19,30 @@ describe('starterLogic', () => {
     expect(state.comboCount).toBe(5);
   });
 
+  it('un tap avanza la capa frontend del proyecto', () => {
+    const state = createInitialSnapshot();
+    const { patch } = starterLogic.tap(state, 'code', ctx);
+
+    expect(patch.project?.layers.frontend.progress).toBe(1);
+    expect(patch.project?.layers.frontend.status).toBe('active');
+  });
+
+  it('completa frontend y emite celebración al llegar al trabajo requerido', () => {
+    const initial = createInitialSnapshot();
+    const state = {
+      ...initial,
+      project: {
+        ...initial.project,
+        layers: { ...initial.project.layers, frontend: { progress: 999, status: 'active' as const } },
+      },
+    };
+    const { patch, events } = starterLogic.tap(state, 'code', ctx);
+
+    expect(patch.project?.layers.frontend.progress).toBe(1000);
+    expect(patch.project?.layers.frontend.status).toBe('complete');
+    expect(events.some((event) => event.type === 'projectLayerCompleted' && event.layer === 'frontend')).toBe(true);
+  });
+
   it('no compra una mejora sin fondos', () => {
     const state = createInitialSnapshot();
     const { patch } = starterLogic.buyUpgrade(state, 'tap-power', ctx);

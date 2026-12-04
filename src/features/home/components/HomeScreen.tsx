@@ -5,6 +5,7 @@ import { useGameStore } from '../../../store/gameStore';
 import { useUiStore } from '../../../store/uiStore';
 import { useComboHeat } from '../../fx/hooks/useComboHeat';
 import { PlayKeys } from '../../keyboard/components/PlayKeys';
+import { ProjectPanel } from '../../project/components/ProjectPanel';
 import { ComboBubble } from '../../terminal/components/ComboBubble';
 import { Terminal } from '../../terminal/components/Terminal';
 
@@ -27,6 +28,7 @@ export function HomeScreen() {
 
   return (
     <section className="panel-stage home" aria-label="Inicio">
+      <ProjectPanel />
       <Terminal heat={comboHeat} />
       <div className="action-row" data-in>
         <IconButton label="Logros" shape="round" tone="soft" onClick={() => openOverlay('logros')}>
