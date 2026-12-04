@@ -1,5 +1,5 @@
 import { env } from '../config/env';
-import { getGameSave, putGameSave } from '../services/api/endpoints/save.endpoints';
+import { SAVE_SCHEMA_VERSION, getGameSave, putGameSave } from '../services/api/endpoints/save.endpoints';
 import { parseGameSave, parseGameSaveWithMetadata, serializeGameSave } from '../services/api/mappers/game-save.mapper';
 import { BoostStateRepository } from '../services/persistence/boost-state.repository';
 import { GameSaveRepository } from '../services/persistence/game-save.repository';
@@ -47,6 +47,7 @@ export function snapshotFromGameState(state: GameState): GameSnapshot {
     nextBugAt: state.nextBugAt,
     boostExpiresAt: state.boostExpiresAt,
     boostCooldownUntil: state.boostCooldownUntil,
+    project: state.project,
   };
 }
 
@@ -137,5 +138,5 @@ export function beaconAccountProgress(session: AuthSession): boolean {
   const envelope = serializeGameSave(snapshotFromGameState(useGameStore.getState()), new Date(), session.userId);
   const body = new Blob([JSON.stringify(envelope)], { type: 'application/json' });
   const base = env.apiBaseUrl.replace(/\/$/, '');
-  return navigator.sendBeacon(`${base}/api/save`, body);
+  return navigator.sendBeacon(`${base}/api/save?schema=${SAVE_SCHEMA_VERSION}`, body);
 }

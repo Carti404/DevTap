@@ -1,4 +1,5 @@
 import Decimal from 'decimal.js';
+import { createInitialProject } from '../core/project/project';
 import type { GameSnapshot } from './game.types';
 
 /** Partida nueva. La lógica definitiva puede sustituirla al cargar un guardado. */
@@ -18,6 +19,7 @@ export function createInitialSnapshot(): GameSnapshot {
     nextBugAt: 0,
     boostExpiresAt: 0,
     boostCooldownUntil: 0,
+    project: createInitialProject(),
   };
 }
 

@@ -101,10 +101,34 @@ test('tap suma monedas, enciende combo y flamas limpias sin oscurecer', async ({
   await expect(page.locator('.play-key.is-burning')).toHaveCount(2);
   await expect(page.locator('.combo-fire')).toHaveCount(1);
   await expect(page.locator('.term--alive')).toBeVisible();
+  await expect(page.getByTestId('frontend-progress-label')).not.toHaveText('0%');
   await expect(page.locator('.fx-fire').first()).toBeVisible();
   await expect(page.locator('.fx-word-rainbow').first()).toBeVisible();
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${OUT}/combo-burning-dark.png` });
+});
+
+test('frontend casi completo termina y muestra la interfaz simulada', async ({ page }) => {
+  const initial = createInitialSnapshot();
+  const snapshot = {
+    ...initial,
+    project: {
+      ...initial.project,
+      layers: { ...initial.project.layers, frontend: { progress: 990, status: 'active' as const } },
+    },
+  };
+  const envelope = serializeGameSave(snapshot, new Date());
+  await page.addInitScript((save) => {
+    localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' }));
+    localStorage.setItem('devtap.game-save', JSON.stringify(save));
+  }, envelope);
+
+  await page.goto('/#/home');
+  for (let i = 0; i < 12; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
+  await expect(page.getByText('¡Felicidades! Tu primera interfaz está lista.')).toBeVisible();
+  await expect(page.getByTestId('frontend-progress-label')).toHaveText('100%');
+  await expect(page.locator('.mini-browser')).toBeVisible();
+  await page.screenshot({ path: `${OUT}/frontend-complete.png` });
 });
 
 test('home muestra el bug activo y las teclas reducen su vida', async ({ page }) => {
@@ -115,6 +139,19 @@ test('home muestra el bug activo y las teclas reducen su vida', async ({ page })
   for (let i = 0; i < 4; i += 1) await page.getByTestId('key-code').dispatchEvent('pointerdown', { clientX: 100, clientY: 700 });
   await expect(page.locator('.bug-hp')).not.toHaveText(before ?? '');
   await page.screenshot({ path: `${OUT}/bug-encounter.png` });
+});
+
+test('ventanas bajas conservan terminal legible y permiten desplazarse', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 480 });
+  await page.addInitScript(() => localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' })));
+  await page.goto('/#/home');
+
+  const terminal = await page.locator('.term').boundingBox();
+  expect(terminal?.height).toBeGreaterThanOrEqual(180);
+  const scroll = await page.locator('.shell').evaluate((node) => ({ client: node.clientHeight, scroll: node.scrollHeight }));
+  expect(scroll.scroll).toBeGreaterThan(scroll.client);
+  await page.locator('.shell').evaluate((node) => { node.scrollTop = node.scrollHeight; });
+  await expect(page.getByTestId('key-code')).toBeInViewport();
 });
 
 test('escritorio: marco de teléfono centrado', async ({ page }) => {

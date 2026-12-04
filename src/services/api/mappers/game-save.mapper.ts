@@ -4,6 +4,7 @@ import type { KeycapId } from '../../../core/catalog/keycaps.catalog';
 import type { NodeId, NodeStatus } from '../../../core/catalog/network.catalog';
 import type { UpgradeId } from '../../../core/catalog/upgrades.catalog';
 import type { GameSaveDto, GameSnapshotDto } from '../../../contracts/dtos/save/game-save.dto';
+import { PROJECT_LAYER_REQUIRED_WORK, createInitialProject } from '../../../core/project/project';
 import type { GameSnapshot } from '../../../store/game.types';
 
 const decimalString = z.string().max(80).regex(/^\d+(\.\d+)?([eE][+-]?\d+)?$/);
@@ -11,6 +12,24 @@ const smallInt = z.number().int().min(0).max(1_000_000);
 const timestamp = z.number().int().min(0).max(4_102_444_800_000);
 const keycap = z.enum(['code', 'prompt', 'coffee', 'braces', 'bug', 'duck', 'cloud', 'bolt']);
 const nodeStatus = z.enum(['ok', 'idle', 'down', 'locked']);
+
+const projectLayerSchema = z.object({
+  progress: smallInt.max(PROJECT_LAYER_REQUIRED_WORK),
+  status: z.enum(['locked', 'active', 'complete']),
+}).strict().refine((layer) => {
+  if (layer.status === 'complete') return layer.progress === PROJECT_LAYER_REQUIRED_WORK;
+  if (layer.status === 'active') return layer.progress < PROJECT_LAYER_REQUIRED_WORK;
+  return layer.progress === 0;
+});
+const projectSchema = z.object({
+  activeLayer: z.enum(['frontend', 'backend', 'database', 'cicd']),
+  layers: z.object({
+    frontend: projectLayerSchema,
+    backend: projectLayerSchema,
+    database: projectLayerSchema,
+    cicd: projectLayerSchema,
+  }).strict(),
+}).strict();
 
 const snapshotSchema = z.object({
   coins: decimalString,
@@ -43,6 +62,7 @@ const snapshotSchema = z.object({
     variant: z.enum(['mite', 'beetle', 'worm']).optional(),
   }).strict().nullable(),
   nextBugAt: timestamp,
+  project: projectSchema.optional(),
   boostExpiresAt: timestamp.optional(),
   boostCooldownUntil: timestamp.optional(),
 }).strict();
@@ -64,6 +84,15 @@ export function serializeGameSnapshot(snapshot: GameSnapshot): GameSnapshotDto {
     stats: { ...snapshot.stats },
     bug: snapshot.bug ? { ...snapshot.bug } : null,
     nextBugAt: snapshot.nextBugAt,
+    project: {
+      activeLayer: snapshot.project.activeLayer,
+      layers: {
+        frontend: { ...snapshot.project.layers.frontend },
+        backend: { ...snapshot.project.layers.backend },
+        database: { ...snapshot.project.layers.database },
+        cicd: { ...snapshot.project.layers.cicd },
+      },
+    },
   };
 }
 
@@ -85,6 +114,15 @@ function snapshotFromDto(dto: SnapshotPayload): GameSnapshot {
     nextBugAt: dto.nextBugAt,
     boostExpiresAt: dto.boostExpiresAt ?? 0,
     boostCooldownUntil: dto.boostCooldownUntil ?? 0,
+    project: dto.project ? {
+      activeLayer: dto.project.activeLayer,
+      layers: {
+        frontend: { ...dto.project.layers.frontend },
+        backend: { ...dto.project.layers.backend },
+        database: { ...dto.project.layers.database },
+        cicd: { ...dto.project.layers.cicd },
+      },
+    } : createInitialProject(),
   };
 }
 

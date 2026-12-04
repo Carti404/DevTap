@@ -59,6 +59,14 @@ h1, h2, h3 { margin: 0; }
   }
 }
 
+/* Ventanas bajas: el contenido puede desplazarse en lugar de aplastar la terminal. */
+@media (max-height: 620px) {
+  .shell { overflow-y: auto; scrollbar-width: none; }
+  .shell::-webkit-scrollbar { display: none; }
+  .screen-host, .home { flex: 0 0 auto; }
+  .home .term-wrap { flex: 0 0 190px; }
+}
+
 /* Movimiento reducido (sistema o ajuste del juego): sin transiciones ni parpadeos. */
 html[data-motion=reduced] *, html[data-motion=reduced] *::before, html[data-motion=reduced] *::after {
   animation-duration: 0.001ms !important;

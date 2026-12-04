@@ -13,6 +13,7 @@ describe('game-save mapper', () => {
     expect(restored?.coins.toString()).toBe('123.45');
     expect(restored?.xp.toString()).toBe('67');
     expect(restored?.equippedKeys).toEqual(snapshot.equippedKeys);
+    expect(restored?.project.layers.frontend.status).toBe('active');
   });
 
   it('acepta guardados anteriores sin boost y conserva savedAt', () => {
@@ -20,11 +21,21 @@ describe('game-save mapper', () => {
     const data = envelope.data as Record<string, unknown>;
     expect(data).not.toHaveProperty('boostExpiresAt');
     expect(data).not.toHaveProperty('boostCooldownUntil');
+    delete data.project;
 
     const restored = parseGameSaveWithMetadata(envelope);
     expect(restored?.savedAt).toBe('2026-01-01T00:00:00.000Z');
     expect(restored?.snapshot.boostExpiresAt).toBe(0);
     expect(restored?.snapshot.boostCooldownUntil).toBe(0);
+    expect(restored?.snapshot.project.layers.frontend.progress).toBe(0);
+  });
+
+  it('rechaza una capa marcada como completa sin el trabajo requerido', () => {
+    const envelope = JSON.parse(JSON.stringify(serializeGameSave(createInitialSnapshot()))) as Record<string, unknown>;
+    const data = envelope.data as { project: { layers: { frontend: { progress: number; status: string } } } };
+    data.project.layers.frontend = { progress: 999, status: 'complete' };
+
+    expect(parseGameSave(envelope)).toBeNull();
   });
 
   it('rechaza datos corruptos o niveles fuera de rango', () => {

@@ -7,6 +7,16 @@ export interface BugEncounterDto {
   variant?: 'mite' | 'beetle' | 'worm';
 }
 
+export interface ProjectLayerDto {
+  progress: number;
+  status: 'locked' | 'active' | 'complete';
+}
+
+export interface ProjectDto {
+  activeLayer: 'frontend' | 'backend' | 'database' | 'cicd';
+  layers: Record<'frontend' | 'backend' | 'database' | 'cicd', ProjectLayerDto>;
+}
+
 export interface GameSnapshotDto {
   coins: string;
   btc: string;
@@ -27,6 +37,7 @@ export interface GameSnapshotDto {
   };
   bug: BugEncounterDto | null;
   nextBugAt: number;
+  project?: ProjectDto;
 }
 
 export type GameSaveDto = SaveEnvelope<GameSnapshotDto>;

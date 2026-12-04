@@ -1,6 +1,7 @@
 import type Decimal from 'decimal.js';
 import type { KeycapId, Rarity } from '../core/catalog/keycaps.catalog';
 import type { NodeId } from '../core/catalog/network.catalog';
+import type { ProjectLayerId } from '../core/project/project';
 import type { ScreenPoint } from './game.types';
 
 /**
@@ -19,7 +20,8 @@ export type GameEvent =
   | { type: 'equip'; keyId: KeycapId; slot: 0 | 1 }
   | { type: 'bug'; phase: 'spawn' | 'fixed' | 'failed'; rewardCoins?: Decimal; rewardXp?: Decimal }
   | { type: 'boost'; phase: 'activated' | 'expired' | 'cooldown' | 'active'; remainingMs?: number }
-  | { type: 'offlineProgress'; coins: Decimal; minutes: number };
+  | { type: 'offlineProgress'; coins: Decimal; minutes: number }
+  | { type: 'projectLayerCompleted'; layer: ProjectLayerId };
 
 type Listener = (event: GameEvent) => void;
 
