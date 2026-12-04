@@ -5,6 +5,7 @@ import { useGameStore } from '../../store/gameStore';
 import {
   beaconAccountProgress,
   clearProgressHydration,
+  hasGuestSaveSince,
   hydrateProgress,
   isProgressHydrated,
   markProgressHydrated,
@@ -86,9 +87,10 @@ export function useProgressPersistence(): void {
 
       if (document.visibilityState !== 'hidden') {
         if (!hydrated || hiddenAt.current === null || !current) return;
-        const elapsedSeconds = Math.max(0, (Date.now() - hiddenAt.current) / 1000);
+        const hiddenSince = hiddenAt.current;
+        const elapsedSeconds = Math.max(0, (Date.now() - hiddenSince) / 1000);
         hiddenAt.current = null;
-        if (current.kind === 'guest') {
+        if (current.kind === 'guest' && hasGuestSaveSince(hiddenSince)) {
           dirty.current = false;
           void hydrateProgress(current);
           return;
