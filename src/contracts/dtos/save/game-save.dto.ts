@@ -27,8 +27,6 @@ export interface GameSnapshotDto {
   };
   bug: BugEncounterDto | null;
   nextBugAt: number;
-  boostExpiresAt?: number;
-  boostCooldownUntil?: number;
 }
 
 export type GameSaveDto = SaveEnvelope<GameSnapshotDto>;

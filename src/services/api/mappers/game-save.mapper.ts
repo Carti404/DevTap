@@ -64,8 +64,6 @@ export function serializeGameSnapshot(snapshot: GameSnapshot): GameSnapshotDto {
     stats: { ...snapshot.stats },
     bug: snapshot.bug ? { ...snapshot.bug } : null,
     nextBugAt: snapshot.nextBugAt,
-    boostExpiresAt: snapshot.boostExpiresAt,
-    boostCooldownUntil: snapshot.boostCooldownUntil,
   };
 }
 

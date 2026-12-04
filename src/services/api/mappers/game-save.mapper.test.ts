@@ -18,8 +18,8 @@ describe('game-save mapper', () => {
   it('acepta guardados anteriores sin boost y conserva savedAt', () => {
     const envelope = serializeGameSave(createInitialSnapshot(), new Date('2026-01-01T00:00:00.000Z')) as unknown as Record<string, unknown>;
     const data = envelope.data as Record<string, unknown>;
-    delete data.boostExpiresAt;
-    delete data.boostCooldownUntil;
+    expect(data).not.toHaveProperty('boostExpiresAt');
+    expect(data).not.toHaveProperty('boostCooldownUntil');
 
     const restored = parseGameSaveWithMetadata(envelope);
     expect(restored?.savedAt).toBe('2026-01-01T00:00:00.000Z');
