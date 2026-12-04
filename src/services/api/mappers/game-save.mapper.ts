@@ -67,7 +67,9 @@ export function serializeGameSnapshot(snapshot: GameSnapshot): GameSnapshotDto {
   };
 }
 
-function snapshotFromDto(dto: GameSnapshotDto): GameSnapshot {
+type SnapshotPayload = z.infer<typeof snapshotSchema>;
+
+function snapshotFromDto(dto: SnapshotPayload): GameSnapshot {
   return {
     coins: new Decimal(dto.coins),
     btc: new Decimal(dto.btc),
@@ -95,7 +97,7 @@ export function parseGameSaveWithMetadata(value: unknown): { snapshot: GameSnaps
   const parsed = envelopeSchema.safeParse(value);
   const savedMs = parsed.success ? Date.parse(parsed.data.savedAt) : Number.NaN;
   if (!parsed.success || !Number.isFinite(savedMs) || savedMs < 0) return null;
-  return { snapshot: snapshotFromDto(parsed.data.data as GameSnapshotDto), savedAt: parsed.data.savedAt };
+  return { snapshot: snapshotFromDto(parsed.data.data), savedAt: parsed.data.savedAt };
 }
 
 export function serializeGameSave(snapshot: GameSnapshot, savedAt = new Date(), ownerId?: string): GameSaveDto {
