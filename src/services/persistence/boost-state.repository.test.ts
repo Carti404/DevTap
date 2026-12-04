@@ -20,8 +20,10 @@ describe('BoostStateRepository', () => {
     const repository = new BoostStateRepository(storage);
     repository.save('guest', { expiresAt: 1000, cooldownUntil: 2000 });
 
+    repository.save('other-user', { expiresAt: 3000, cooldownUntil: 4000 });
+
     expect(new BoostStateRepository(storage).load('guest')).toEqual({ expiresAt: 1000, cooldownUntil: 2000 });
-    expect(new BoostStateRepository(storage).load('other-user')).toBeNull();
+    expect(new BoostStateRepository(storage).load('other-user')).toEqual({ expiresAt: 3000, cooldownUntil: 4000 });
   });
 
   it('rechaza datos corruptos', () => {
