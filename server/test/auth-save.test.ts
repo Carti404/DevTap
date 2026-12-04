@@ -106,6 +106,25 @@ describe('backend auth y guardado', () => {
     await app.close();
   });
 
+  it('limita saltos de minutos offline imposibles sin descartar el guardado reciente', async () => {
+    const app = await makeApp();
+    const created = await register(app);
+    const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
+    const ownerId = created.json().data.user.id;
+    const envelope = { version: 1, savedAt: new Date().toISOString(), ownerId, data: SNAPSHOT };
+    await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: envelope });
+
+    const manipulated = {
+      ...envelope,
+      savedAt: new Date().toISOString(),
+      data: { ...SNAPSHOT, stats: { ...SNAPSHOT.stats, offlineMinutes: 20 } },
+    };
+    const result = await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: manipulated });
+    expect(result.statusCode).toBe(200);
+    expect(result.json().data.envelope.data.stats.offlineMinutes).toBe(0);
+    await app.close();
+  });
+
   it('rechaza savedAt demasiado futuro para limitar manipulación de conflictos', async () => {
     const app = await makeApp();
     const created = await register(app);

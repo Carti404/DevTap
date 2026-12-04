@@ -1,5 +1,5 @@
 import type { GameSnapshot } from '../../store/game.types';
-import { parseGameSave, serializeGameSave } from '../api/mappers/game-save.mapper';
+import { parseGameSaveWithMetadata, serializeGameSave } from '../api/mappers/game-save.mapper';
 import { WebKeyValueStorage, type KeyValueStorage } from './key-value.storage';
 
 const KEY = 'devtap.game-save';
@@ -8,17 +8,17 @@ const KEY = 'devtap.game-save';
 export class GameSaveRepository {
   constructor(private readonly storage: KeyValueStorage = new WebKeyValueStorage()) {}
 
-  load(): GameSnapshot | null {
+  load(): { snapshot: GameSnapshot; savedAt: string } | null {
     const raw = this.storage.read(KEY);
     if (!raw) return null;
     try {
-      return parseGameSave(JSON.parse(raw));
+      return parseGameSaveWithMetadata(JSON.parse(raw));
     } catch {
       return null;
     }
   }
 
-  save(snapshot: GameSnapshot): void {
-    this.storage.write(KEY, JSON.stringify(serializeGameSave(snapshot)));
+  save(snapshot: GameSnapshot): boolean {
+    return this.storage.write(KEY, JSON.stringify(serializeGameSave(snapshot)));
   }
 }

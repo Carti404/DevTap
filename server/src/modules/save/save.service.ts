@@ -24,9 +24,19 @@ export class SaveService {
     const incoming = parsed.data;
     if (incoming.ownerId !== userId) throw badRequest('El guardado pertenece a otra cuenta');
     if (Date.parse(incoming.savedAt) > this.now().getTime() + 5 * 60 * 1000) throw badRequest('savedAt no puede estar en el futuro');
-    const current = this.get(userId);
+    const currentRecord = this.repository.findRecordByUser(userId);
+    const current = currentRecord ? this.get(userId) : null;
     if (current && Date.parse(incoming.savedAt) < Date.parse(current.savedAt)) {
       return { status: 'conflict', envelope: current };
+    }
+    if (current && currentRecord) {
+      const previousMinutes = current.data.stats.offlineMinutes;
+      const nextMinutes = incoming.data.stats.offlineMinutes;
+      const elapsedSeconds = Math.max(0, (this.now().getTime() - Date.parse(currentRecord.serverUpdatedAt)) / 1000);
+      if (nextMinutes > previousMinutes) {
+        const maxMinutes = previousMinutes + Math.floor((elapsedSeconds + 5) / 60);
+        incoming.data.stats.offlineMinutes = Math.min(nextMinutes, maxMinutes);
+      }
     }
     this.repository.upsert(userId, incoming, this.now().toISOString());
     return { status: 'saved', envelope: incoming };

@@ -16,6 +16,8 @@ export function createInitialSnapshot(): GameSnapshot {
     stats: { taps: 0, crits: 0, bugsFixed: 0, bestCombo: 0, round: 1, offlineMinutes: 0 },
     bug: null,
     nextBugAt: 0,
+    boostExpiresAt: 0,
+    boostCooldownUntil: 0,
   };
 }
 

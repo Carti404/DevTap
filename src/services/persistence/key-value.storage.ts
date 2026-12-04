@@ -1,7 +1,7 @@
 /** Almacenamiento clave-valor mínimo. No es seguro: nunca guardar secretos ni datos personales. */
 export interface KeyValueStorage {
   read(key: string): string | null;
-  write(key: string, value: string): void;
+  write(key: string, value: string): boolean;
 }
 
 export class WebKeyValueStorage implements KeyValueStorage {
@@ -13,11 +13,12 @@ export class WebKeyValueStorage implements KeyValueStorage {
     }
   }
 
-  write(key: string, value: string): void {
+  write(key: string, value: string): boolean {
     try {
       window.localStorage.setItem(key, value);
+      return true;
     } catch {
-      // Modo privado o cuota llena: el ajuste vive solo en memoria esta sesión.
+      return false;
     }
   }
 }

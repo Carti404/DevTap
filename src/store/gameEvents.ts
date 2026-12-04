@@ -17,7 +17,9 @@ export type GameEvent =
   | { type: 'nodeOnline'; id: NodeId }
   | { type: 'packOpened'; keyId: KeycapId; rarity: Rarity; isNew: boolean }
   | { type: 'equip'; keyId: KeycapId; slot: 0 | 1 }
-  | { type: 'bug'; phase: 'spawn' | 'fixed' | 'failed'; rewardCoins?: Decimal; rewardXp?: Decimal };
+  | { type: 'bug'; phase: 'spawn' | 'fixed' | 'failed'; rewardCoins?: Decimal; rewardXp?: Decimal }
+  | { type: 'boost'; phase: 'activated' | 'expired' | 'cooldown' | 'active'; remainingMs?: number }
+  | { type: 'offlineProgress'; coins: Decimal; minutes: number };
 
 type Listener = (event: GameEvent) => void;
 

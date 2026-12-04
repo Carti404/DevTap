@@ -287,6 +287,8 @@ monedasPorSegundoEnSesion = monedasPorSegundo * multiplicadorUptime
 
 El cálculo offline no incluye combo ni uptime. Esto evita explotar estados temporales justo antes de cerrar el juego.
 
+En guardados de cuenta, el servidor limita el incremento de `offlineMinutes` según el tiempo transcurrido desde la última escritura registrada en servidor. Si hay conflicto, el guardado más reciente prevalece y solo se corrige ese contador. La primera migración desde un cliente sin historial se acepta como estado inicial.
+
 ```text
 segundosValidosOffline = min(segundosDesconectado, limiteOfflineSegundos)
 
@@ -301,7 +303,30 @@ Valores base:
 ```text
 limiteOfflineBase = 1800 segundos       # 30 minutos
 eficienciaOfflineBase = 0.50            # 50%
+bonusTiempoOfflinePorNivel = 300 segundos # +5 minutos por nivel de Tiempo offline
+limiteOfflineMaximo = 28800 segundos    # 8 horas
 ```
+
+La mejora temporal **Tiempo offline** aumenta el tope de acumulación:
+
+```text
+limiteOfflineSegundos = min(
+    limiteOfflineMaximo,
+    limiteOfflineBase + nivelTiempoOffline * bonusTiempoOfflinePorNivel
+)
+```
+
+## Boost temporal inicial
+
+Mientras no exista monetización recompensada, el boost usa un ciclo de disponibilidad:
+
+```text
+duracionBoost = 60 segundos
+multiplicadorBoost = x2 monedas
+cicloBoost = 360 segundos desde la activación
+```
+
+El boost multiplica monedas por tap y producción en sesión. No multiplica XP, Bits ni progreso offline.
 
 ---
 

@@ -1,13 +1,17 @@
 import { env } from '../config/env';
 import { getGameSave, putGameSave } from '../services/api/endpoints/save.endpoints';
-import { parseGameSave, serializeGameSave } from '../services/api/mappers/game-save.mapper';
+import { parseGameSave, parseGameSaveWithMetadata, serializeGameSave } from '../services/api/mappers/game-save.mapper';
+import { BoostStateRepository } from '../services/persistence/boost-state.repository';
 import { GameSaveRepository } from '../services/persistence/game-save.repository';
 import type { AuthSession } from '../services/auth';
+import { gameEvents } from './gameEvents';
 import { useGameStore, type GameState } from './gameStore';
 import type { GameSnapshot } from './game.types';
+import { activeLogic } from './logic';
 import { createInitialSnapshot } from './initialState';
 
 const localRepository = new GameSaveRepository();
+const boostRepository = new BoostStateRepository();
 let hydratedKey: string | null = null;
 
 export function progressSessionKey(session: AuthSession | null): string {
@@ -41,7 +45,41 @@ export function snapshotFromGameState(state: GameState): GameSnapshot {
     stats: state.stats,
     bug: state.bug,
     nextBugAt: state.nextBugAt,
+    boostExpiresAt: state.boostExpiresAt,
+    boostCooldownUntil: state.boostCooldownUntil,
   };
+}
+
+function boostOwnerKey(ownerId: string | undefined): string {
+  return ownerId ?? 'guest';
+}
+
+function withPersistedBoost(snapshot: GameSnapshot, now: number, ownerId: string | undefined): GameSnapshot {
+  const boost = boostRepository.load(boostOwnerKey(ownerId));
+  if (!boost) return snapshot;
+  return {
+    ...snapshot,
+    boostExpiresAt: boost.expiresAt > now ? boost.expiresAt : 0,
+    boostCooldownUntil: boost.cooldownUntil > now ? boost.cooldownUntil : 0,
+  };
+}
+
+function loadSnapshotWithOfflineProgress(snapshot: GameSnapshot, savedAt: string, ownerId: string | undefined, now = Date.now()): boolean {
+  snapshot = withPersistedBoost(snapshot, now, ownerId);
+  const savedMs = Date.parse(savedAt);
+  const elapsedSeconds = Number.isFinite(savedMs) ? Math.max(0, (now - savedMs) / 1000) : 0;
+  const result = activeLogic.applyOfflineProgress(snapshot, elapsedSeconds);
+  useGameStore.getState().loadSnapshot({ ...snapshot, ...result.patch } as GameSnapshot);
+  if (result.events.length) gameEvents.emit(result.events);
+  return result.events.some((event) => event.type === 'offlineProgress');
+}
+
+export function reloadGuestProgress(): boolean {
+  const local = localRepository.load();
+  if (!local) return false;
+  const offlineApplied = loadSnapshotWithOfflineProgress(local.snapshot, local.savedAt, undefined);
+  if (offlineApplied) saveGuestProgress();
+  return true;
 }
 
 /** Carga el progreso correcto al entrar a una sesión; una cuenta sin nube migra el estado actual. */
@@ -51,17 +89,17 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
     return true;
   }
   if (session.kind === 'guest') {
-    const local = localRepository.load();
-    useGameStore.getState().loadSnapshot(local ?? createInitialSnapshot());
+    if (!reloadGuestProgress()) useGameStore.getState().loadSnapshot(createInitialSnapshot());
     return true;
   }
   if (!session.userId) return false;
 
   try {
     const response = await getGameSave();
-    const remote = response.save ? parseGameSave(response.save) : null;
+    const remote = response.save ? parseGameSaveWithMetadata(response.save) : null;
     if (remote) {
-      useGameStore.getState().loadSnapshot(remote);
+      const offlineApplied = loadSnapshotWithOfflineProgress(remote.snapshot, remote.savedAt, session.userId);
+      if (offlineApplied) void saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
       return true;
     }
   } catch {
@@ -89,8 +127,8 @@ export function saveCurrentAccountProgress(session: AuthSession): Promise<boolea
   return saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
 }
 
-export function saveGuestProgress(): void {
-  localRepository.save(snapshotFromGameState(useGameStore.getState()));
+export function saveGuestProgress(): boolean {
+  return localRepository.save(snapshotFromGameState(useGameStore.getState()));
 }
 
 /** Envío best-effort al ocultar/cerrar la app; usa POST porque sendBeacon no permite PUT. */
