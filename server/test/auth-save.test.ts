@@ -106,6 +106,24 @@ describe('backend auth y guardado', () => {
     await app.close();
   });
 
+  it('rechaza saltos de minutos offline imposibles según el reloj del servidor', async () => {
+    const app = await makeApp();
+    const created = await register(app);
+    const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
+    const ownerId = created.json().data.user.id;
+    const envelope = { version: 1, savedAt: new Date().toISOString(), ownerId, data: SNAPSHOT };
+    await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: envelope });
+
+    const manipulated = {
+      ...envelope,
+      savedAt: new Date().toISOString(),
+      data: { ...SNAPSHOT, stats: { ...SNAPSHOT.stats, offlineMinutes: 20 } },
+    };
+    const result = await app.inject({ method: 'PUT', url: '/api/save', cookies: { devtap_session: cookie }, payload: manipulated });
+    expect(result.statusCode).toBe(400);
+    await app.close();
+  });
+
   it('rechaza savedAt demasiado futuro para limitar manipulación de conflictos', async () => {
     const app = await makeApp();
     const created = await register(app);
