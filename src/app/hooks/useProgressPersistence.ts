@@ -34,6 +34,7 @@ export function useProgressPersistence(): void {
   const restored = useAuthStore((s) => s.restored);
   const hydratedKey = useRef<string | null>(null);
   const dirty = useRef(false);
+  const hiddenAt = useRef<number | null>(null);
 
   useEffect(() => {
     if (!restored || new URLSearchParams(window.location.search).has('demo')) return;
@@ -73,9 +74,22 @@ export function useProgressPersistence(): void {
 
   useEffect(() => {
     const flush = () => {
-      if (document.visibilityState !== 'hidden' || !dirty.current) return;
       const current = useAuthStore.getState().session;
-      if (!current || !isProgressHydrated(current)) return;
+      const hydrated = Boolean(current && isProgressHydrated(current));
+
+      if (document.visibilityState !== 'hidden') {
+        if (!hydrated || hiddenAt.current === null) return;
+        const elapsedSeconds = Math.max(0, (Date.now() - hiddenAt.current) / 1000);
+        hiddenAt.current = null;
+        useGameStore.getState().applyOfflineProgress(elapsedSeconds);
+        dirty.current = false;
+        persistCurrent(dirty);
+        return;
+      }
+
+      if (!hydrated || !current) return;
+      if (hiddenAt.current === null) hiddenAt.current = Date.now();
+      if (!dirty.current) return;
       dirty.current = false;
       if (current.kind === 'account' && !beaconAccountProgress(current)) persistCurrent(dirty);
       if (current.kind === 'guest') saveGuestProgress();

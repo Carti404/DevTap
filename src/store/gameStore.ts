@@ -16,6 +16,7 @@ interface GameActions {
   openPack: (id: PackId) => void;
   equipKey: (keyId: KeycapId) => void;
   activateBoost: () => void;
+  applyOfflineProgress: (elapsedSeconds: number) => void;
   /** Reemplaza el estado completo (cargar guardado, semilla de demo, reinicio). */
   loadSnapshot: (snapshot: GameSnapshot) => void;
 }
@@ -46,6 +47,7 @@ export const useGameStore = create<GameState>((set, get) => {
     openPack: (id) => commit(activeLogic.openPack(get(), id, context())),
     equipKey: (keyId) => commit(activeLogic.equipKey(get(), keyId)),
     activateBoost: () => commit(activeLogic.activateBoost(get(), context())),
+    applyOfflineProgress: (elapsedSeconds) => commit(activeLogic.applyOfflineProgress(get(), elapsedSeconds)),
     loadSnapshot: (snapshot) => set(snapshot),
   };
 });
