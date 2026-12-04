@@ -342,7 +342,7 @@ Críticos, boost, uptime y monedas generadas no aumentan directamente el trabajo
 
 La simulación visual de la página aparece progresivamente: navegación desde 10%, hero desde 35%, primera tarjeta desde 60% y segunda tarjeta desde 85%.
 
-Compatibilidad de guardado: los clientes actuales solicitan `schema=2` al endpoint de guardado. Los clientes v1 reciben el guardado sin el campo aditivo `project`; si sobrescriben su partida, el servidor conserva el progreso de proyecto ya existente.
+Compatibilidad de guardado: los clientes actuales solicitan `schema=2` al endpoint de guardado. Los clientes v1 reciben la nube sin el campo aditivo `project`; si sobrescriben su partida, el servidor conserva el progreso de proyecto ya existente. En invitados, el proyecto se guarda en una entrada local separada para que una pestaña v1 pueda seguir leyendo el guardado base.
 
 ---
 
