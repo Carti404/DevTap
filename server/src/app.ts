@@ -8,11 +8,13 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { ZodError } from 'zod';
 import type { ServerEnv } from './config/env';
 import type { AppDatabase } from './infrastructure/database';
-import type { PasswordResetMailer } from './infrastructure/mailer';
+import type { AuthMailer } from './infrastructure/mail/mail.types';
 import { AuthController } from './modules/auth/auth.controller';
 import { AuthRepository } from './modules/auth/auth.repository';
 import { registerAuthRoutes } from './modules/auth/auth.routes';
 import { AuthService } from './modules/auth/auth.service';
+import { EmailCodeRepository } from './modules/auth/email-code.repository';
+import { EmailCodeService } from './modules/auth/email-code.service';
 import { SaveController } from './modules/save/save.controller';
 import { SaveRepository } from './modules/save/save.repository';
 import { registerSaveRoutes } from './modules/save/save.routes';
@@ -23,7 +25,7 @@ import { requireSession } from './shared/require-session';
 export interface AppDependencies {
   env: ServerEnv;
   db: AppDatabase;
-  mailer: PasswordResetMailer;
+  mailer: AuthMailer;
 }
 
 export async function buildApp({ env, db, mailer }: AppDependencies): Promise<FastifyInstance> {
@@ -41,13 +43,16 @@ export async function buildApp({ env, db, mailer }: AppDependencies): Promise<Fa
   });
 
   const authRepository = new AuthRepository(db);
-  const authService = new AuthService(
-    authRepository,
+  const now = () => new Date();
+  const authService = new AuthService({
+    repository: authRepository,
+    codes: new EmailCodeService(new EmailCodeRepository(db), now),
     mailer,
-    env.appBaseUrl,
-    () => new Date(),
-    (error) => app.log.error({ err: error }, 'No se pudo enviar el correo de recuperación'),
-  );
+    appBaseUrl: env.appBaseUrl,
+    now,
+    // Nunca se registra el código ni el enlace: solo el error de transporte.
+    onMailError: (error) => app.log.error({ err: error }, 'No se pudo enviar un correo de autenticación'),
+  });
   const authController = new AuthController(authService, env.cookieSecure);
   const saveController = new SaveController(new SaveService(new SaveRepository(db)));
 

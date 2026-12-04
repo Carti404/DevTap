@@ -6,6 +6,8 @@ import {
   parseBody,
   registerBodySchema,
   resetPasswordBodySchema,
+  resetPasswordWithCodeBodySchema,
+  verifyEmailBodySchema,
 } from './auth.schemas';
 import { SESSION_COOKIE, clearSessionCookie, setSessionCookie } from './session-cookie';
 
@@ -45,8 +47,26 @@ export class AuthController {
   };
 
   resetPassword = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
-    const body = parseBody(resetPasswordBodySchema, request.body);
-    await this.service.resetPassword(body.token, body.password);
+    const raw = request.body as Record<string, unknown> | null;
+    if (raw && typeof raw === 'object' && 'code' in raw) {
+      const body = parseBody(resetPasswordWithCodeBodySchema, raw);
+      await this.service.resetPasswordWithCode(body.email, body.code, body.password, request.ip);
+    } else {
+      const body = parseBody(resetPasswordBodySchema, raw);
+      await this.service.resetPassword(body.token, body.password);
+    }
     return reply.send({ ok: true, data: { reset: true } });
+  };
+
+  verifyEmail = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
+    const body = parseBody(verifyEmailBodySchema, request.body);
+    const user = this.service.verifyEmail(body.email, body.code, request.ip);
+    return reply.send({ ok: true, data: { user } });
+  };
+
+  resendVerification = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
+    const validated = this.service.validateSession(request.cookies[SESSION_COOKIE]);
+    await this.service.resendVerification(validated.user.id);
+    return reply.code(202).send({ ok: true, data: { accepted: true } });
   };
 }

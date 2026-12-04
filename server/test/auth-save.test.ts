@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app';
 import { loadEnv } from '../src/config/env';
 import { createDatabase } from '../src/infrastructure/database';
-import type { PasswordResetMailer } from '../src/infrastructure/mailer';
+import type { AuthMailer } from '../src/infrastructure/mail/mail.types';
+import { fakeMailer } from './helpers/fake-mailer';
 
 const SNAPSHOT = {
   coins: '120', btc: '1', xp: '80', comboCount: 3, comboExpiresAt: 1000,
@@ -23,7 +24,7 @@ function testEnv() {
   } as NodeJS.ProcessEnv);
 }
 
-async function makeApp(mailer: PasswordResetMailer) {
+async function makeApp(mailer: AuthMailer = fakeMailer().mailer) {
   return buildApp({ env: testEnv(), db: createDatabase(':memory:'), mailer });
 }
 
@@ -37,8 +38,7 @@ async function register(app: Awaited<ReturnType<typeof makeApp>>, email = 'dev@e
 
 describe('backend auth y guardado', () => {
   it('registra, conserva sesión en cookie HttpOnly y guarda progreso por usuario', async () => {
-    const links: string[] = [];
-    const app = await makeApp({ async sendPasswordReset(_email: string, url: string) { links.push(url); } });
+    const app = await makeApp();
     const created = await register(app);
     expect(created.statusCode).toBe(201);
     const cookie = created.cookies.find((item) => item.name === 'devtap_session');
@@ -59,8 +59,7 @@ describe('backend auth y guardado', () => {
   });
 
   it('devuelve 400 genérico cuando el registro tiene datos inválidos', async () => {
-    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
-    const app = await makeApp(mailer);
+    const app = await makeApp();
     const result = await app.inject({ method: 'POST', url: '/api/auth/register', payload: {} });
     expect(result.statusCode).toBe(400);
     expect(result.json().error.code).toBe('validation_failed');
@@ -69,8 +68,7 @@ describe('backend auth y guardado', () => {
   });
 
   it('rechaza credenciales inválidas y endpoints sin sesión', async () => {
-    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
-    const app = await makeApp(mailer);
+    const app = await makeApp();
     await register(app);
     const login = await app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'dev@example.com', password: 'incorrecta' } });
     expect(login.statusCode).toBe(401);
@@ -80,8 +78,7 @@ describe('backend auth y guardado', () => {
   });
 
   it('rechaza un guardado cuyo propietario no coincide con la sesión', async () => {
-    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
-    const app = await makeApp(mailer);
+    const app = await makeApp();
     const created = await register(app);
     const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
     const envelope = {
@@ -96,8 +93,7 @@ describe('backend auth y guardado', () => {
   });
 
   it('resuelve conflicto de guardado conservando el savedAt más reciente', async () => {
-    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
-    const app = await makeApp(mailer);
+    const app = await makeApp();
     const created = await register(app);
     const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
     const ownerId = created.json().data.user.id;
@@ -111,8 +107,7 @@ describe('backend auth y guardado', () => {
   });
 
   it('rechaza savedAt demasiado futuro para limitar manipulación de conflictos', async () => {
-    const mailer = { async sendPasswordReset() { /* correo simulado */ } };
-    const app = await makeApp(mailer);
+    const app = await makeApp();
     const created = await register(app);
     const cookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
     const future = new Date(Date.now() + 60 * 60 * 1000).toISOString();
@@ -127,12 +122,11 @@ describe('backend auth y guardado', () => {
   });
 
   it('consume un enlace de recuperación una sola vez bajo solicitudes concurrentes', async () => {
-    const links: string[] = [];
-    const mailer: PasswordResetMailer = { async sendPasswordReset(_email, url) { links.push(url); } };
-    const app = await makeApp(mailer);
+    const fake = fakeMailer();
+    const app = await makeApp(fake.mailer);
     await register(app);
     await app.inject({ method: 'POST', url: '/api/auth/forgot-password', payload: { email: 'dev@example.com' } });
-    const token = new URL(links[0]).hash.split('token=')[1];
+    const token = new URL(fake.links()[0]).hash.split('token=')[1];
     const [first, second] = await Promise.all([
       app.inject({ method: 'POST', url: '/api/auth/reset-password', payload: { token, password: 'newpassword123' } }),
       app.inject({ method: 'POST', url: '/api/auth/reset-password', payload: { token, password: 'otherpassword123' } }),
@@ -142,15 +136,14 @@ describe('backend auth y guardado', () => {
   });
 
   it('restablece contraseña con token de un solo uso y revoca sesiones', async () => {
-    const links: string[] = [];
-    const mailer: PasswordResetMailer = { async sendPasswordReset(_email, url) { links.push(url); } };
-    const app = await makeApp(mailer);
+    const fake = fakeMailer();
+    const app = await makeApp(fake.mailer);
     const created = await register(app);
     const oldCookie = created.cookies.find((item) => item.name === 'devtap_session')!.value;
     const forgot = await app.inject({ method: 'POST', url: '/api/auth/forgot-password', payload: { email: 'dev@example.com' } });
     expect(forgot.statusCode).toBe(202);
-    expect(links).toHaveLength(1);
-    const token = new URL(links[0]).hash.split('token=')[1];
+    expect(fake.links()).toHaveLength(1);
+    const token = new URL(fake.links()[0]).hash.split('token=')[1];
     expect(token).toBeTruthy();
 
     const reset = await app.inject({ method: 'POST', url: '/api/auth/reset-password', payload: { token, password: 'newpassword123' } });

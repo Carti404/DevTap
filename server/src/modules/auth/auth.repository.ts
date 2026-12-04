@@ -6,6 +6,7 @@ export interface UserRow {
   username: string;
   email: string;
   password_hash: string;
+  email_verified_at: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -33,7 +34,9 @@ export class AuthRepository {
   constructor(private readonly db: AppDatabase) {}
 
   createUser(username: string, email: string, passwordHash: string, now: string): UserRow {
-    const user: UserRow = { id: randomUUID(), username, email, password_hash: passwordHash, created_at: now, updated_at: now };
+    const user: UserRow = {
+      id: randomUUID(), username, email, password_hash: passwordHash, email_verified_at: null, created_at: now, updated_at: now,
+    };
     this.db.prepare('INSERT INTO users (id, username, email, password_hash, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
       .run(user.id, user.username, user.email, user.password_hash, user.created_at, user.updated_at);
     return user;
@@ -49,6 +52,10 @@ export class AuthRepository {
 
   findUserById(id: string): UserRow | null {
     return (this.db.prepare('SELECT * FROM users WHERE id = ?').get(id) as UserRow | undefined) ?? null;
+  }
+
+  markEmailVerified(userId: string, now: string): void {
+    this.db.prepare('UPDATE users SET email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?').run(now, now, userId);
   }
 
   updatePassword(userId: string, passwordHash: string, now: string): void {

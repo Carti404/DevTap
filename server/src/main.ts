@@ -1,11 +1,11 @@
 import { buildApp } from './app';
 import { loadEnv } from './config/env';
 import { createDatabase } from './infrastructure/database';
-import { createPasswordResetMailer } from './infrastructure/mailer';
+import { createAuthMailer } from './infrastructure/mail/auth-mailer';
 
 const env = loadEnv();
 const db = createDatabase(env.databasePath);
-const app = await buildApp({ env, db, mailer: createPasswordResetMailer(env) });
+const app = await buildApp({ env, db, mailer: createAuthMailer(env) });
 
 try {
   await app.listen({ host: env.host, port: env.port });
