@@ -13,7 +13,7 @@ export function useApplySettings(): void {
     const apply = () => {
       root.dataset.theme = theme;
       root.dataset.motion = reduceMotion || media?.matches ? 'reduced' : 'full';
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0A1A3A' : '#F7FAFD');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0F1115' : '#F3F4F7');
     };
     apply();
     media?.addEventListener('change', apply);

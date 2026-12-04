@@ -10,7 +10,9 @@
 @import "./overlays.css";
 @import "./menu.css";
 @import "./toast.css";
-@import "./dark-screens.css";
+@import "./forms.css";
+@import "./auth.css";
+@import "./settings.css";
 @import "./fx.css";
 @import "./pixelart.css";
-@import "./mimo.css";
+@import "./studio.css";

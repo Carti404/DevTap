@@ -1,0 +1,47 @@
+/* Botón en píldora del sistema «Studio» y chips de estado. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font: 800 16px/1 var(--dt-font-display);
+  letter-spacing: -.005em;
+  cursor: pointer;
+  transition: transform var(--dt-dur-fast) var(--dt-ease-out), box-shadow var(--dt-dur-fast) var(--dt-ease-out), background var(--dt-dur-fast) var(--dt-ease-out);
+}
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn.is-block { width: 100%; }
+.btn.is-primary { background: var(--dt-accent); color: #12151C; box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--dt-accent) 80%, transparent), inset 0 -3px 0 rgba(0, 0, 0, .12); }
+.btn.is-primary:hover:not(:disabled) { box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--dt-accent) 90%, transparent), inset 0 -3px 0 rgba(0, 0, 0, .12); }
+.btn.is-secondary { background: var(--dt-surface); border-color: var(--dt-line); color: var(--dt-ink); }
+.btn.is-secondary:hover:not(:disabled) { border-color: var(--dt-primary); color: var(--dt-primary-text); }
+.btn.is-ghost { background: transparent; color: var(--dt-ink-soft); }
+.btn.is-ghost:hover:not(:disabled) { background: var(--dt-chip); color: var(--dt-ink); }
+.btn.is-danger { background: var(--dt-error-soft); color: var(--dt-error); }
+.btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin .7s linear infinite;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 12px/1 var(--dt-font-ui);
+  white-space: nowrap;
+}
+.chip.is-success { background: var(--dt-success-soft); color: var(--dt-success); }
+.chip.is-warning { background: var(--dt-warning-soft); color: var(--dt-warning); cursor: pointer; }
