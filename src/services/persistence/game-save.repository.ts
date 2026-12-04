@@ -18,7 +18,7 @@ export class GameSaveRepository {
     }
   }
 
-  save(snapshot: GameSnapshot): void {
-    this.storage.write(KEY, JSON.stringify(serializeGameSave(snapshot)));
+  save(snapshot: GameSnapshot): boolean {
+    return this.storage.write(KEY, JSON.stringify(serializeGameSave(snapshot)));
   }
 }

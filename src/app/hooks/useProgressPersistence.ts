@@ -5,7 +5,6 @@ import { useGameStore } from '../../store/gameStore';
 import {
   beaconAccountProgress,
   clearProgressHydration,
-  hasGuestSaveSince,
   hydrateProgress,
   isProgressHydrated,
   markProgressHydrated,
@@ -28,7 +27,7 @@ function persistCurrent(dirty: { current: boolean }): void {
       if (!saved) dirty.current = true;
     });
   }
-  if (current?.kind === 'guest') saveGuestProgress();
+  if (current?.kind === 'guest' && !saveGuestProgress()) dirty.current = true;
 }
 
 /** Hidrata y sincroniza progreso local/nube sin guardar credenciales en el cliente. */
@@ -38,6 +37,7 @@ export function useProgressPersistence(): void {
   const hydratedKey = useRef<string | null>(null);
   const dirty = useRef(false);
   const hiddenAt = useRef<number | null>(null);
+  const guestFlushFailed = useRef(false);
 
   useEffect(() => {
     if (!restored || new URLSearchParams(window.location.search).has('demo')) return;
@@ -90,23 +90,38 @@ export function useProgressPersistence(): void {
         const hiddenSince = hiddenAt.current;
         const elapsedSeconds = Math.max(0, (Date.now() - hiddenSince) / 1000);
         hiddenAt.current = null;
-        if (current.kind === 'guest' && hasGuestSaveSince(hiddenSince)) {
+        if (current.kind === 'guest' && !guestFlushFailed.current) {
           dirty.current = false;
           void hydrateProgress(current);
           return;
         }
         useGameStore.getState().applyOfflineProgress(elapsedSeconds);
         dirty.current = false;
-        persistCurrent(dirty);
+        if (current.kind === 'guest') {
+          const saved = saveGuestProgress();
+          dirty.current = !saved;
+          guestFlushFailed.current = !saved;
+        } else {
+          persistCurrent(dirty);
+        }
         return;
       }
 
       if (!hydrated || !current) return;
       if (hiddenAt.current === null) hiddenAt.current = Date.now();
+      if (current.kind === 'guest') {
+        guestFlushFailed.current = false;
+        if (!dirty.current) return;
+        dirty.current = false;
+        if (!saveGuestProgress()) {
+          dirty.current = true;
+          guestFlushFailed.current = true;
+        }
+        return;
+      }
       if (!dirty.current) return;
       dirty.current = false;
-      if (current.kind === 'account' && !beaconAccountProgress(current)) persistCurrent(dirty);
-      if (current.kind === 'guest') saveGuestProgress();
+      if (!beaconAccountProgress(current)) persistCurrent(dirty);
     };
     document.addEventListener('visibilitychange', flush);
     window.addEventListener('pagehide', flush);

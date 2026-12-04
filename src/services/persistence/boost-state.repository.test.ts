@@ -10,6 +10,7 @@ function memoryStorage(initial: Record<string, string> = {}): KeyValueStorage & 
     },
     write(key, value) {
       this.data[key] = value;
+      return true;
     },
   };
 }

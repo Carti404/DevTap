@@ -125,15 +125,8 @@ export function saveCurrentAccountProgress(session: AuthSession): Promise<boolea
   return saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
 }
 
-export function saveGuestProgress(): void {
-  localRepository.save(snapshotFromGameState(useGameStore.getState()));
-}
-
-export function hasGuestSaveSince(sinceMs: number): boolean {
-  const local = localRepository.load();
-  if (!local) return false;
-  const savedMs = Date.parse(local.savedAt);
-  return Number.isFinite(savedMs) && savedMs >= sinceMs;
+export function saveGuestProgress(): boolean {
+  return localRepository.save(snapshotFromGameState(useGameStore.getState()));
 }
 
 /** Envío best-effort al ocultar/cerrar la app; usa POST porque sendBeacon no permite PUT. */
