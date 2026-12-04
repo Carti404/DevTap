@@ -1,4 +1,4 @@
-# Pendientes — Frontend v1
+# Pendientes — DevTap
 
 ## Para el ingeniero (lógica)
 - [ ] Implementar la lógica definitiva en `src/store/logic/` (hoy `starterLogic` es provisional).
@@ -7,12 +7,18 @@
 - [ ] Efecto real del botón de boost.
 
 ## Integraciones
-- [ ] Cliente de autenticación real (sustituir `stubAuth`).
+- [x] Cliente de autenticación real (backend Fastify + cookies HttpOnly).
 - [ ] Anuncios recompensados y compras in-app (sustituir implementaciones nulas).
-- [ ] Recuperación de contraseña (aún sin botón ni flujo).
+- [x] Recuperación de contraseña por código OTP y enlace (docs/06).
+- [x] Verificación de correo con código de 6 dígitos (docs/06).
+- [ ] **kvm8**: aplicar en `backend.env` `SMTP_HOST=stalwart-mail`, `SMTP_TLS_SERVERNAME=mail.devnycs.com.mx`, `SMTP_FROM_NAME=DevTap` y reiniciar `devtap-backend-dev` (requiere visto bueno del ingeniero).
+- [ ] Envío de prueba real desde kvm8 a un buzón interno tras el cambio anterior.
+- [ ] Remitente propio de DevTap con SPF/DKIM/DMARC.
 
 ## UI / contenido
-- [ ] Iconos de trazo para el dock y los mosaicos (hoy SVG del manual).
+- [x] Set de iconos propio duotono (sin Kenney ni emojis).
+- [x] Rediseño «Studio» v2 (SpyderQ v2 + paleta DevTap), wordmark «devtap.» sin recorte.
+- [ ] Pantalla de perfil y cambio de correo.
 - [ ] Selector de idioma, reporte de errores y créditos.
 - [ ] Animación de subida de nivel y de desbloqueo de logro.
 - [ ] Revisar en dispositivo Android real (rendimiento de three.js y vibración).
