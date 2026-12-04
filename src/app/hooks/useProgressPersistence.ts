@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { BoostStateRepository } from '../../services/persistence/boost-state.repository';
 import { useAuthStore } from '../../store/authStore';
 import { useGameStore } from '../../store/gameStore';
 import {
@@ -13,6 +14,7 @@ import {
 } from '../../store/progressSync';
 
 const SAVE_INTERVAL_MS = 15_000;
+const boostRepository = new BoostStateRepository();
 
 function currentKey(): string {
   return progressSessionKey(useAuthStore.getState().session);
@@ -56,8 +58,11 @@ export function useProgressPersistence(): void {
   }, [session, restored]);
 
   useEffect(() => {
-    const unsubscribe = useGameStore.subscribe(() => {
+    const unsubscribe = useGameStore.subscribe((state, previous) => {
       dirty.current = true;
+      if (state.boostExpiresAt !== previous.boostExpiresAt || state.boostCooldownUntil !== previous.boostCooldownUntil) {
+        boostRepository.save({ expiresAt: state.boostExpiresAt, cooldownUntil: state.boostCooldownUntil });
+      }
     });
     const interval = window.setInterval(() => {
       const current = useAuthStore.getState().session;
@@ -78,7 +83,7 @@ export function useProgressPersistence(): void {
       const hydrated = Boolean(current && isProgressHydrated(current));
 
       if (document.visibilityState !== 'hidden') {
-        if (!hydrated || hiddenAt.current === null) return;
+        if (!hydrated || hiddenAt.current === null || !current) return;
         const elapsedSeconds = Math.max(0, (Date.now() - hiddenAt.current) / 1000);
         hiddenAt.current = null;
         useGameStore.getState().applyOfflineProgress(elapsedSeconds);

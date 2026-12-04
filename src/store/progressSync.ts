@@ -1,6 +1,7 @@
 import { env } from '../config/env';
 import { getGameSave, putGameSave } from '../services/api/endpoints/save.endpoints';
 import { parseGameSave, parseGameSaveWithMetadata, serializeGameSave } from '../services/api/mappers/game-save.mapper';
+import { BoostStateRepository } from '../services/persistence/boost-state.repository';
 import { GameSaveRepository } from '../services/persistence/game-save.repository';
 import type { AuthSession } from '../services/auth';
 import { gameEvents } from './gameEvents';
@@ -10,6 +11,7 @@ import { activeLogic } from './logic';
 import { createInitialSnapshot } from './initialState';
 
 const localRepository = new GameSaveRepository();
+const boostRepository = new BoostStateRepository();
 let hydratedKey: string | null = null;
 
 export function progressSessionKey(session: AuthSession | null): string {
@@ -48,7 +50,18 @@ export function snapshotFromGameState(state: GameState): GameSnapshot {
   };
 }
 
+function withPersistedBoost(snapshot: GameSnapshot, now: number): GameSnapshot {
+  const boost = boostRepository.load();
+  if (!boost) return snapshot;
+  return {
+    ...snapshot,
+    boostExpiresAt: boost.expiresAt > now ? boost.expiresAt : 0,
+    boostCooldownUntil: boost.cooldownUntil > now ? boost.cooldownUntil : 0,
+  };
+}
+
 function loadSnapshotWithOfflineProgress(snapshot: GameSnapshot, savedAt: string, now = Date.now()): boolean {
+  snapshot = withPersistedBoost(snapshot, now);
   const savedMs = Date.parse(savedAt);
   const elapsedSeconds = Number.isFinite(savedMs) ? Math.max(0, (now - savedMs) / 1000) : 0;
   const result = activeLogic.applyOfflineProgress(snapshot, elapsedSeconds);
