@@ -9,6 +9,7 @@ import {
   isProgressHydrated,
   markProgressHydrated,
   progressSessionKey,
+  reloadGuestProgress,
   saveCurrentAccountProgress,
   saveGuestProgress,
 } from '../../store/progressSync';
@@ -90,9 +91,8 @@ export function useProgressPersistence(): void {
         const hiddenSince = hiddenAt.current;
         const elapsedSeconds = Math.max(0, (Date.now() - hiddenSince) / 1000);
         hiddenAt.current = null;
-        if (current.kind === 'guest' && !guestFlushFailed.current) {
+        if (current.kind === 'guest' && !guestFlushFailed.current && reloadGuestProgress()) {
           dirty.current = false;
-          void hydrateProgress(current);
           return;
         }
         useGameStore.getState().applyOfflineProgress(elapsedSeconds);

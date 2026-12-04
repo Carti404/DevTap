@@ -74,6 +74,14 @@ function loadSnapshotWithOfflineProgress(snapshot: GameSnapshot, savedAt: string
   return result.events.some((event) => event.type === 'offlineProgress');
 }
 
+export function reloadGuestProgress(): boolean {
+  const local = localRepository.load();
+  if (!local) return false;
+  const offlineApplied = loadSnapshotWithOfflineProgress(local.snapshot, local.savedAt, undefined);
+  if (offlineApplied) saveGuestProgress();
+  return true;
+}
+
 /** Carga el progreso correcto al entrar a una sesión; una cuenta sin nube migra el estado actual. */
 export async function hydrateProgress(session: AuthSession | null): Promise<boolean> {
   if (!session) {
@@ -81,13 +89,7 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
     return true;
   }
   if (session.kind === 'guest') {
-    const local = localRepository.load();
-    if (!local) {
-      useGameStore.getState().loadSnapshot(createInitialSnapshot());
-      return true;
-    }
-    const offlineApplied = loadSnapshotWithOfflineProgress(local.snapshot, local.savedAt, undefined);
-    if (offlineApplied) saveGuestProgress();
+    if (!reloadGuestProgress()) useGameStore.getState().loadSnapshot(createInitialSnapshot());
     return true;
   }
   if (!session.userId) return false;
