@@ -74,4 +74,49 @@ describe('starterLogic', () => {
     const b = starterLogic.tap(state, 'code', ctx).patch.coins?.toString();
     expect(a).toBe(b);
   });
+
+  it('activa el boost por 60 segundos y lo deja en enfriamiento', () => {
+    const state = createInitialSnapshot();
+    const { patch, events } = starterLogic.activateBoost(state, ctx);
+
+    expect(patch.boostExpiresAt).toBe(ctx.now + 60_000);
+    expect(patch.boostCooldownUntil).toBe(ctx.now + 360_000);
+    expect(events.some((event) => event.type === 'boost' && event.phase === 'activated')).toBe(true);
+
+    const active = { ...state, ...patch };
+    const denied = starterLogic.activateBoost(active, ctx);
+    expect(denied.patch.boostExpiresAt).toBeUndefined();
+    expect(denied.events.some((event) => event.type === 'boost' && event.phase === 'active')).toBe(true);
+  });
+
+  it('el boost duplica monedas por tap sin duplicar XP', () => {
+    const state = createInitialSnapshot();
+    const normal = starterLogic.tap(state, 'code', ctx).patch;
+    const boosted = starterLogic.tap({ ...state, boostExpiresAt: ctx.now + 1000 }, 'code', ctx).patch;
+
+    expect(boosted.coins?.toString()).toBe(normal.coins?.mul(2).toString());
+    expect(boosted.xp?.toString()).toBe(normal.xp?.toString());
+  });
+
+  it('el tick apaga el boost cuando expira', () => {
+    const state = { ...createInitialSnapshot(), boostExpiresAt: ctx.now };
+    const { patch, events } = starterLogic.tick(state, 250, ctx);
+
+    expect(patch.boostExpiresAt).toBe(0);
+    expect(events.some((event) => event.type === 'boost' && event.phase === 'expired')).toBe(true);
+  });
+
+  it('aplica progreso offline con eficiencia y sin uptime', () => {
+    const initial = createInitialSnapshot();
+    const state = {
+      ...initial,
+      upgradeLevels: { ...initial.upgradeLevels, 'passive-income': 1 },
+      nodes: { ...initial.nodes, core: 'idle' as const },
+    };
+    const { patch, events } = starterLogic.applyOfflineProgress(state, 1200);
+
+    expect(patch.coins?.toString()).toBe('480');
+    expect(patch.stats?.offlineMinutes).toBe(20);
+    expect(events.some((event) => event.type === 'offlineProgress')).toBe(true);
+  });
 });

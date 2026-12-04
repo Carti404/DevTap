@@ -44,6 +44,8 @@ export const gameSnapshotSchema = z.object({
     variant: z.enum(['mite', 'beetle', 'worm']).optional(),
   }).strict().nullable(),
   nextBugAt: timestamp,
+  boostExpiresAt: timestamp.optional(),
+  boostCooldownUntil: timestamp.optional(),
 }).strict().refine((snapshot) => snapshot.ownedKeys.length === new Set(snapshot.ownedKeys).size);
 
 export const saveEnvelopeSchema = z.object({

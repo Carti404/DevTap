@@ -86,3 +86,16 @@
 .play-key.face-violet { --_face: #6B4BC4; --_edge: #4A3290; color: #FFFFFF; }
 .play-key-glyph { display: grid; place-items: center; pointer-events: none; }
 .play-key-glyph img { width: 56px; height: 56px; }
+
+.boost-btn.is-active { --k-face: var(--dt-accent); --k-edge: var(--dt-accent-edge); color: #1A1B3A; }
+.boost-time {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  left: 4px;
+  overflow: hidden;
+  font: 400 8px/1 var(--dt-font-pixel);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

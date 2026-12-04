@@ -301,7 +301,30 @@ Valores base:
 ```text
 limiteOfflineBase = 1800 segundos       # 30 minutos
 eficienciaOfflineBase = 0.50            # 50%
+bonusTiempoOfflinePorNivel = 300 segundos # +5 minutos por nivel de Tiempo offline
+limiteOfflineMaximo = 28800 segundos    # 8 horas
 ```
+
+La mejora temporal **Tiempo offline** aumenta el tope de acumulación:
+
+```text
+limiteOfflineSegundos = min(
+    limiteOfflineMaximo,
+    limiteOfflineBase + nivelTiempoOffline * bonusTiempoOfflinePorNivel
+)
+```
+
+## Boost temporal inicial
+
+Mientras no exista monetización recompensada, el boost usa un ciclo de disponibilidad:
+
+```text
+duracionBoost = 60 segundos
+multiplicadorBoost = x2 monedas
+cicloBoost = 360 segundos desde la activación
+```
+
+El boost multiplica monedas por tap y producción en sesión. No multiplica XP, Bits ni progreso offline.
 
 ---
 

@@ -2,9 +2,10 @@
 
 ## Para el ingeniero (lógica)
 - [ ] Implementar la lógica definitiva en `src/store/logic/` (hoy `starterLogic` es provisional).
-- [ ] Guardado/carga de partida (`loadSnapshot` existe; falta repositorio con envelope).
-- [ ] Progreso offline y su pantalla de bienvenida.
-- [ ] Efecto real del botón de boost.
+- [x] Guardado/carga de partida local y nube con envelope versionado.
+- [x] Progreso offline base aplicado al cargar la partida.
+- [ ] Pantalla de bienvenida detallada para progreso offline.
+- [x] Efecto real del botón de boost (x2 monedas por 60 s, ciclo de 6 min).
 
 ## Integraciones
 - [x] Cliente de autenticación real (backend Fastify + cookies HttpOnly).

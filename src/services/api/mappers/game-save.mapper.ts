@@ -43,6 +43,8 @@ const snapshotSchema = z.object({
     variant: z.enum(['mite', 'beetle', 'worm']).optional(),
   }).strict().nullable(),
   nextBugAt: timestamp,
+  boostExpiresAt: timestamp.optional(),
+  boostCooldownUntil: timestamp.optional(),
 }).strict();
 
 const envelopeSchema = z.object({ version: z.literal(1), savedAt: z.string(), ownerId: z.string().uuid().optional(), data: snapshotSchema }).strict();
@@ -62,14 +64,12 @@ export function serializeGameSnapshot(snapshot: GameSnapshot): GameSnapshotDto {
     stats: { ...snapshot.stats },
     bug: snapshot.bug ? { ...snapshot.bug } : null,
     nextBugAt: snapshot.nextBugAt,
+    boostExpiresAt: snapshot.boostExpiresAt,
+    boostCooldownUntil: snapshot.boostCooldownUntil,
   };
 }
 
-/** DTO validado → dominio. Datos corruptos no se convierten en estado válido. */
-export function parseGameSave(value: unknown): GameSnapshot | null {
-  const parsed = envelopeSchema.safeParse(value);
-  if (!parsed.success || Date.parse(parsed.data.savedAt) < 0) return null;
-  const dto = parsed.data.data;
+function snapshotFromDto(dto: GameSnapshotDto): GameSnapshot {
   return {
     coins: new Decimal(dto.coins),
     btc: new Decimal(dto.btc),
@@ -83,7 +83,21 @@ export function parseGameSave(value: unknown): GameSnapshot | null {
     stats: { ...dto.stats },
     bug: dto.bug ? { ...dto.bug } : null,
     nextBugAt: dto.nextBugAt,
+    boostExpiresAt: dto.boostExpiresAt ?? 0,
+    boostCooldownUntil: dto.boostCooldownUntil ?? 0,
   };
+}
+
+/** DTO validado → dominio. Datos corruptos no se convierten en estado válido. */
+export function parseGameSave(value: unknown): GameSnapshot | null {
+  return parseGameSaveWithMetadata(value)?.snapshot ?? null;
+}
+
+export function parseGameSaveWithMetadata(value: unknown): { snapshot: GameSnapshot; savedAt: string } | null {
+  const parsed = envelopeSchema.safeParse(value);
+  const savedMs = parsed.success ? Date.parse(parsed.data.savedAt) : Number.NaN;
+  if (!parsed.success || !Number.isFinite(savedMs) || savedMs < 0) return null;
+  return { snapshot: snapshotFromDto(parsed.data.data as GameSnapshotDto), savedAt: parsed.data.savedAt };
 }
 
 export function serializeGameSave(snapshot: GameSnapshot, savedAt = new Date(), ownerId?: string): GameSaveDto {

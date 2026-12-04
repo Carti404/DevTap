@@ -15,6 +15,7 @@ interface GameActions {
   buyNode: (id: NodeId) => void;
   openPack: (id: PackId) => void;
   equipKey: (keyId: KeycapId) => void;
+  activateBoost: () => void;
   /** Reemplaza el estado completo (cargar guardado, semilla de demo, reinicio). */
   loadSnapshot: (snapshot: GameSnapshot) => void;
 }
@@ -44,6 +45,7 @@ export const useGameStore = create<GameState>((set, get) => {
     buyNode: (id) => commit(activeLogic.buyNode(get(), id, context())),
     openPack: (id) => commit(activeLogic.openPack(get(), id, context())),
     equipKey: (keyId) => commit(activeLogic.equipKey(get(), keyId)),
+    activateBoost: () => commit(activeLogic.activateBoost(get(), context())),
     loadSnapshot: (snapshot) => set(snapshot),
   };
 });

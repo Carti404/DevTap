@@ -9,7 +9,9 @@ import {
   tapPowerBase,
   uptimeMultiplier,
 } from '../../core/economy/economy';
+import { BOOST_CYCLE_MS, BOOST_DURATION_MS, boostMultiplier } from '../../core/boost/boost';
 import { bugCoinReward, bugDamage, bugMaxHp, bugTimeLimitMs, bugVariant, bugXpReward, nextBugDelayMs } from '../../core/bugs/bugs';
+import { OFFLINE_MINIMUM_SECONDS, OFFLINE_SECONDS_PER_UPGRADE, calculateOfflineProgress } from '../../core/offline/offline';
 import { getCareerLevel } from '../../core/progression/progression';
 import { formatDuration, formatShort } from '../../core/shared/format';
 import type { UpgradeId } from '../../core/catalog/upgrades.catalog';
@@ -23,17 +25,25 @@ const NO_CHANGE: LogicResult = { patch: {}, events: [] };
 
 function effectText(id: UpgradeId, level: number): string {
   if (id === 'auto-script') return `+${formatShort(level * STARTER_RULES.autoTapsPerLevel, 1)}/s`;
-  return `+${formatShort(level * STARTER_RULES.tapPowerPerLevel)}%`;
+  if (id === 'offline-time') return `+${formatShort((level * OFFLINE_SECONDS_PER_UPGRADE) / 60, 0)} min offline`;
+  if (id === 'passive-income') return `+${formatShort(level * STARTER_RULES.passivePerLevel, 1)}/s`;
+  if (id === 'critical') return `+${formatShort(level * STARTER_RULES.critChancePerLevel * 100, 1)}% crítico`;
+  return `+${formatShort(level * STARTER_RULES.tapPowerPerLevel * 100)}%`;
 }
 
-function income(state: GameSnapshot): Decimal {
+function baseIncome(state: GameSnapshot): Decimal {
   const lv = state.upgradeLevels;
   const career = getCareerLevel(state.xp).level;
   const auto = new Decimal(lv['auto-script'] * STARTER_RULES.autoTapsPerLevel).mul(tapPowerBase(career));
   return new Decimal(lv['passive-income'] * STARTER_RULES.passivePerLevel)
     .plus(auto)
-    .plus(onlineNodes(state) * STARTER_RULES.incomePerOnlineNode)
-    .mul(uptimeMultiplier(uptimeChain(state)));
+    .plus(onlineNodes(state) * STARTER_RULES.incomePerOnlineNode);
+}
+
+function income(state: GameSnapshot): Decimal {
+  return baseIncome(state)
+    .mul(uptimeMultiplier(uptimeChain(state)))
+    .mul(boostMultiplier(state.boostExpiresAt));
 }
 
 function spawnBug(state: GameSnapshot, now: number, randomRoll: number): BugEncounter {
@@ -48,6 +58,7 @@ export const starterLogic: GameLogic = {
   tap(state, keyId, ctx) {
     const comboCount = Math.min(state.comboExpiresAt > ctx.now ? state.comboCount + 1 : 1, 100);
     const before = getCareerLevel(state.xp);
+    const boost = boostMultiplier(state.boostExpiresAt);
     const result = calculateTap({
       careerLevel: before.level,
       comboCount,
@@ -57,19 +68,19 @@ export const starterLogic: GameLogic = {
       randomRoll: ctx.random(),
     });
 
-    let coinsGain = result.coins;
+    let coinsGain = result.coins.mul(boost);
     let xpGain = result.xp;
     let bug = state.bug;
     let nextBugAt = state.nextBugAt;
     let bugsFixed = state.stats.bugsFixed;
     const events: GameEvent[] = [
-      { type: 'tap', keyId, amount: result.coins, critical: result.isCritical, combo: Math.floor(result.comboMultiplier.toNumber()) },
+      { type: 'tap', keyId, amount: coinsGain, critical: result.isCritical, combo: Math.floor(result.comboMultiplier.toNumber()) },
     ];
 
     if (bug) {
       const hp = Math.max(0, bug.hp - bugDamage({ critical: result.isCritical, comboMultiplier: result.comboMultiplier.toNumber() }));
       if (hp === 0) {
-        const tapBase = tapPowerBase(before.level).mul(tapMultiplier(state)).mul(uptimeMultiplier(uptimeChain(state)));
+        const tapBase = tapPowerBase(before.level).mul(tapMultiplier(state)).mul(uptimeMultiplier(uptimeChain(state))).mul(boost);
         const rewardCoins = bugCoinReward({ incomePerSecond: income(state), tapBase });
         const rewardXp = bugXpReward(before.level);
         coinsGain = coinsGain.plus(rewardCoins);
@@ -118,6 +129,11 @@ export const starterLogic: GameLogic = {
     const patch: Partial<GameSnapshot> = {};
     const events: GameEvent[] = [];
     if (state.comboCount > 0 && state.comboExpiresAt <= ctx.now) patch.comboCount = 0;
+    if (state.boostExpiresAt > 0 && state.boostExpiresAt <= ctx.now) {
+      patch.boostExpiresAt = 0;
+      events.push({ type: 'boost', phase: 'expired' });
+    }
+    if (state.boostCooldownUntil > 0 && state.boostCooldownUntil <= ctx.now) patch.boostCooldownUntil = 0;
     const perSecond = income(state);
     if (perSecond.gt(0)) patch.coins = state.coins.plus(perSecond.mul(deltaMs / 1000));
 
@@ -134,6 +150,41 @@ export const starterLogic: GameLogic = {
     if (nextBugAt !== state.nextBugAt) patch.nextBugAt = nextBugAt;
 
     return Object.keys(patch).length || events.length ? { patch, events } : NO_CHANGE;
+  },
+
+  activateBoost(state, ctx) {
+    if (state.boostExpiresAt > ctx.now) {
+      return { patch: {}, events: [{ type: 'boost', phase: 'active', remainingMs: state.boostExpiresAt - ctx.now }] };
+    }
+    if (state.boostCooldownUntil > ctx.now) {
+      return { patch: {}, events: [{ type: 'boost', phase: 'cooldown', remainingMs: state.boostCooldownUntil - ctx.now }] };
+    }
+    return {
+      patch: {
+        boostExpiresAt: ctx.now + BOOST_DURATION_MS,
+        boostCooldownUntil: ctx.now + BOOST_CYCLE_MS,
+      },
+      events: [{ type: 'boost', phase: 'activated' }],
+    };
+  },
+
+  applyOfflineProgress(state, elapsedSeconds) {
+    const progress = calculateOfflineProgress({
+      incomePerSecond: baseIncome(state),
+      elapsedSeconds,
+      offlineUpgradeLevel: state.upgradeLevels['offline-time'],
+    });
+    if (progress.creditedSeconds < OFFLINE_MINIMUM_SECONDS || progress.coins.lte(0)) return NO_CHANGE;
+    const minutes = Math.floor(progress.creditedSeconds / 60);
+    return {
+      patch: {
+        coins: state.coins.plus(progress.coins),
+        comboCount: 0,
+        comboExpiresAt: 0,
+        stats: { ...state.stats, offlineMinutes: state.stats.offlineMinutes + minutes },
+      },
+      events: [{ type: 'offlineProgress', coins: progress.coins, minutes }],
+    };
   },
 
   incomePerSecond: income,

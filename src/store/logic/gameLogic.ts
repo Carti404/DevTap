@@ -38,6 +38,8 @@ export interface GameLogic {
   buyNode(state: GameSnapshot, id: NodeId, ctx: LogicContext): LogicResult;
   openPack(state: GameSnapshot, id: PackId, ctx: LogicContext): LogicResult;
   equipKey(state: GameSnapshot, keyId: KeycapId): LogicResult;
+  activateBoost(state: GameSnapshot, ctx: LogicContext): LogicResult;
+  applyOfflineProgress(state: GameSnapshot, elapsedSeconds: number): LogicResult;
 
   incomePerSecond(state: GameSnapshot): Decimal;
   uptimeMultiplier(state: GameSnapshot): number;

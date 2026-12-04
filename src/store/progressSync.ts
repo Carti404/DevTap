@@ -1,10 +1,12 @@
 import { env } from '../config/env';
 import { getGameSave, putGameSave } from '../services/api/endpoints/save.endpoints';
-import { parseGameSave, serializeGameSave } from '../services/api/mappers/game-save.mapper';
+import { parseGameSave, parseGameSaveWithMetadata, serializeGameSave } from '../services/api/mappers/game-save.mapper';
 import { GameSaveRepository } from '../services/persistence/game-save.repository';
 import type { AuthSession } from '../services/auth';
+import { gameEvents } from './gameEvents';
 import { useGameStore, type GameState } from './gameStore';
 import type { GameSnapshot } from './game.types';
+import { activeLogic } from './logic';
 import { createInitialSnapshot } from './initialState';
 
 const localRepository = new GameSaveRepository();
@@ -41,7 +43,18 @@ export function snapshotFromGameState(state: GameState): GameSnapshot {
     stats: state.stats,
     bug: state.bug,
     nextBugAt: state.nextBugAt,
+    boostExpiresAt: state.boostExpiresAt,
+    boostCooldownUntil: state.boostCooldownUntil,
   };
+}
+
+function loadSnapshotWithOfflineProgress(snapshot: GameSnapshot, savedAt: string, now = Date.now()): boolean {
+  const savedMs = Date.parse(savedAt);
+  const elapsedSeconds = Number.isFinite(savedMs) ? Math.max(0, (now - savedMs) / 1000) : 0;
+  const result = activeLogic.applyOfflineProgress(snapshot, elapsedSeconds);
+  useGameStore.getState().loadSnapshot({ ...snapshot, ...result.patch } as GameSnapshot);
+  if (result.events.length) gameEvents.emit(result.events);
+  return result.events.some((event) => event.type === 'offlineProgress');
 }
 
 /** Carga el progreso correcto al entrar a una sesión; una cuenta sin nube migra el estado actual. */
@@ -52,16 +65,22 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
   }
   if (session.kind === 'guest') {
     const local = localRepository.load();
-    useGameStore.getState().loadSnapshot(local ?? createInitialSnapshot());
+    if (!local) {
+      useGameStore.getState().loadSnapshot(createInitialSnapshot());
+      return true;
+    }
+    const offlineApplied = loadSnapshotWithOfflineProgress(local.snapshot, local.savedAt);
+    if (offlineApplied) saveGuestProgress();
     return true;
   }
   if (!session.userId) return false;
 
   try {
     const response = await getGameSave();
-    const remote = response.save ? parseGameSave(response.save) : null;
+    const remote = response.save ? parseGameSaveWithMetadata(response.save) : null;
     if (remote) {
-      useGameStore.getState().loadSnapshot(remote);
+      const offlineApplied = loadSnapshotWithOfflineProgress(remote.snapshot, remote.savedAt);
+      if (offlineApplied) void saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
       return true;
     }
   } catch {

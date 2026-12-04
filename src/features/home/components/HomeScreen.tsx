@@ -1,5 +1,7 @@
 import { StickerIcon } from '../../../components/ui/StickerIcon';
 import { IconButton } from '../../../components/ui/IconButton';
+import { formatDuration } from '../../../core/shared/format';
+import { useGameStore } from '../../../store/gameStore';
 import { useUiStore } from '../../../store/uiStore';
 import { useComboHeat } from '../../fx/hooks/useComboHeat';
 import { PlayKeys } from '../../keyboard/components/PlayKeys';
@@ -9,8 +11,19 @@ import { Terminal } from '../../terminal/components/Terminal';
 /** Inicio: terminal, fila de acciones (logros · combo · boost) y las dos teclas. */
 export function HomeScreen() {
   const openOverlay = useUiStore((s) => s.openOverlay);
-  const showToast = useUiStore((s) => s.showToast);
+  const activateBoost = useGameStore((s) => s.activateBoost);
+  const boostExpiresAt = useGameStore((s) => s.boostExpiresAt);
+  const boostCooldownUntil = useGameStore((s) => s.boostCooldownUntil);
   const comboHeat = useComboHeat();
+  const now = Date.now();
+  const activeSeconds = boostExpiresAt > now ? Math.ceil((boostExpiresAt - now) / 1000) : 0;
+  const cooldownSeconds = !activeSeconds && boostCooldownUntil > now ? Math.ceil((boostCooldownUntil - now) / 1000) : 0;
+  const boostReady = !activeSeconds && !cooldownSeconds;
+  const boostLabel = activeSeconds
+    ? `Boost activo: ${activeSeconds}s`
+    : cooldownSeconds
+      ? `Boost disponible en ${formatDuration(cooldownSeconds)}`
+      : 'Activar boost x2';
 
   return (
     <section className="panel-stage home" aria-label="Inicio">
@@ -20,9 +33,16 @@ export function HomeScreen() {
           <StickerIcon name="trophy" size={23} />
         </IconButton>
         <ComboBubble heat={comboHeat} />
-        {/* PUNTO DE ENGANCHE: boost temporal (GDD §5.9). Hoy solo avisa. */}
-        <IconButton label="Boost" shape="round" tone="dark" badge={1} onClick={() => showToast('Boosts: disponible pronto')}>
+        <IconButton
+          label={boostLabel}
+          shape="round"
+          tone="dark"
+          badge={boostReady ? 1 : undefined}
+          className={activeSeconds ? 'boost-btn is-active' : 'boost-btn'}
+          onClick={activateBoost}
+        >
           <StickerIcon name="bolt" size={23} />
+          {(activeSeconds || cooldownSeconds) && <span className="boost-time">{activeSeconds ? `${activeSeconds}s` : formatDuration(cooldownSeconds)}</span>}
         </IconButton>
       </div>
       <PlayKeys heat={comboHeat} />

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { floatAt, floatFrom } from '../../../components/motion/floatText';
 import { pop, shake } from '../../../components/motion/motion';
-import { formatDecimal } from '../../../core/shared/format';
+import { formatDecimal, formatDuration } from '../../../core/shared/format';
 import { haptics } from '../../../services/haptics';
 import { sfx } from '../../../services/audio';
 import { gameEvents, type GameEvent } from '../../../store/gameEvents';
@@ -63,6 +63,23 @@ function react(event: GameEvent): void {
       return haptics.cue('success');
     case 'equip':
       return sfx.play('toggle');
+    case 'boost':
+      if (event.phase === 'activated') {
+        sfx.play('unlock');
+        haptics.cue('success');
+        fxBridge.burstFrom(actor(), 'reveal');
+        return toast('Boost x2 activo por 60s', 'success');
+      }
+      if (event.phase === 'active') return toast(`Boost activo: ${formatDuration((event.remainingMs ?? 0) / 1000)} restantes`, 'message');
+      if (event.phase === 'cooldown') {
+        sfx.play('denied');
+        return toast(`Boost disponible en ${formatDuration((event.remainingMs ?? 0) / 1000)}`, 'warning');
+      }
+      return toast('Boost terminado', 'message');
+    case 'offlineProgress':
+      sfx.play('coin');
+      haptics.cue('success');
+      return toast(`Progreso offline: +${formatDecimal(event.coins, 1)} monedas en ${event.minutes} min`, 'success');
     case 'bug': {
       sfx.play(event.phase === 'spawn' ? 'bugAlarm' : event.phase === 'fixed' ? 'buy' : 'denied');
       haptics.cue(event.phase === 'spawn' ? 'warning' : event.phase === 'fixed' ? 'success' : 'error');

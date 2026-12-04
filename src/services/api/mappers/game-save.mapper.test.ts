@@ -1,7 +1,7 @@
 import Decimal from 'decimal.js';
 import { describe, expect, it } from 'vitest';
 import { createInitialSnapshot } from '../../../store/initialState';
-import { parseGameSave, serializeGameSave } from './game-save.mapper';
+import { parseGameSave, parseGameSaveWithMetadata, serializeGameSave } from './game-save.mapper';
 
 describe('game-save mapper', () => {
   it('serializa y restaura un snapshot válido', () => {
@@ -13,6 +13,18 @@ describe('game-save mapper', () => {
     expect(restored?.coins.toString()).toBe('123.45');
     expect(restored?.xp.toString()).toBe('67');
     expect(restored?.equippedKeys).toEqual(snapshot.equippedKeys);
+  });
+
+  it('acepta guardados anteriores sin boost y conserva savedAt', () => {
+    const envelope = serializeGameSave(createInitialSnapshot(), new Date('2026-01-01T00:00:00.000Z')) as unknown as Record<string, unknown>;
+    const data = envelope.data as Record<string, unknown>;
+    delete data.boostExpiresAt;
+    delete data.boostCooldownUntil;
+
+    const restored = parseGameSaveWithMetadata(envelope);
+    expect(restored?.savedAt).toBe('2026-01-01T00:00:00.000Z');
+    expect(restored?.snapshot.boostExpiresAt).toBe(0);
+    expect(restored?.snapshot.boostCooldownUntil).toBe(0);
   });
 
   it('rechaza datos corruptos o niveles fuera de rango', () => {

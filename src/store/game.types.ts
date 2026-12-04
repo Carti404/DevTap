@@ -34,6 +34,8 @@ export interface GameSnapshot {
   stats: PlayerStats;
   bug: BugEncounter | null;
   nextBugAt: number;
+  boostExpiresAt: number;
+  boostCooldownUntil: number;
 }
 
 export interface ScreenPoint {

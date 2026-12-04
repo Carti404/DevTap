@@ -1,4 +1,6 @@
 import { expect, test, type ConsoleMessage } from '@playwright/test';
+import { serializeGameSave } from '../../src/services/api/mappers/game-save.mapper';
+import { createInitialSnapshot } from '../../src/store/initialState';
 
 /** Captura cada pantalla en ambos temas y valida flujos clave sin errores de consola. */
 const OUT = process.env.SHOTS_DIR ?? 'test-results/shots';
@@ -47,8 +49,8 @@ test('interfaz limpia: sin bottom bar, sin badge Live, con menú lateral y toast
   await expect(page.getByRole('heading', { name: 'Acerca de' })).toBeVisible();
   await page.getByRole('button', { name: 'Volver' }).click();
 
-  await page.getByRole('button', { name: 'Boost' }).click();
-  await page.getByRole('button', { name: 'Boost' }).click();
+  await page.getByRole('button', { name: /boost/i }).click();
+  await page.getByRole('button', { name: /boost/i }).click();
   const toast = page.locator('[role="status"]').last();
   await expect(toast).toBeVisible();
   await page.waitForTimeout(450);
@@ -62,6 +64,25 @@ test('interfaz limpia: sin bottom bar, sin badge Live, con menú lateral y toast
     await page.getByRole('button', { name: 'Cerrar notificación' }).last().click();
   }
   await expect(page.locator('[role="status"]')).toHaveCount(0);
+});
+
+test('al cargar una partida aplica progreso offline visible', async ({ page }) => {
+  const initial = createInitialSnapshot();
+  const snapshot = {
+    ...initial,
+    upgradeLevels: { ...initial.upgradeLevels, 'passive-income': 1 },
+    nodes: { ...initial.nodes, core: 'idle' as const },
+  };
+  const envelope = serializeGameSave(snapshot, new Date(Date.now() - 20 * 60 * 1000));
+  await page.addInitScript((save) => {
+    localStorage.setItem('devtap.session', JSON.stringify({ kind: 'guest', displayName: 'Invitado' }));
+    localStorage.setItem('devtap.game-save', JSON.stringify(save));
+  }, envelope);
+
+  await page.goto('/#/home');
+  await expect(page.locator('[role="status"]').filter({ hasText: 'Progreso offline' })).toBeVisible();
+  const coins = Number.parseFloat((await page.getByTestId('coins').textContent()) ?? '0');
+  expect(coins).toBeGreaterThanOrEqual(480);
 });
 
 test('tap suma monedas, enciende combo y flamas limpias sin oscurecer', async ({ page }) => {
