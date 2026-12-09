@@ -20,7 +20,10 @@ export class SaveService {
 
   put(userId: string, input: unknown): SaveWriteResult {
     const parsed = saveEnvelopeSchema.safeParse(input);
-    if (!parsed.success) throw badRequest('Guardado inválido');
+    if (!parsed.success) {
+    const details = parsed.error.issues.map((issue) => ({ path: issue.path.join('.'), code: issue.code }));
+    throw badRequest('Guardado inválido', details);
+  }
     const incoming = parsed.data;
     if (incoming.ownerId !== userId) throw badRequest('El guardado pertenece a otra cuenta');
     if (Date.parse(incoming.savedAt) > this.now().getTime() + 5 * 60 * 1000) throw badRequest('savedAt no puede estar en el futuro');
