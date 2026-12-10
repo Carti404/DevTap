@@ -162,10 +162,11 @@ export function useProgressPersistence(): void {
       }
 
       if (!current) return;
-      if (hiddenAt.current === null) hiddenAt.current = Date.now();
+      const wasAlreadyHidden = hiddenAt.current !== null;
+      if (!wasAlreadyHidden) hiddenAt.current = Date.now();
       if (current.kind === 'guest') {
         guestFlushFailed.current = false;
-        if (!dirty.current || !hydrated) return;
+        if (!dirty.current || !hydrated || wasAlreadyHidden) return;
         dirty.current = false;
         if (!saveGuestProgress()) {
           dirty.current = true;
@@ -174,7 +175,7 @@ export function useProgressPersistence(): void {
         return;
       }
 
-      if (hydrationSettled.current) saveAccountBackupProgress(current);
+      if (hydrationSettled.current && !wasAlreadyHidden) saveAccountBackupProgress(current);
       if (!hydrated || !dirty.current) return;
       dirty.current = false;
       if (!beaconAccountProgress(current)) persistCurrent();
