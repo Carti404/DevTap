@@ -59,6 +59,9 @@ export async function buildApp({ env, db, mailer }: AppDependencies): Promise<Fa
   app.setErrorHandler((error, request, reply) => {
     const requestId = request.id;
     if (error instanceof HttpError) {
+      if (error.code === 'validation_failed' && error.details) {
+        request.log.warn({ requestId, validation: error.details }, 'Solicitud rechazada por validación');
+      }
       return reply.code(error.statusCode).send({ ok: false, error: { code: error.code, message: error.message, requestId } });
     }
     if (error instanceof ZodError) {

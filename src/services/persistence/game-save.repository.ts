@@ -4,12 +4,16 @@ import { WebKeyValueStorage, type KeyValueStorage } from './key-value.storage';
 
 const KEY = 'devtap.game-save';
 
-/** Guardado local no sensible, usado principalmente por invitados. */
+function storageKey(ownerKey?: string): string {
+  return ownerKey ? `${KEY}:${ownerKey}` : KEY;
+}
+
+/** Guardado local no sensible: invitados usan la clave base y cuentas una clave por usuario. */
 export class GameSaveRepository {
   constructor(private readonly storage: KeyValueStorage = new WebKeyValueStorage()) {}
 
-  load(): { snapshot: GameSnapshot; savedAt: string } | null {
-    const raw = this.storage.read(KEY);
+  load(ownerKey?: string): { snapshot: GameSnapshot; savedAt: string } | null {
+    const raw = this.storage.read(storageKey(ownerKey));
     if (!raw) return null;
     try {
       return parseGameSaveWithMetadata(JSON.parse(raw));
@@ -18,7 +22,7 @@ export class GameSaveRepository {
     }
   }
 
-  save(snapshot: GameSnapshot): boolean {
-    return this.storage.write(KEY, JSON.stringify(serializeGameSave(snapshot)));
+  save(snapshot: GameSnapshot, ownerKey?: string, savedAt = new Date()): boolean {
+    return this.storage.write(storageKey(ownerKey), JSON.stringify(serializeGameSave(snapshot, savedAt)));
   }
 }

@@ -1,4 +1,5 @@
 import { env } from '../config/env';
+import { ApiRequestError } from '../services/api/client';
 import { getGameSave, putGameSave } from '../services/api/endpoints/save.endpoints';
 import { parseGameSave, parseGameSaveWithMetadata, serializeGameSave } from '../services/api/mappers/game-save.mapper';
 import { BoostStateRepository } from '../services/persistence/boost-state.repository';
@@ -82,8 +83,24 @@ export function reloadGuestProgress(): boolean {
   return true;
 }
 
-/** Carga el progreso correcto al entrar a una sesión; una cuenta sin nube migra el estado actual. */
-export async function hydrateProgress(session: AuthSession | null): Promise<boolean> {
+function loadAccountBackup(userId: string): { snapshot: GameSnapshot; savedAt: string } | null {
+  const local = localRepository.load(userId);
+  if (!local) return null;
+  const offlineApplied = loadSnapshotWithOfflineProgress(local.snapshot, local.savedAt, userId);
+  if (offlineApplied) localRepository.save(snapshotFromGameState(useGameStore.getState()), userId);
+  return local;
+}
+
+export function saveAccountBackupProgress(session: AuthSession): boolean {
+  if (!session.userId) return false;
+  return localRepository.save(snapshotFromGameState(useGameStore.getState()), session.userId);
+}
+
+/**
+ * Carga cuenta con respaldo local primero. La nube solo reemplaza ese respaldo si es más reciente;
+ * si la red falla, la sesión puede reintentar sin perder el progreso local.
+ */
+export async function hydrateProgress(session: AuthSession | null, canCommit: () => boolean = () => true): Promise<boolean> {
   if (!session) {
     useGameStore.getState().loadSnapshot(createInitialSnapshot());
     return true;
@@ -94,36 +111,64 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
   }
   if (!session.userId) return false;
 
+  const backup = loadAccountBackup(session.userId);
   try {
     const response = await getGameSave();
+    if (!canCommit()) return false;
     const remote = response.save ? parseGameSaveWithMetadata(response.save) : null;
     if (remote) {
-      const offlineApplied = loadSnapshotWithOfflineProgress(remote.snapshot, remote.savedAt, session.userId);
-      if (offlineApplied) void saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
+      const remoteMs = Date.parse(remote.savedAt);
+      const backupMs = backup ? Date.parse(backup.savedAt) : Number.NEGATIVE_INFINITY;
+      if (!backup || remoteMs >= backupMs) {
+        const offlineApplied = loadSnapshotWithOfflineProgress(remote.snapshot, remote.savedAt, session.userId);
+        if (offlineApplied) void saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
+        else localRepository.save(snapshotFromGameState(useGameStore.getState()), session.userId, new Date(remoteMs));
+      } else {
+        await saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
+      }
       return true;
     }
   } catch {
-    // Si la red falla al entrar, no activamos autosave: así evitamos sobrescribir la nube.
+    // Sin red no activamos autosave nube; el respaldo local ya cargado sigue protegiendo esta sesión.
     return false;
   }
-  return saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
+  // Ya existe respaldo local: reintentar sincronización es mejor que bloquearla para siempre.
+  if (!canCommit()) return false;
+  await saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
+  return true;
 }
 
-export async function saveAccountSnapshot(snapshot: GameSnapshot, ownerId: string | undefined): Promise<boolean> {
-  if (!ownerId) return false;
+export interface AccountSaveStatus {
+  saved: boolean;
+  unauthenticated: boolean;
+}
+
+function accountSaveFailure(error: unknown): AccountSaveStatus {
+  return {
+    saved: false,
+    unauthenticated: error instanceof ApiRequestError && (error.status === 401 || error.code === 'unauthenticated'),
+  };
+}
+
+export async function saveAccountSnapshot(snapshot: GameSnapshot, ownerId: string | undefined): Promise<AccountSaveStatus> {
+  if (!ownerId) return { saved: false, unauthenticated: false };
+  localRepository.save(snapshot, ownerId);
   try {
     const result = await putGameSave(serializeGameSave(snapshot, new Date(), ownerId));
     if (result.status === 'conflict') {
       const remote = parseGameSave(result.envelope);
-      if (remote) useGameStore.getState().loadSnapshot(remote);
+      if (remote) {
+        useGameStore.getState().loadSnapshot(remote);
+        localRepository.save(remote, ownerId, new Date(result.envelope.savedAt));
+      }
     }
-    return true;
-  } catch {
-    return false;
+    return { saved: true, unauthenticated: false };
+  } catch (error) {
+    return accountSaveFailure(error);
   }
 }
 
-export function saveCurrentAccountProgress(session: AuthSession): Promise<boolean> {
+export function saveCurrentAccountProgress(session: AuthSession): Promise<AccountSaveStatus> {
   return saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
 }
 
