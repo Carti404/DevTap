@@ -100,7 +100,7 @@ export function saveAccountBackupProgress(session: AuthSession): boolean {
  * Carga cuenta con respaldo local primero. La nube solo reemplaza ese respaldo si es más reciente;
  * si la red falla, la sesión puede reintentar sin perder el progreso local.
  */
-export async function hydrateProgress(session: AuthSession | null): Promise<boolean> {
+export async function hydrateProgress(session: AuthSession | null, canCommit: () => boolean = () => true): Promise<boolean> {
   if (!session) {
     useGameStore.getState().loadSnapshot(createInitialSnapshot());
     return true;
@@ -114,6 +114,7 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
   const backup = loadAccountBackup(session.userId);
   try {
     const response = await getGameSave();
+    if (!canCommit()) return false;
     const remote = response.save ? parseGameSaveWithMetadata(response.save) : null;
     if (remote) {
       const remoteMs = Date.parse(remote.savedAt);
@@ -132,6 +133,7 @@ export async function hydrateProgress(session: AuthSession | null): Promise<bool
     return false;
   }
   // Ya existe respaldo local: reintentar sincronización es mejor que bloquearla para siempre.
+  if (!canCommit()) return false;
   await saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
   return true;
 }

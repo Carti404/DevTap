@@ -68,8 +68,10 @@ export function useProgressPersistence(): void {
     if (current?.kind !== 'account' || !cloudHydrationFailed.current || isProgressHydrated(current) || retryingHydration.current) return;
     retryingHydration.current = true;
     saveAccountBackupProgress(current);
-    void hydrateProgress(current).then((ready) => {
-      if (ready) {
+    const expectedKey = progressSessionKey(current);
+    const isCurrentSession = () => progressSessionKey(useAuthStore.getState().session) === expectedKey;
+    void hydrateProgress(current, isCurrentSession).then((ready) => {
+      if (ready && isCurrentSession()) {
         markProgressHydrated(current);
         cloudHydrationFailed.current = false;
         persistCurrent();
@@ -91,7 +93,9 @@ export function useProgressPersistence(): void {
     syncWarningShown.current = false;
     clearProgressHydration();
     let cancelled = false;
-    void hydrateProgress(useAuthStore.getState().session).then((ready) => {
+    const expectedKey = key;
+    const isCurrentSession = () => !cancelled && currentKey() === expectedKey;
+    void hydrateProgress(useAuthStore.getState().session, isCurrentSession).then((ready) => {
       if (cancelled) return;
       hydrationSettled.current = true;
       if (ready) {
