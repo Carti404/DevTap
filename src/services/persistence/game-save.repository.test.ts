@@ -33,4 +33,15 @@ describe('GameSaveRepository', () => {
     expect(repository.load('user-1')?.snapshot.coins.toString()).toBe('250');
     expect(repository.load('user-2')).toBeNull();
   });
+
+  it('permite conservar la fecha remota al copiar un guardado sincronizado', () => {
+    const storage = memoryStorage();
+    const repository = new GameSaveRepository(storage);
+    const snapshot = createInitialSnapshot();
+    const savedAt = new Date('2026-01-01T12:00:00.000Z');
+
+    expect(repository.save(snapshot, 'user-1', savedAt)).toBe(true);
+
+    expect(repository.load('user-1')?.savedAt).toBe(savedAt.toISOString());
+  });
 });

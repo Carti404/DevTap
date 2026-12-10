@@ -45,19 +45,19 @@ describe('hydrateProgress con respaldo de cuenta', () => {
     installLocalStorage();
   });
 
-  it('prefiere la nube cuando tiene más progreso de carrera aunque el respaldo sea más reciente', async () => {
+  it('prefiere la nube más reciente aunque el respaldo tenga más XP', async () => {
     const storage = installLocalStorage();
     const backup = snapshotWithXp('100');
-    storage.set(`devtap.game-save:${userId}`, JSON.stringify(serializeGameSave(backup, new Date('2026-01-02T00:00:00Z'))));
-    const remote = snapshotWithXp('500');
+    storage.set(`devtap.game-save:${userId}`, JSON.stringify(serializeGameSave(backup, new Date('2026-01-01T00:00:00Z'))));
+    const remote = snapshotWithXp('50');
     const { endpoints, sync, useGameStore } = await loadModules();
     vi.mocked(endpoints.getGameSave).mockResolvedValue({
-      save: serializeGameSave(remote, new Date('2026-01-01T00:00:00Z'), userId),
+      save: serializeGameSave(remote, new Date('2026-01-02T00:00:00Z'), userId),
     });
 
     await expect(sync.hydrateProgress(session)).resolves.toBe(true);
 
-    expect(useGameStore.getState().xp.toString()).toBe('500');
+    expect(useGameStore.getState().xp.toString()).toBe('50');
   });
 
   it('no aplica ni guarda cambios remotos cuando la sesión quedó obsoleta durante la lectura', async () => {

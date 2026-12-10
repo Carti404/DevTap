@@ -22,7 +22,7 @@ export class GameSaveRepository {
     }
   }
 
-  save(snapshot: GameSnapshot, ownerKey?: string): boolean {
-    return this.storage.write(storageKey(ownerKey), JSON.stringify(serializeGameSave(snapshot)));
+  save(snapshot: GameSnapshot, ownerKey?: string, savedAt = new Date()): boolean {
+    return this.storage.write(storageKey(ownerKey), JSON.stringify(serializeGameSave(snapshot, savedAt)));
   }
 }

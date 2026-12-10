@@ -119,13 +119,10 @@ export async function hydrateProgress(session: AuthSession | null, canCommit: ()
     if (remote) {
       const remoteMs = Date.parse(remote.savedAt);
       const backupMs = backup ? Date.parse(backup.savedAt) : Number.NEGATIVE_INFINITY;
-      // XP es monótona: evita que un respaldo re-fechado tras un error pise una carrera más avanzada.
-      const remoteHasMoreCareerProgress = backup ? remote.snapshot.xp.gt(backup.snapshot.xp) : true;
-      const sameCareerProgress = backup ? remote.snapshot.xp.eq(backup.snapshot.xp) : false;
-      if (!backup || remoteHasMoreCareerProgress || (sameCareerProgress && remoteMs >= backupMs)) {
+      if (!backup || remoteMs >= backupMs) {
         const offlineApplied = loadSnapshotWithOfflineProgress(remote.snapshot, remote.savedAt, session.userId);
         if (offlineApplied) void saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
-        else localRepository.save(snapshotFromGameState(useGameStore.getState()), session.userId);
+        else localRepository.save(snapshotFromGameState(useGameStore.getState()), session.userId, new Date(remoteMs));
       } else {
         await saveAccountSnapshot(snapshotFromGameState(useGameStore.getState()), session.userId);
       }
@@ -162,7 +159,7 @@ export async function saveAccountSnapshot(snapshot: GameSnapshot, ownerId: strin
       const remote = parseGameSave(result.envelope);
       if (remote) {
         useGameStore.getState().loadSnapshot(remote);
-        localRepository.save(remote, ownerId);
+        localRepository.save(remote, ownerId, new Date(result.envelope.savedAt));
       }
     }
     return { saved: true, unauthenticated: false };
