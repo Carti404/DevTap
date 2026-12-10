@@ -67,7 +67,6 @@ export function useProgressPersistence(): void {
     const current = useAuthStore.getState().session;
     if (current?.kind !== 'account' || !cloudHydrationFailed.current || isProgressHydrated(current) || retryingHydration.current) return;
     retryingHydration.current = true;
-    saveAccountBackupProgress(current);
     const expectedKey = progressSessionKey(current);
     const isCurrentSession = () => progressSessionKey(useAuthStore.getState().session) === expectedKey;
     void hydrateProgress(current, isCurrentSession).then((ready) => {
