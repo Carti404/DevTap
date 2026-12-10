@@ -26,6 +26,7 @@ function currentKey(): string {
 /** Hidrata y sincroniza progreso local/nube sin guardar credenciales en el cliente. */
 export function useProgressPersistence(): void {
   const session = useAuthStore((s) => s.session);
+  const sessionKey = progressSessionKey(session);
   const restored = useAuthStore((s) => s.restored);
   const hydratedKey = useRef<string | null>(null);
   const dirty = useRef(false);
@@ -107,7 +108,7 @@ export function useProgressPersistence(): void {
     return () => {
       cancelled = true;
     };
-  }, [session, restored]);
+  }, [sessionKey, restored]);
 
   useEffect(() => {
     const unsubscribe = useGameStore.subscribe((state, previous) => {
