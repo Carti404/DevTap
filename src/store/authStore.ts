@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { auth, type AuthErrorCode, type AuthResult, type AuthSession, type SignUpInput } from '../services/auth';
 import { WebKeyValueStorage } from '../services/persistence/key-value.storage';
-import { isProgressHydrated, saveCurrentAccountProgress, saveGuestProgress } from './progressSync';
+import { isProgressHydrated, saveAccountBackupProgress, saveCurrentAccountProgress, saveGuestProgress } from './progressSync';
 
 const KEY = 'devtap.session';
 const storage = new WebKeyValueStorage();
@@ -87,7 +87,10 @@ export const useAuthStore = create<AuthState>((set, get) => {
     guest: () => run(() => auth.continueAsGuest()),
     signOut: async () => {
       const current = get().session;
-      if (current?.kind === 'account' && isProgressHydrated(current)) await saveCurrentAccountProgress(current);
+      if (current?.kind === 'account') {
+        saveAccountBackupProgress(current);
+        if (isProgressHydrated(current)) await saveCurrentAccountProgress(current);
+      }
       if (current?.kind === 'guest') saveGuestProgress();
       const signedOut = await auth.signOut();
       if (!signedOut && current?.kind === 'account') return false;
